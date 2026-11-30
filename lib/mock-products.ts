@@ -1,4 +1,4 @@
-import { calculatePrice, TEST_GOLD_RATE_24K_PER_10G } from './pricing';
+import { calculatePrice, TEST_GOLD_RATE_24K_PER_10G, MAKING_CHARGE_PER_GRAM } from './pricing';
 
 export type StockStatus =
   | 'In Stock'
@@ -232,7 +232,7 @@ export function getDisplayPrice(product: Product): number {
     goldRate24kPer10g: TEST_GOLD_RATE_24K_PER_10G,
     desiredKarat: karat,
     goldWeightGrams: product.goldWeightGrams,
-    makingChargePercent: 12, // placeholder — pending client confirmation (matches product-configurator.tsx)
+    makingChargePerGram: MAKING_CHARGE_PER_GRAM, // flat ₹1500/gm, client (30 Nov 2026) — matches product-configurator.tsx
     diamondCaratRequired: product.diamondCaratTotal ?? 0,
     diamondBaseRatePerCarat,
     colorChargePercent,

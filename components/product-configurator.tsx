@@ -14,7 +14,7 @@ import {
 } from '@/lib/mock-products';
 import ProductSpecifications from '@/components/product-specifications';
 import RelatedProducts from '@/components/related-products';
-import { calculatePrice, TEST_GOLD_RATE_24K_PER_10G } from '@/lib/pricing';
+import { calculatePrice, TEST_GOLD_RATE_24K_PER_10G, MAKING_CHARGE_PER_GRAM } from '@/lib/pricing';
 import { useWishlist } from '@/lib/wishlist-context';
 import { useCart } from '@/lib/cart-context';
 import { useLocale } from '@/lib/locale-context';
@@ -248,7 +248,7 @@ export default function ProductConfigurator({
     goldRate24kPer10g: TEST_GOLD_RATE_24K_PER_10G,
     desiredKarat: karat,
     goldWeightGrams: effectiveGoldWeight,
-    makingChargePercent: 12, // placeholder — pending client confirmation
+    makingChargePerGram: MAKING_CHARGE_PER_GRAM, // flat ₹1500/gm, client (30 Nov 2026)
     diamondCaratRequired: product.diamondCaratTotal ?? 0,
     diamondBaseRatePerCarat, // rings/earrings: tier-based flat rate; others: placeholder
     colorChargePercent, // 0 for rings now (quality priced via the base rate instead)

@@ -1,10 +1,11 @@
 /**
  * Norvik Jewels pricing engine.
  *
- * Formula (from client, Aug 2026):
+ * Formula (from client, Aug 2026; Making Charges switched from a % to a flat
+ * per-gram rate on 30 Nov 2026 — see below):
  *   RSP = (Gold Rate x Gold Weight) + Making Charges + Diamond Charges + GST
  *   Gold Rate = (MCX 24K Rate / 24) x Desired Karat
- *   Making Charges = MC% x Gold Value
+ *   Making Charges = Rate/gram x Gold Weight
  *   Diamond Charges = (Base rate/carat x Carat Required) + Color/Clarity/Cut variable charges
  *   GST = 3% always added on top of subtotal; catalog prices are shown GST-exclusive.
  *
@@ -15,7 +16,6 @@
  *
  * OPEN QUESTIONS for the client before this goes live:
  *   - Is the MCX rate quoted per gram or per 10 grams? (affects the /24 step)
- *   - Exact Making Charge % per category (rings vs earrings, etc.)
  *   - Exact Color / Clarity / Cut variable charge percentages
  */
 
@@ -23,7 +23,7 @@ export type PricingInput = {
   goldRate24kPer10g: number; // MCX 24K rate, quoted per 10 grams (standard MCX convention)
   desiredKarat: 9 | 14 | 18;
   goldWeightGrams: number;
-  makingChargePercent: number; // e.g. 12 for 12%
+  makingChargePerGram: number; // ₹/gram of gold weight — client (30 Nov 2026): "making charges karne hein 1500/gm", flat across all categories, replacing the old 12%-of-gold-value placeholder
   diamondCaratRequired: number; // total carat weight, e.g. 0.385
   diamondBaseRatePerCarat: number; // e.g. 100000 for ₹1L/carat
   colorChargePercent: number; // additive % on diamond base value
@@ -56,8 +56,9 @@ export function calculatePrice(input: PricingInput): PricingResult {
   const effectiveGoldRate = (goldRatePerGram24k / 24) * input.desiredKarat;
   const goldValue = effectiveGoldRate * input.goldWeightGrams;
 
-  // Making Charges = MC% x Gold Value
-  const makingCharge = (input.makingChargePercent / 100) * goldValue;
+  // Making Charges = Rate/gram x Gold Weight (flat ₹1500/gm, client, 30 Nov 2026 —
+  // was a 12%-of-gold-value placeholder before this)
+  const makingCharge = input.makingChargePerGram * input.goldWeightGrams;
 
   // Diamond Charges = base carat value + Color/Clarity/Cut variable charges
   const diamondBaseValue = input.diamondBaseRatePerCarat * input.diamondCaratRequired;
@@ -87,3 +88,11 @@ export function calculatePrice(input: PricingInput): PricingResult {
 // Still a manually-set rate, not a live MCX feed — replace with a live API
 // value once a provider is chosen (see OPEN QUESTIONS above).
 export const TEST_GOLD_RATE_24K_PER_10G = 141776;
+
+// Making charge — client-supplied (30 Nov 2026): flat ₹1,500 per gram of
+// gold weight, same across every category. Replaces the earlier 12%-of-
+// gold-value placeholder that was hardcoded separately in both
+// components/product-configurator.tsx and lib/mock-products.ts — both now
+// import this single constant instead, so there's only one place to change
+// it next time.
+export const MAKING_CHARGE_PER_GRAM = 1500;
