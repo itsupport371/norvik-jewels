@@ -1,111 +1,145 @@
 import PolicyDocument from "@/components/policy-document";
 
+// Rewritten 30 Nov 2026 — see app/policies/terms/page.tsx's header comment
+// for context (client-supplied docx, real India entity, approved terms).
 const sections = [
   {
-    heading: "1. Introduction",
+    heading: "1. Our Commitment to Privacy",
     paragraphs: [
-      'Norvik Jewels ("Norvik Jewels", "we", "us", or "our") respects your privacy and is committed to protecting your personal data. This Privacy Policy explains what information we collect through our website and mobile application (the "Platform"), how we use it, and your rights regarding it.',
-      "This policy applies to visitors and registered users of the Platform, based in the UAE, India, or elsewhere.",
+      "NORVIK JEWELS PRIVATE LIMITED, operating under the brand Norvik Jewels, respects the privacy of its customers and is committed to protecting personal information.",
+      "This Privacy Policy explains how we collect, process, use, disclose, retain and protect personal data when customers interact with www.norvikjewels.com.",
     ],
   },
   {
     heading: "2. Information We Collect",
-    paragraphs: [
-      "Information you provide directly: full name, email address, phone number, and password (encrypted); if you sign in via Google or Facebook, we receive your name, email, and profile photo as shared by that provider; consultation and order details including design preferences and delivery address; payment information processed by our third-party payment provider — Norvik Jewels does not store full card numbers on our servers.",
-      "Information collected automatically: usage data (pages visited, time spent), device and log data (IP address, browser type, device identifiers), and cookies used to keep you signed in and understand Platform usage.",
+    paragraphs: ["Depending on the services used, we may collect:"],
+    list: [
+      "Name, email address and telephone number",
+      "Billing and shipping addresses",
+      "Account and authentication information",
+      "Order history and transaction references",
+      "Jewellery preferences, measurements and customisation requirements",
+      "Photographs or reference designs voluntarily submitted by customers",
+      "Customer support communications",
+      "IP address, browser information, device information and website usage data",
+      "Information required for customs, identity verification or regulatory compliance",
     ],
   },
   {
-    heading: "3. How We Use Your Information",
+    heading: "3. Purpose of Data Processing",
+    paragraphs: ["Personal information may be processed to:"],
     list: [
-      "Create and manage your account",
-      "Process and fulfil orders and bespoke consultations",
-      "Communicate with you about your orders, appointments, and enquiries",
-      "Send updates, offers, or newsletters, where you have opted in",
-      "Improve and secure the Platform",
-      "Comply with legal, tax, and regulatory obligations in the UAE and India",
+      "Create and manage customer accounts",
+      "Process payments and fulfil orders",
+      "Provide personalised jewellery consultations",
+      "Arrange domestic and international deliveries",
+      "Provide customer support and after-sales services",
+      "Prevent fraud and protect website security",
+      "Improve website functionality and customer experience",
+      "Comply with applicable taxation, customs and regulatory requirements",
+      "Send promotional communications where legally permitted",
     ],
   },
   {
     heading: "4. Legal Basis for Processing",
     paragraphs: [
-      "UAE: we process personal data in accordance with UAE Federal Decree-Law No. 45 of 2021 on the Protection of Personal Data (PDPL).",
-      "India: for users in India, we process personal data in accordance with the Digital Personal Data Protection Act, 2023 (DPDPA), relying on your consent and, where applicable, legitimate business purposes such as fulfilling your order.",
+      "We process personal data in accordance with applicable Indian data protection laws, including the Digital Personal Data Protection Act, 2023, and applicable rules to the extent in force.",
+      "Where required, processing shall be based on valid consent or another ground permitted under applicable law.",
+      "Additional mandatory privacy protections may apply to international customers depending on their jurisdiction.",
     ],
   },
   {
-    heading: "5. Cookies & Tracking",
-    paragraphs: [
-      "We use cookies and similar technologies to keep you signed in (authentication session cookies), remember your preferences, and understand how visitors use the Platform.",
-      "You can control cookies through your browser settings; disabling certain cookies may affect Platform functionality, including staying signed in.",
-    ],
-  },
-  {
-    heading: "6. Third-Party Services We Use",
-    paragraphs: [
-      "To operate the Platform, we share limited data with the following categories of service providers, each bound by their own privacy and security practices:",
-    ],
+    heading: "5. Third-Party Service Providers",
+    paragraphs: ["Personal information may be shared with authorised service providers supporting:"],
     list: [
-      "Authentication & database provider (Supabase): stores your account credentials, session data, and profile information securely",
-      "Google / Facebook (optional sign-in): if you choose social sign-in, these providers share your name, email, and profile photo with us per your consent",
-      "Payment processor: handles payment transactions securely; we do not store full payment details",
-      "SMS provider (for phone/OTP login, when enabled): used solely to deliver one-time passcodes",
-      "Hosting & infrastructure provider (Vercel): hosts the Platform and processes technical/log data",
-      "Analytics provider(s): [to be confirmed]",
+      "Website hosting and infrastructure",
+      "Database and authentication services",
+      "Payment processing",
+      "Shipping, logistics and customs clearance",
+      "Customer communication and support",
+      "Analytics and marketing, where permitted — none currently integrated on the website",
+      "Fraud prevention and regulatory compliance",
     ],
   },
   {
-    heading: "7. Data Sharing & Disclosure",
-    paragraphs: ["We may disclose your information:"],
-    list: [
-      "To service providers listed above, strictly to operate the Platform",
-      "To comply with legal obligations, court orders, or regulatory requests in the UAE, India, or other applicable jurisdictions",
-      "To protect the rights, property, or safety of Norvik Jewels, our clients, or others",
-      "In connection with a business transfer (e.g. merger or acquisition), with notice where required by law",
+    heading: "6. International Data Transfers",
+    paragraphs: [
+      "As Norvik Jewels operates internationally, personal information may be processed in India or other countries where authorised service providers operate.",
+      "International transfers shall be subject to applicable legal requirements and appropriate safeguards.",
+    ],
+  },
+  {
+    heading: "7. Marketing Communications",
+    paragraphs: [
+      "Customers may receive promotional communications where they have provided consent or where otherwise permitted by applicable law.",
+      "Customers may unsubscribe or withdraw marketing consent at any time.",
+      "Essential communications relating to orders, payments, security and legal obligations may continue where necessary.",
     ],
   },
   {
     heading: "8. Data Retention",
     paragraphs: [
-      "We retain your personal data for as long as your account is active or as needed to provide services, comply with legal obligations (e.g. tax and financial record-keeping under UAE and Indian law), resolve disputes, and enforce our agreements. You may request deletion of your account and associated data, subject to Section 10.",
+      "Personal data shall be retained only for as long as reasonably necessary to fulfil the purposes for which it was collected, comply with legal obligations, resolve disputes and maintain necessary transaction records.",
+      "Data that is no longer required shall be deleted or anonymised, subject to applicable legal requirements.",
     ],
   },
   {
     heading: "9. Data Security",
     paragraphs: [
-      "We implement reasonable technical and organizational measures — including encrypted password storage, secure session handling, and access controls — to protect your data. However, no method of transmission or storage is completely secure, and we cannot guarantee absolute security.",
+      "Norvik Jewels shall maintain reasonable technical and organisational safeguards designed to protect personal information against unauthorised access, disclosure, alteration or loss.",
+      "No online system can guarantee absolute security.",
+      "Where legally required, affected individuals and relevant authorities shall be notified of qualifying personal data breaches.",
     ],
   },
   {
-    heading: "10. Your Rights",
-    paragraphs: [
-      "Depending on your location, you may have the right to access the personal data we hold about you, correct inaccurate or incomplete data, request deletion of your data (subject to legal retention requirements), withdraw consent for marketing communications, object to or restrict certain processing, and request a copy of your data in a portable format.",
-      "To exercise these rights, contact us at info@norvikgold.com. We will respond within the timeframe required by applicable law (UAE PDPL or India\u2019s DPDPA).",
-      "Grievance Officer (India): in accordance with Indian data protection requirements, users in India may direct privacy-related grievances to [Name and contact details of Grievance Officer — to be appointed], email info@norvikgold.com.",
+    heading: "10. Customer Privacy Rights",
+    paragraphs: ["Subject to applicable law, customers may have the right to:"],
+    list: [
+      "Access information about their personal data",
+      "Correct or update inaccurate information",
+      "Request deletion of eligible personal data",
+      "Withdraw consent",
+      "Seek grievance redressal",
+      "Nominate another individual to exercise applicable rights in prescribed circumstances",
+      "Request portability, restriction or objection where such rights apply",
     ],
   },
   {
     heading: "11. Children's Privacy",
     paragraphs: [
-      "The Platform is not intended for individuals under 18 years of age, and we do not knowingly collect personal data from minors. If we become aware that we have inadvertently collected such data, we will take steps to delete it.",
+      "Our website is intended for individuals aged 18 years or older.",
+      "We do not knowingly collect personal information from children without any consent or safeguards required by applicable law.",
     ],
   },
   {
-    heading: "12. International Data Transfers",
+    heading: "12. Cookies",
     paragraphs: [
-      "As Norvik Jewels serves clients in the UAE, India, and worldwide, your data may be processed or stored in countries other than your own, including where our service providers (e.g. hosting, authentication) operate their infrastructure. We take steps to ensure such transfers are protected consistent with applicable law.",
+      "Our website may use cookies and similar technologies for authentication, security, preferences, analytics and permitted marketing purposes.",
+      "Further information is available in our Cookie Policy.",
     ],
   },
   {
-    heading: "13. Changes to This Policy",
+    heading: "13. Sale of Personal Information",
     paragraphs: [
-      'We may update this Privacy Policy periodically. Material changes will be communicated via email or a notice on the Platform. The "Last updated" date at the top reflects the most recent revision.',
+      "Norvik Jewels does not sell customers' personal information for monetary consideration.",
+      "Any advertising-related data sharing shall be disclosed and managed in accordance with applicable privacy requirements.",
     ],
   },
   {
-    heading: "14. Contact Us",
+    heading: "14. Policy Updates",
     paragraphs: [
-      "For any questions or requests regarding this Privacy Policy or your personal data: info@norvikgold.com, +971 585 622 369, Down Town, Business Bay, Dubai, United Arab Emirates.",
+      "This Privacy Policy may be updated periodically. Material changes shall be communicated where required by applicable law.",
+    ],
+  },
+  {
+    heading: "15. Data Controller and Contact",
+    list: [
+      "NORVIK JEWELS PRIVATE LIMITED",
+      "CIN: U47733PN2026PTC262332",
+      "Pune, Maharashtra, India",
+    ],
+    paragraphs: [
+      "Privacy-related requests may be submitted through the official contact details and Grievance Redressal Policy published on www.norvikjewels.com.",
     ],
   },
 ];
@@ -114,7 +148,7 @@ export default function PrivacyPage() {
   return (
     <PolicyDocument
       title="Privacy Policy"
-      lastUpdated="[Date]"
+      lastUpdated="30 November 2026"
       sections={sections}
     />
   );

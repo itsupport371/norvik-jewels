@@ -29,10 +29,17 @@ export default function PolicyDocument({
           {title}
         </h1>
         <p className="mt-2 text-[14px] leading-[1.6] text-muted">
-          Norvik Jewels — Last updated: {lastUpdated}
+          Norvik Jewels Private Limited — Last updated: {lastUpdated}
         </p>
+        {/* 30 Nov 2026: content approved by the client (payment/return/
+            warranty terms signed off). A handful of facts are still coming
+            from the business — those remain visible as [bracketed]
+            placeholders inline rather than a blanket "not finalized" notice,
+            so it's clear exactly what's still open and everything else is
+            final. */}
         <p className="mt-1 text-[12px] leading-[1.35] italic text-muted">
-          Draft for client review — not yet legally finalized.
+          Approved policy. Details still shown in [brackets] are pending
+          confirmation from the business and will be updated once received.
         </p>
 
         <div className="mt-10 space-y-9">
@@ -63,15 +70,15 @@ export default function PolicyDocument({
         <div className="mt-14 space-y-2 border-t border-line pt-6">
           <p className="text-[14px] leading-[1.6] text-charcoal">
             Questions? Contact us at{' '}
-            <a href="mailto:info@norvikgold.com" className="underline underline-offset-4">
-              info@norvikgold.com
+            <a href="mailto:info@norvikjewels.com" className="underline underline-offset-4">
+              info@norvikjewels.com
             </a>{' '}
-            or +971 585 622 369.
+            or +91 88474 46303.
           </p>
           <p className="text-[12px] leading-[1.35] italic text-muted">
-            This document is a draft prepared for internal review and client
-            approval. It is not a substitute for advice from a qualified
-            lawyer licensed in the UAE and India.
+            This document reflects Norvik Jewels Private Limited&apos;s
+            approved policy terms. It is not a substitute for advice from a
+            qualified lawyer licensed in India.
           </p>
         </div>
       </div>

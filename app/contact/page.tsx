@@ -18,6 +18,12 @@ import ContactForm from '@/components/contact-form';
 // Hours / in-person-visit details the brief also asks for (row 100) are
 // left off entirely rather than invented — Neha still needs to confirm
 // those.
+//
+// 30 Nov 2026 — entity switched to the real registered company
+// (NORVIK JEWELS PRIVATE LIMITED, India) per the client's own policy
+// docx; email/phone updated to the now-canonical info@norvikjewels.com
+// and the new India support number, replacing the old
+// info@norvikgold.com / +971 UAE number used everywhere on this page.
 export const metadata = {
   title: 'Contact Norvik Jewels | Client Care',
   description:
@@ -55,8 +61,8 @@ export default function ContactPage() {
                   <p className="text-[11px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold">
                     Email
                   </p>
-                  <a href="mailto:info@norvikgold.com" className="mt-1 block text-[14px] text-inknavy/80 hover:text-antiquegold">
-                    info@norvikgold.com
+                  <a href="mailto:info@norvikjewels.com" className="mt-1 block text-[14px] text-inknavy/80 hover:text-antiquegold">
+                    info@norvikjewels.com
                   </a>
                 </div>
 
@@ -64,8 +70,8 @@ export default function ContactPage() {
                   <p className="text-[11px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold">
                     Phone / WhatsApp
                   </p>
-                  <a href="tel:+971585622369" className="mt-1 block text-[14px] text-inknavy/80 hover:text-antiquegold">
-                    +971 585 622 369
+                  <a href="tel:+918847446303" className="mt-1 block text-[14px] text-inknavy/80 hover:text-antiquegold">
+                    +91 88474 46303
                   </a>
                 </div>
 

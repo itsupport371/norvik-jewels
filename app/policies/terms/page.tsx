@@ -1,124 +1,148 @@
 import PolicyDocument from "@/components/policy-document";
 
+// Rewritten 30 Nov 2026 — replaces the earlier UAE-based draft entirely.
+// Content comes from the client-supplied "Norvik_Jewels_Policies.docx"
+// (a lawyer-drafted set of 9 policies), confirmed via chat to be the real
+// registered entity (NORVIK JEWELS PRIVATE LIMITED, India — not the old
+// Dubai/UAE placeholder company info). Payment/return/warranty terms were
+// explicitly approved by the client as proposed. Still-open items (GSTIN,
+// payment gateway name, shipping partner names) are left as [bracketed]
+// placeholders exactly where the business said they're still pending —
+// everything else here is final approved text, not a guess.
 const sections = [
   {
     heading: "1. Introduction",
     paragraphs: [
-      'These Terms & Conditions ("Terms") govern your access to and use of the website, mobile application, and services (collectively, the "Platform") operated by Norvik Jewels ("Norvik Jewels", "we", "us", or "our"), a business based in Down Town, Business Bay, Dubai, United Arab Emirates, offering bespoke and ready jewellery design and consultation services to clients in the UAE, India, and worldwide.',
-      'By creating an account, browsing, or placing an order through the Platform, you ("you", "the client", or "the user") agree to be bound by these Terms. If you do not agree, please do not use the Platform.',
+      'Welcome to Norvik Jewels. These Terms & Conditions govern your access to and use of www.norvikjewels.com, including its products, services, design consultations and online shopping facilities.',
+      "The website is owned and operated by NORVIK JEWELS PRIVATE LIMITED, a company incorporated under the Companies Act, 2013, in India.",
+      "By accessing our website or placing an order, you agree to these Terms & Conditions to the extent applicable.",
     ],
   },
   {
     heading: "2. Company Information",
     list: [
-      "Trading name: Norvik Jewels",
-      "Registered address: Down Town, Business Bay, Dubai, United Arab Emirates",
-      "Legal entity name & trade licence number: [To be added]",
-      "Contact email: info@norvikgold.com",
-      "Contact phone: +971 585 622 369",
+      "Legal Name: NORVIK JEWELS PRIVATE LIMITED",
+      "Brand Name: Norvik Jewels",
+      "CIN: U47733PN2026PTC262332",
+      "Incorporation Date: 6 November 2026",
+      "GSTIN: [To be added]",
+      "Company Address: FLNO B/1201, SNO 340/3, Pebbles, Patilnagar, Bavdhan, Haveli, Pune – 411021, Maharashtra, India",
+      "Website: www.norvikjewels.com",
+      "Contact email: info@norvikjewels.com",
+      "Contact phone: +91 88474 46303",
     ],
   },
   {
-    heading: "3. Eligibility & Account Registration",
+    heading: "3. Eligibility",
     paragraphs: [
-      "3.1. You must be at least 18 years old to create an account or place an order.",
-      "3.2. You are responsible for maintaining the confidentiality of your account credentials (email/password, phone OTP, or third-party sign-in via Google or Facebook) and for all activity under your account.",
-      "3.3. You agree to provide accurate, current, and complete information when creating an account and to update it as needed.",
+      "Customers must be at least 18 years of age and legally capable of entering into a binding contract to independently place an order.",
+      "Customers are responsible for providing accurate account, billing, contact and shipping information.",
     ],
   },
   {
-    heading: "4. Products, Pricing & Availability",
+    heading: "4. Products and Authenticity",
     paragraphs: [
-      "4.1. Norvik Jewels offers 18K gold jewellery, including both ready pieces and bespoke, made-to-order designs.",
-      "4.2. Prices for gold jewellery are subject to prevailing gold market rates at the time of order confirmation and may include making charges, design fees, and applicable taxes, as communicated to you before final confirmation.",
-      "4.3. All prices are listed in [currency — e.g. AED / INR / USD — to confirm] unless otherwise stated. We reserve the right to correct pricing errors and to modify prices at any time before an order is confirmed.",
-      "4.4. Product images are representative; slight variations in colour, finish, or stone placement may occur due to the handcrafted nature of the jewellery.",
+      "Norvik Jewels offers fine jewellery, ready-to-wear collections, customised jewellery and bespoke design services.",
+      "Metal purity, gemstone, natural & lab grown diamonds, Swarovski zirconia specifications, certification and other material characteristics shall be disclosed in the respective product description or order confirmation.",
+      "Minor variations in colour, dimensions, finish and weight may occur due to craftsmanship, natural gemstone, natural & lab grown diamonds, Swarovski zirconia characteristics and screen settings. Such variations shall not excuse material discrepancies from the agreed specifications.",
     ],
   },
   {
-    heading: "5. Bespoke & Consultation Orders",
+    heading: "5. Pricing and Currency",
     paragraphs: [
-      "5.1. Bespoke pieces are created following a design consultation (in-person, virtual, or via the Platform) and your written or digital approval of the final design, materials, and price.",
-      "5.2. Once production of a bespoke piece has begun following your approval, the order cannot be cancelled, as materials and craftsmanship time are committed specifically to your design.",
-      "5.3. Estimated delivery timelines for bespoke pieces will be communicated at the time of order confirmation and may vary based on design complexity.",
+      "Prices may be displayed in Indian Rupees (INR) or supported international currencies.",
+      "Jewellery prices are influenced by prevailing precious metal prices, gemstone, natural & lab grown diamonds, Swarovski zirconia values, craftsmanship, applicable taxes and other charges.",
+      "Currency conversion rates and international transaction charges may vary depending on the customer's payment provider.",
+      "The applicable product price, taxes and charges collected by Norvik Jewels shall be disclosed before order confirmation.",
+      "Confirmed order prices shall not be altered without the customer's agreement, except where legally permitted.",
     ],
   },
   {
-    heading: "6. Payment Terms",
+    heading: "6. Orders and Acceptance",
     paragraphs: [
-      "6.1. We accept payment via the methods listed on the Platform at checkout or during consultation.",
-      "6.2. For bespoke orders, a deposit may be required to commence design and production, with the balance due before or upon delivery. [Confirm deposit percentage/policy with client.]",
-      "6.3. All payments are processed securely; Norvik Jewels does not store your full payment card details.",
+      "An order acknowledgement does not necessarily constitute final acceptance.",
+      "Orders are subject to product availability, successful payment verification, shipping eligibility and applicable regulatory requirements.",
+      "If Norvik Jewels cannot fulfil an order, the customer shall be informed and any applicable payment shall be refunded.",
     ],
   },
   {
-    heading: "7. Shipping & Delivery",
+    heading: "7. Payments",
     paragraphs: [
-      "7.1. We ship within the UAE, India, and internationally, subject to destination-specific customs, duties, and import regulations, which are the responsibility of the recipient unless otherwise agreed.",
-      "7.2. Delivery timelines communicated at checkout or consultation are estimates and may be affected by customisation, certification, or logistics beyond our control.",
-      "7.3. Risk of loss and title for products pass to you upon delivery to the shipping carrier or, for in-person consultations, upon collection.",
+      "Payments shall be processed through authorised payment channels designated by NORVIK JEWELS PRIVATE LIMITED in India, currently [payment gateway name — to be confirmed].",
+      "Ready-to-wear jewellery requires full payment before dispatch.",
+      "Bespoke and customised jewellery ordinarily requires a 50% advance, with the remaining balance payable before dispatch, unless otherwise agreed in writing.",
+      "Norvik Jewels does not intend to store customers' complete payment card details on its own systems.",
     ],
   },
   {
-    heading: "8. Returns, Exchanges & Refunds",
+    heading: "8. International Orders",
     paragraphs: [
-      "8.1. [Placeholder — to be confirmed with client.] Given the bespoke and made-to-order nature of much of our jewellery, our returns policy differs between ready pieces and custom orders. Ready pieces: returns/exchanges accepted within [X] days of delivery, subject to the piece being unworn, undamaged, and in its original packaging with certification intact. Bespoke/made-to-order pieces: [generally non-returnable / returnable only for manufacturing defects — to confirm].",
-      "8.2. Refunds, where applicable, will be processed to the original payment method within [X] business days of the returned item passing inspection.",
-      "8.3. This clause will be finalised once the client confirms the operating policy.",
+      "Norvik Jewels serves customers internationally, subject to shipping availability, applicable export and import regulations, payment restrictions and destination-specific laws.",
+      "Customers may be responsible for applicable customs duties, import taxes and clearance charges unless otherwise specified at checkout.",
     ],
   },
   {
-    heading: "9. Warranty & Certification",
+    heading: "9. Shipping, Returns and Warranty",
     paragraphs: [
-      "9.1. All gold jewellery is [hallmarked/certified as per applicable standards — to confirm certification body].",
-      "9.2. We warrant our jewellery against manufacturing defects for a period of [X] from the date of delivery. This warranty does not cover damage from normal wear, misuse, or unauthorized repair.",
+      "All orders are subject to our Shipping & Delivery Policy, Return, Refund & Cancellation Policy, Warranty & Jewellery Care Policy and, where applicable, Customisation & Bespoke Order Policy.",
+      "These policies form part of the applicable purchase terms.",
     ],
   },
   {
     heading: "10. Intellectual Property",
     paragraphs: [
-      "10.1. All content on the Platform — including designs, images, logos, and text — is the property of Norvik Jewels or its licensors and is protected by applicable intellectual property laws.",
-      "10.2. Bespoke designs created for a client remain the intellectual property of Norvik Jewels unless otherwise agreed in writing, though the physical piece belongs to the client upon full payment and delivery.",
+      "All original jewellery designs, photographs, logos, brand elements, illustrations, website content and creative materials owned by or licensed to Norvik Jewels are protected by applicable intellectual property laws.",
+      "Unauthorised reproduction, commercial use, distribution or copying is prohibited.",
+      "Ownership of a purchased jewellery piece does not automatically transfer intellectual property rights in its design.",
     ],
   },
   {
-    heading: "11. User Conduct",
-    list: [
-      "Use the Platform for any unlawful purpose",
-      "Attempt to gain unauthorized access to the Platform, other users' accounts, or our systems",
-      "Upload or transmit any harmful code, or misuse the Platform's forms, chat, or consultation booking features",
-    ],
-    paragraphs: ["You agree not to:"],
-  },
-  {
-    heading: "12. Limitation of Liability",
+    heading: "11. Promotional Offers",
     paragraphs: [
-      "To the maximum extent permitted by applicable law, Norvik Jewels shall not be liable for any indirect, incidental, or consequential damages arising from your use of the Platform or purchase of products, except where such liability cannot be excluded under UAE or Indian law.",
+      "Promotional offers, discount codes and complimentary services are subject to their disclosed terms, eligibility and validity periods.",
+      "Offers cannot be combined unless expressly permitted.",
     ],
   },
   {
-    heading: "13. Indemnification",
+    heading: "12. Prohibited Activities",
     paragraphs: [
-      "You agree to indemnify and hold Norvik Jewels harmless from any claims, damages, or expenses arising from your breach of these Terms or misuse of the Platform.",
+      "Customers must not engage in fraudulent transactions, unauthorised system access, malicious activities, impersonation or unlawful use of the website.",
+      "Norvik Jewels may restrict access where reasonably necessary to protect customers, its systems or legal interests.",
     ],
   },
   {
-    heading: "14. Governing Law & Dispute Resolution",
+    heading: "13. Limitation of Liability",
     paragraphs: [
-      "14.1. These Terms are governed by the laws of the United Arab Emirates, without regard to conflict-of-law principles, and disputes shall be subject to the exclusive jurisdiction of the courts of Dubai, UAE.",
-      "14.2. For clients residing in India, and to the extent required by applicable Indian consumer protection law, you may also have recourse to consumer dispute resolution forums under the Consumer Protection Act, 2019, and nothing in this clause limits statutory rights that cannot be waived under Indian law.",
+      "To the extent permitted by applicable law, Norvik Jewels shall not be responsible for indirect or consequential losses arising from misuse of the website or products.",
+      "Nothing in these Terms excludes liability for fraud, legally actionable negligence, defective products or any consumer rights that cannot lawfully be restricted.",
     ],
   },
   {
-    heading: "15. Changes to These Terms",
+    heading: "14. Force Majeure",
     paragraphs: [
-      "We may update these Terms from time to time. Continued use of the Platform after changes are posted constitutes acceptance of the revised Terms. Material changes will be notified via email or a notice on the Platform.",
+      "Norvik Jewels shall not be liable for delays caused by circumstances reasonably beyond its control, including natural disasters, government restrictions, transportation disruptions and customs delays.",
+      "Customers shall be informed of material delays and provided appropriate remedies where required by law.",
     ],
   },
   {
-    heading: "16. Contact Us",
+    heading: "15. Governing Law and Jurisdiction",
     paragraphs: [
-      "For questions about these Terms, contact us at info@norvikgold.com, +971 585 622 369, or Down Town, Business Bay, Dubai, United Arab Emirates.",
+      "These Terms shall be governed by the applicable laws of India.",
+      "Subject to mandatory consumer protection laws and statutory dispute resolution rights, disputes shall be referred to courts of competent jurisdiction in Pune, Maharashtra, India.",
+      "International customers retain mandatory consumer rights applicable in their respective jurisdictions.",
+    ],
+  },
+  {
+    heading: "16. Amendments",
+    paragraphs: [
+      "Norvik Jewels may update these Terms periodically. Material changes shall be communicated where required.",
+      "Revised Terms shall not retrospectively reduce rights relating to previously confirmed orders.",
+    ],
+  },
+  {
+    heading: "17. Contact Information",
+    paragraphs: [
+      "For assistance, customers may contact Norvik Jewels through the official contact details published on www.norvikjewels.com or through the Grievance Redressal Policy.",
     ],
   },
 ];
@@ -127,7 +151,7 @@ export default function TermsPage() {
   return (
     <PolicyDocument
       title="Terms & Conditions"
-      lastUpdated="[Date]"
+      lastUpdated="30 November 2026"
       sections={sections}
     />
   );

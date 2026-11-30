@@ -17,14 +17,19 @@ import CookiePreferencesLink from "@/components/cookie-preferences-link";
 //   Our World— row 133, three links into the one editorial page's own
 //              sections (brief's own suggestion: "link to sections in one
 //              editorial page rather than duplicate thin pages")
-//   Client Care — row 134 (new column). "Track order" points at /account,
-//              the real order-history page — not a dedicated tracking
-//              flow, which doesn't exist (brief: "do not add ... unless it
-//              exists")
-//   Legal    — row 135, including "Cookie Preferences" now that a cookie
-//              banner exists (components/cookie-consent.tsx)
-// Bottom line (rows 136-138): "sweden" typo fixed to "Dubai", phone number
-// added back alongside email.
+//
+// 30 Nov 2026 — Client Care and Legal columns rebuilt again, this time to
+// match the footer mockup in the client's own policy docx
+// (Norvik_Jewels_Policies.docx, media/image1.png): "Client Care" now links
+// the 5 customer-facing policy pages instead of the old /client-care page
+// anchors, and "Legal" is renamed "Legal & Privacy" with all 9 policies
+// from that docx. The old /client-care anchor links (Size Guide, FAQs,
+// Track Order) are no longer in the footer to match that mockup exactly —
+// that page and /account still exist and work, just aren't linked from
+// here anymore. Bottom line switched from the old UAE entity text to the
+// real registered company (NORVIK JEWELS PRIVATE LIMITED, CIN, "Incorporated
+// in India") per the same docx, and the phone number updated to the new
+// India support number confirmed by the client.
 const EXPLORE_CATEGORIES = [
   { href: '/shop?category=rings', label: 'Rings' },
   { href: '/shop?category=earrings', label: 'Earrings' },
@@ -127,37 +132,27 @@ export default async function SiteFooter() {
             <ul className="space-y-2.5 text-[14px] leading-[1.6] text-white/60">
               <li>
                 <Link href="/contact" className="hover:text-white">
-                  Contact
+                  Contact Us
                 </Link>
               </li>
               <li>
-                <Link href="/client-care#delivery" className="hover:text-white">
-                  Delivery
+                <Link href="/policies/shipping-delivery" className="hover:text-white">
+                  Shipping &amp; Delivery
                 </Link>
               </li>
               <li>
-                <Link href="/client-care#returns-exchanges-aftercare" className="hover:text-white">
-                  Returns and Aftercare
+                <Link href="/policies/returns-refunds" className="hover:text-white">
+                  Returns &amp; Refunds
                 </Link>
               </li>
               <li>
-                <Link href="/client-care#fit" className="hover:text-white">
-                  Size Guide
+                <Link href="/policies/warranty-care" className="hover:text-white">
+                  Warranty &amp; Jewellery Care
                 </Link>
               </li>
               <li>
-                <Link href="/client-care#jewellery-care" className="hover:text-white">
-                  Jewellery Care
-                </Link>
-              </li>
-              <li>
-                <Link href="/client-care#faqs" className="hover:text-white">
-                  FAQs
-                </Link>
-              </li>
-              <li>
-                <Link href="/account" className="hover:text-white">
-                  Track Order
+                <Link href="/policies/exchange-buyback" className="hover:text-white">
+                  Exchange &amp; Buyback
                 </Link>
               </li>
             </ul>
@@ -165,17 +160,32 @@ export default async function SiteFooter() {
 
           <div>
             <h4 className="mb-4 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-white">
-              Legal
+              Legal &amp; Privacy
             </h4>
             <ul className="space-y-2.5 text-[14px] leading-[1.6] text-white/60">
               <li>
                 <Link href="/policies/terms" className="hover:text-white">
-                  Terms of Sale
+                  Terms &amp; Conditions
                 </Link>
               </li>
               <li>
                 <Link href="/policies/privacy" className="hover:text-white">
-                  Privacy Notice
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/policies/cookie-policy" className="hover:text-white">
+                  Cookie Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/policies/bespoke-order" className="hover:text-white">
+                  Bespoke Order Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/policies/grievance-redressal" className="hover:text-white">
+                  Grievance Redressal
                 </Link>
               </li>
               <li>
@@ -185,20 +195,21 @@ export default async function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-[13px] leading-[1.35] text-white/40 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {new Date().getFullYear()} Norvik Jewels. All rights reserved.
-          </p>
-          {/* Physical address removed from display (6 Nov 2026, client
-              instruction: "address mat show kar website mein") — was
-              showing "Down Town, Business Bay, Dubai, UAE". Phone/email
-              kept. If the client wants a real registered address shown
-              again later, confirm the exact text with them first (see
-              founder-photo-and-footer.md — the content brief never had a
-              real one, only an explicit placeholder). */}
-          <p>
-            +971 585 622 369 · info@norvikjewels.com
-          </p>
+        <div className="mt-14 flex flex-col gap-2 border-t border-white/10 pt-6 text-[13px] leading-[1.35] text-white/40 sm:flex-row sm:items-start sm:justify-between">
+          <div className="space-y-1">
+            <p>
+              © {new Date().getFullYear()} Norvik Jewels Private Limited. All
+              rights reserved.
+            </p>
+            <p>CIN: U47733PN2026PTC262332 · Incorporated in India</p>
+          </div>
+          {/* Physical address still not shown on the storefront (6 Nov 2026,
+              client instruction: "address mat show kar website mein"); the
+              full registered address is published on the policy pages
+              instead (Terms §2, Grievance Redressal §7). Phone/email below
+              updated 30 Nov 2026 to the new India support number and the
+              now-canonical norvikjewels.com email. */}
+          <p>+91 88474 46303 · info@norvikjewels.com</p>
         </div>
       </div>
     </footer>
