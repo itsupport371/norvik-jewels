@@ -763,10 +763,6 @@ export default function ProductConfigurator({
           {added ? 'Added to Bag ✓' : 'Add to Bag'}
         </button>
 
-        <p className="mt-4 text-[13px] leading-[1.35] text-muted">
-          Certified 18K gold · Free insured shipping · 15-day returns on ready pieces
-        </p>
-
         {/* Specifications — moved IN-FLOW right after the Buy Box inside
             this same right column (14 Oct 2026, "specification thoda uper
             place kar and no blank spaces"). Was its own `lg:row-start-2`
@@ -775,10 +771,18 @@ export default function ProductConfigurator({
             so on desktop it only started once the image's height was
             cleared, leaving dead white space below the Buy Box the whole
             time. Rendering it as a normal child of the column instead
-            means it starts right after "Certified 18K gold…" with no
+            means it starts right after the Add to Bag button with no
             dependency on the image's height at all — higher up, no gap.
             Mobile order is unchanged: it already fell right here, after
-            the buy box, before Related. */}
+            the buy box, before Related.
+            30 Nov 2026: the "Certified 18K gold · Free insured shipping ·
+            15-day returns" line that used to sit between the buttons and
+            this section was removed entirely (client) — it was hardcoded
+            to always say "18K" regardless of the product's actual/selected
+            karat (9KT products were showing it too), and rather than make
+            it dynamic the client asked for it gone outright. Spacing still
+            reads fine without it since this section already has its own
+            `mt-10` above. */}
         <ProductSpecifications
           product={product}
           colorKey={diamondQualityLabel ?? undefined}
