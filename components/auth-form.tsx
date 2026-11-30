@@ -59,6 +59,20 @@ export default function AuthForm({ mode }: { mode: Mode }) {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
+  // 30 Nov 2026 — "account already exists" / "confirmation mail sent" are
+  // both significant account-status messages (not quick field-validation
+  // nudges like "enter your email"), so they get a popup instead of the
+  // small inline text under the form. See handleEmailSubmit below for why
+  // the "already exists" check can't just rely on signUp() returning an
+  // error — Supabase deliberately returns a fake success for an existing,
+  // confirmed email (anti user-enumeration), so it has to be detected from
+  // an empty `identities` array on the returned user instead.
+  const [popup, setPopup] = useState<{
+    variant: 'exists' | 'confirm';
+    title: string;
+    message: string;
+  } | null>(null);
+
   function requireAgreement() {
     if (!agreed) {
       setError('Accept the Terms and Privacy Policy to continue.');
@@ -91,7 +105,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
     const supabase = createClient();
 
     if (mode === 'signup') {
-      const { error: signUpError } = await supabase.auth.signUp({
+      const { data: signUpData, error: signUpError } = await supabase.auth.signUp({
         email: email.trim(),
         password,
         options: {
@@ -100,15 +114,40 @@ export default function AuthForm({ mode }: { mode: Mode }) {
         },
       });
       setLoading(false);
+
       if (signUpError) {
-        setError(
-          signUpError.message.includes('already registered')
-            ? 'An account already exists with this email.'
-            : signUpError.message
-        );
+        if (signUpError.message.toLowerCase().includes('already registered')) {
+          setPopup({
+            variant: 'exists',
+            title: 'Account already exists',
+            message: `An account already exists with ${email.trim()}. Please sign in instead.`,
+          });
+        } else {
+          setError(signUpError.message);
+        }
         return;
       }
-      setNotice(`We sent a confirmation link to ${email.trim()}.`);
+
+      // Supabase doesn't raise an error for signUp() on an email that's
+      // already registered and confirmed — it returns a normal-looking
+      // success with no session, and the only tell is an empty
+      // `identities` array on the returned user. Without this check, a
+      // repeat signup attempt was wrongly showing "confirmation link sent"
+      // for an account that already exists.
+      const alreadyExists = (signUpData.user?.identities?.length ?? 0) === 0;
+      if (alreadyExists) {
+        setPopup({
+          variant: 'exists',
+          title: 'Account already exists',
+          message: `An account already exists with ${email.trim()}. Please sign in instead.`,
+        });
+      } else {
+        setPopup({
+          variant: 'confirm',
+          title: 'Confirm your email',
+          message: `We sent a confirmation link to ${email.trim()}.`,
+        });
+      }
     } else {
       const { error: signInError } = await supabase.auth.signInWithPassword({
         email: email.trim(),
@@ -319,7 +358,6 @@ export default function AuthForm({ mode }: { mode: Mode }) {
           <TermsCheckbox agreed={agreed} setAgreed={setAgreed} />
 
           {error && <p className="text-[13px] font-medium leading-[1.5] text-red-300" role="alert">{error}</p>}
-          {notice && <p className="text-[13px] font-medium leading-[1.5] text-white/90">{notice}</p>}
 
           <button
             type="submit"
@@ -434,6 +472,102 @@ export default function AuthForm({ mode }: { mode: Mode }) {
           {FACEBOOK_ICON}
           Facebook
         </button>
+      </div>
+
+      {popup && (
+        <AuthMessagePopup
+          variant={popup.variant}
+          title={popup.title}
+          message={popup.message}
+          onClose={() => setPopup(null)}
+          onSignIn={() => {
+            setPopup(null);
+            router.push(`/login${redirectTo !== '/' ? `?redirect=${redirectTo}` : ''}`);
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
+// 30 Nov 2026 — popup for the two account-status messages (account already
+// exists / confirmation email sent) that used to be small inline text under
+// the form. A plain fixed overlay + centered card, in the same dark/gold
+// palette as the rest of the auth screen, closable by the X, the backdrop,
+// or Escape.
+function AuthMessagePopup({
+  variant,
+  title,
+  message,
+  onClose,
+  onSignIn,
+}: {
+  variant: 'exists' | 'confirm';
+  title: string;
+  message: string;
+  onClose: () => void;
+  onSignIn: () => void;
+}) {
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="auth-popup-title"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-deepmidnight/80 px-6"
+      onClick={onClose}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') onClose();
+      }}
+    >
+      <div
+        className="relative w-full max-w-sm border border-antiquegold/40 bg-midnight p-7 shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close"
+          className="absolute right-4 top-4 text-lg leading-none text-white/50 hover:text-white"
+        >
+          ×
+        </button>
+
+        <p className="text-[10px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold">
+          {variant === 'exists' ? 'Already registered' : 'Check your inbox'}
+        </p>
+        <h2 id="auth-popup-title" className="font-display mt-2 text-[20px] font-medium leading-[1.15] text-white">
+          {title}
+        </h2>
+        <p className="mt-3 text-[14px] leading-[1.6] text-white/80">{message}</p>
+
+        <div className="mt-6 flex gap-3">
+          {variant === 'exists' ? (
+            <>
+              <button
+                type="button"
+                onClick={onSignIn}
+                className="flex-1 bg-antiquegold py-2.5 text-[11px] font-bold uppercase leading-[1.2] tracking-[0.08em] text-inknavy transition-colors hover:bg-champagnegold"
+              >
+                Sign in
+              </button>
+              <button
+                type="button"
+                onClick={onClose}
+                className="flex-1 border border-white/30 py-2.5 text-[11px] font-semibold uppercase leading-[1.2] tracking-[0.08em] text-white/80 hover:text-white"
+              >
+                Close
+              </button>
+            </>
+          ) : (
+            <button
+              type="button"
+              onClick={onClose}
+              className="flex-1 bg-antiquegold py-2.5 text-[11px] font-bold uppercase leading-[1.2] tracking-[0.08em] text-inknavy transition-colors hover:bg-champagnegold"
+            >
+              Got it
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );
