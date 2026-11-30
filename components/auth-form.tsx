@@ -273,7 +273,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
                 autoComplete="name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Aditi Sharma"
+                placeholder="Enter username"
                 className="w-full border-b-2 border-white/50 bg-transparent px-0 py-2.5 text-base font-medium text-white outline-none transition-colors placeholder:font-normal placeholder:text-white/50 focus:border-antiquegold sm:text-sm"
               />
             </div>
