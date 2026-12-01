@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
-import { calculatePrice, TEST_GOLD_RATE_24K_PER_10G } from '@/lib/pricing';
+import { calculatePrice, TEST_GOLD_RATE_24K_PER_10G, MAKING_CHARGE_PER_GRAM } from '@/lib/pricing';
 
 export const CATEGORIES = [
   'Rings',
@@ -113,7 +113,7 @@ export function computeBasePrice(v: ProductFormValue): number {
     goldRate24kPer10g: TEST_GOLD_RATE_24K_PER_10G,
     desiredKarat: karat as 9 | 14 | 18,
     goldWeightGrams: v.gold_weight_grams,
-    makingChargePercent: 12, // placeholder — same one used sitewide, see lib/pricing.ts
+    makingChargePerGram: MAKING_CHARGE_PER_GRAM, // flat ₹1500/gm, client (30 Nov 2026) — same constant used sitewide, see lib/pricing.ts
     diamondCaratRequired: v.diamond_carat_total ?? 0,
     diamondBaseRatePerCarat: 100000, // placeholder — same one used sitewide
     colorChargePercent: 0,
