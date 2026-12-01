@@ -256,6 +256,7 @@ export default function ProductConfigurator({
     cutChargePercent: 0,
     gstPercent: 3,
   });
+  const goldRatePerGram = rawPricing.effectiveGoldRate;
   const goldValue = Math.round(rawPricing.goldValue);
   const diamondCharge = Math.round(rawPricing.diamondCharge);
   const makingCharge = Math.round(rawPricing.makingCharge);
@@ -278,6 +279,29 @@ export default function ProductConfigurator({
     : hasDiamond
       ? `${colorKey} · ${clarityKey}`
       : null;
+
+  // Separate Diamond Color / Diamond Clarity for the new Specifications
+  // "Diamond Details" accordion (1 Dec 2026, client reference screenshots —
+  // see product-specifications.tsx header comment) — same underlying data
+  // as diamondQualityLabel above, just not pre-joined into one string.
+  // Rings/Earrings: DIAMOND_QUALITY_TIERS already stores a real `colorRange`
+  // (e.g. "I-J") and the tier key's own second segment is the clarity
+  // bucket (e.g. "IJ-SI" -> "SI") — both real fields, not invented. Other
+  // categories: colorKey/clarityKey are already the separate picker values.
+  const diamondColorLabel = isRing
+    ? hasAnyDiamond
+      ? DIAMOND_QUALITY_TIERS.find((t) => t.key === diamondQualityTier)?.colorRange
+      : undefined
+    : hasDiamond
+      ? colorKey
+      : undefined;
+  const diamondClarityLabel = isRing
+    ? hasAnyDiamond
+      ? diamondQualityTier.split('-')[1]
+      : undefined
+    : hasDiamond
+      ? clarityKey
+      : undefined;
 
   function handleAddToBag() {
     if (!canAddToBag) return;
@@ -789,6 +813,14 @@ export default function ProductConfigurator({
           karat={karat}
           goldWeightGrams={effectiveGoldWeight}
           metalLabel={metalKey}
+          diamondColorLabel={diamondColorLabel}
+          diamondClarityLabel={diamondClarityLabel}
+          goldRatePerGram={goldRatePerGram}
+          goldValue={goldValue}
+          diamondCharge={diamondCharge}
+          makingCharge={makingCharge}
+          gstAmount={gstAmount}
+          grandTotal={grandTotal}
         />
       </div>
 
