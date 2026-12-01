@@ -5,8 +5,10 @@ import Link from 'next/link';
 // Placeholder landing page for the new homepage "Swarovski" tab (1 Dec 2026
 // — see components/homepage-collection-tabs.tsx). No Swarovski catalogue
 // exists yet; this just gives the tab a real page to route to instead of a
-// dead link, styled to match the rest of the site until real products and
-// copy are ready.
+// dead link. Client asked specifically for a plain white page here (2 Dec
+// 2026: "ek alag white page pe route kar text dekh lena tu apne hisab se")
+// — bg-scandi (#FFFFFF) + dark text, copy is our own call until real
+// Swarovski product/collection details are confirmed.
 export const metadata = {
   title: 'Swarovski | Norvik Jewels',
   description: 'The Norvik Swarovski edit — coming soon.',
@@ -17,20 +19,21 @@ export default function SwarovskiPage() {
     <>
       <SiteHeader />
       <main>
-        <section className="bg-midnight px-6 py-24 text-center lg:py-32">
+        <section className="flex min-h-[70vh] flex-col items-center justify-center bg-scandi px-6 py-24 text-center lg:py-32">
           <p className="mb-3 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
             Swarovski
           </p>
-          <h1 className="font-display mx-auto max-w-2xl text-[30px] font-medium leading-[1.08] tracking-[-0.01em] text-softwhite sm:text-[40px]">
+          <h1 className="font-display mx-auto max-w-2xl text-[30px] font-medium leading-[1.08] tracking-[-0.01em] text-inknavy sm:text-[40px]">
             The Swarovski edit is on its way.
           </h1>
-          <p className="mx-auto mt-4 max-w-lg text-[14px] leading-[1.6] text-warmstone sm:text-[15px]">
-            We&rsquo;re putting together a dedicated collection. In the meantime,
-            explore the rest of our jewellery.
+          <p className="mx-auto mt-4 max-w-lg text-[14px] leading-[1.6] text-charcoal sm:text-[15px]">
+            We&rsquo;re putting together a dedicated collection, crafted with
+            genuine Swarovski crystals. In the meantime, explore the rest of
+            our jewellery.
           </p>
           <Link
             href="/shop"
-            className="mt-8 inline-block bg-ivory px-8 py-3.5 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink transition-opacity hover:opacity-90 sm:text-[12px]"
+            className="mt-8 inline-block bg-inknavy px-8 py-3.5 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-white transition-opacity hover:opacity-90 sm:text-[12px]"
           >
             Explore Jewellery
           </Link>
