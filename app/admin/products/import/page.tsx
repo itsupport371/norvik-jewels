@@ -783,7 +783,11 @@ export default function ImportProductsPage() {
         images: formValue.images,
         metal_images: null,
         metal_options: buildMetalOptions(formValue.metal_option_keys),
-        size_options: buildSizeOptions(formValue.size_mode),
+        // Belt-and-braces (1 Dec 2026, same reasoning as the Category
+        // onChange above): Rings always get the full size run no matter
+        // what sizeMode says, since this is what actually decides what
+        // gets written for every row in the batch.
+        size_options: buildSizeOptions(category === 'Rings' ? 'ring-run' : formValue.size_mode),
         diamond: null,
         gold_weight_grams: formValue.gold_weight_grams,
         diamond_piece_count: formValue.diamond_piece_count,
@@ -893,7 +897,22 @@ export default function ImportProductsPage() {
               <select
                 className="border border-line bg-white px-3 py-2 text-[13px]"
                 value={category}
-                onChange={(e) => setCategory(e.target.value as (typeof CATEGORIES)[number])}
+                onChange={(e) => {
+                  const nextCategory = e.target.value as (typeof CATEGORIES)[number];
+                  setCategory(nextCategory);
+                  // Every ring must have the size run (1 Dec 2026 — client
+                  // found some live rings with no size picker at all, traced
+                  // to this exact gap: Category and Sizes here are two
+                  // independent controls, so a "header-driven-v1" file
+                  // (defaults to Earrings + One Size) with Category manually
+                  // switched to Rings afterward kept sizeMode on 'one' unless
+                  // someone also remembered to flip this radio. Forcing it
+                  // here closes that gap; the payload build below also
+                  // forces it regardless of this state, so it can't regress.
+                  if (nextCategory === 'Rings' && sizeMode !== 'ring-run') {
+                    setSizeMode('ring-run');
+                  }
+                }}
               >
                 {CATEGORIES.map((c) => (
                   <option key={c} value={c}>
@@ -908,8 +927,13 @@ export default function ImportProductsPage() {
                 Sizes
               </span>
               <div className="flex gap-5 text-[13px] text-ink">
-                <label className="flex items-center gap-2">
-                  <input type="radio" checked={sizeMode === 'one'} onChange={() => setSizeMode('one')} />
+                <label className={`flex items-center gap-2 ${category === 'Rings' ? 'opacity-40' : ''}`}>
+                  <input
+                    type="radio"
+                    checked={sizeMode === 'one'}
+                    disabled={category === 'Rings'}
+                    onChange={() => setSizeMode('one')}
+                  />
                   One Size
                 </label>
                 <label className="flex items-center gap-2">
@@ -917,6 +941,11 @@ export default function ImportProductsPage() {
                   Ring sizes (5–25)
                 </label>
               </div>
+              {category === 'Rings' && (
+                <p className="mt-1.5 text-[12px] text-muted">
+                  Every ring must have the size picker — &ldquo;One Size&rdquo; isn&apos;t available for this category.
+                </p>
+              )}
             </div>
           </div>
 

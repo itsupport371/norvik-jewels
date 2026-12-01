@@ -219,7 +219,12 @@ export default function ProductForm({ initial }: { initial: ProductFormValue }) 
       images,
       metal_images: Object.keys(metalImages).length > 0 ? metalImages : null,
       metal_options: metalOptions,
-      size_options: buildSizeOptions(v.size_mode),
+      // Belt-and-braces (1 Dec 2026): Rings always get the full size run,
+      // no matter what v.size_mode says — the Category onChange above
+      // already keeps the UI in sync, but this is what actually decides
+      // what's written, so a ring can never be saved with "One Size" even
+      // if that UI guard is ever bypassed or changed later.
+      size_options: buildSizeOptions(v.category === 'Rings' ? 'ring-run' : v.size_mode),
       diamond: null, // fixed/pavé designs — see product-specifications.tsx comment
       gold_weight_grams: v.gold_weight_grams,
       diamond_piece_count: v.diamond_piece_count,
@@ -291,7 +296,26 @@ export default function ProductForm({ initial }: { initial: ProductFormValue }) 
         </Field>
 
         <Field label="Category">
-          <select className="input" value={v.category} onChange={(e) => update('category', e.target.value)}>
+          <select
+            className="input"
+            value={v.category}
+            onChange={(e) => {
+              const nextCategory = e.target.value;
+              update('category', nextCategory);
+              // Every ring must have the full size run (1 Dec 2026 — client:
+              // "sab rings mein size select karne ka option aana chahiye",
+              // after finding some live rings had no size picker at all —
+              // traced to this form's Category and Sizes fields being
+              // independent, so a ring saved with "One Size" still picked
+              // here slipped through. Switching TO Rings now forces Sizes
+              // to the ring run so the UI never shows a contradictory state;
+              // handleSubmit below also forces it at save time regardless
+              // of this UI, so it can't regress even if that logic changes.
+              if (nextCategory === 'Rings' && v.size_mode !== 'ring-run') {
+                update('size_mode', 'ring-run');
+              }
+            }}
+          >
             {CATEGORIES.map((c) => (
               <option key={c} value={c}>
                 {c}
@@ -398,10 +422,11 @@ export default function ProductForm({ initial }: { initial: ProductFormValue }) 
 
         <Field label="Sizes">
           <div className="flex gap-6 text-[13px] text-ink">
-            <label className="flex items-center gap-2">
+            <label className={`flex items-center gap-2 ${v.category === 'Rings' ? 'opacity-40' : ''}`}>
               <input
                 type="radio"
                 checked={v.size_mode === 'one'}
+                disabled={v.category === 'Rings'}
                 onChange={() => update('size_mode', 'one')}
               />
               One Size
@@ -415,6 +440,11 @@ export default function ProductForm({ initial }: { initial: ProductFormValue }) 
               Ring sizes (5–25)
             </label>
           </div>
+          {v.category === 'Rings' && (
+            <p className="mt-1.5 text-[12px] text-muted">
+              Every ring must have the size picker — &ldquo;One Size&rdquo; isn&apos;t available for this category.
+            </p>
+          )}
         </Field>
 
         <label className="flex items-center gap-2 text-[13px] text-ink">
