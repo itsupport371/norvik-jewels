@@ -3,6 +3,7 @@ import Image from "next/image";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
 import CampaignHero from "@/components/campaign-hero";
+import HomepageCollectionTabs from "@/components/homepage-collection-tabs";
 import PhilosophySlider from "@/components/philosophy-slider";
 import NewArrivalsRow from "@/components/new-arrivals-row";
 import { getAllProductsServer } from "@/lib/products-server";
@@ -50,6 +51,12 @@ export default async function HomePage() {
     <>
       <SiteHeader transparentOnHero />
       <main className="bg-ivory">
+        {/* Swarovski / Lab Grown Diamonds tab switcher (1 Dec 2026, client
+            request — Ajio-style two-option tab row). Sits between the fixed
+            header and the hero; see components/homepage-collection-tabs.tsx
+            for why it carries its own top padding instead of being placed
+            "under" the header in the usual sense. */}
+        <HomepageCollectionTabs />
         <CampaignHero />
 
         {/* Philosophy — now a 3-slide carousel (30 Oct 2026, client request),
