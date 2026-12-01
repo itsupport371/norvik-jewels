@@ -299,7 +299,7 @@ export default function CheckoutContent({ products }: { products: Product[] }) {
                     <input
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="Aditi Sharma"
+                      placeholder="Enter your name"
                       className="w-full border border-line bg-ivory px-4 py-3 text-base text-ink outline-none focus:border-ink sm:text-sm"
                     />
                   </div>
