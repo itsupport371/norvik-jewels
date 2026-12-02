@@ -133,11 +133,20 @@ export default function HomepageSplitHero() {
               when the carousel changes. */}
           <div className="grid grid-cols-2 gap-3 sm:gap-4">
             {COLLECTIONS.map((c) => (
+              // Luxury-glow treatment (2 Dec 2026, client: "iska ui thoda
+              // luxury glowing kar de"): a soft antiquegold-tinted border +
+              // ambient glow shadow instead of a flat white border, a thin
+              // gold accent rule above the label (same device used on the
+              // very first collection-picker card, components/homepage-
+              // collection-tabs.tsx), and the glow intensifying on hover so
+              // the card itself feels like it's catching light, not just
+              // the button.
               <div
                 key={c.key}
-                className="flex flex-col justify-between gap-4 rounded-2xl border border-white/15 bg-white/5 p-4 backdrop-blur-sm sm:p-5"
+                className="group flex flex-col justify-between gap-4 rounded-2xl border border-antiquegold/25 bg-white/5 p-4 shadow-[0_0_26px_rgba(180,136,81,0.14)] backdrop-blur-md transition-all duration-300 hover:border-antiquegold/50 hover:bg-white/10 hover:shadow-[0_0_42px_rgba(180,136,81,0.3)] sm:p-5"
               >
                 <div>
+                  <span className="mb-3 block h-px w-8 bg-antiquegold/80 transition-all duration-300 group-hover:w-12 group-hover:bg-antiquegold" aria-hidden="true" />
                   <h2 className="font-display mb-2 text-[14px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-ivory sm:text-[16px]">
                     {c.label}
                   </h2>
@@ -147,7 +156,7 @@ export default function HomepageSplitHero() {
                 </div>
                 <Link
                   href={c.href}
-                  className="inline-block self-start rounded-full bg-antiquegold px-4 py-2 text-[9.5px] font-semibold uppercase leading-[1.2] tracking-[0.06em] text-midnight transition-opacity hover:opacity-90 sm:px-5 sm:text-[10.5px]"
+                  className="inline-block self-start rounded-full bg-antiquegold px-4 py-2 text-[9.5px] font-semibold uppercase leading-[1.2] tracking-[0.06em] text-midnight shadow-[0_0_16px_rgba(180,136,81,0.4)] transition-all duration-300 hover:opacity-90 hover:shadow-[0_0_26px_rgba(180,136,81,0.6)] sm:px-5 sm:text-[10.5px]"
                 >
                   Explore Collection
                 </Link>
