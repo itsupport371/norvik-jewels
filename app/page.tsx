@@ -3,7 +3,6 @@ import Image from "next/image";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
 import CampaignHero from "@/components/campaign-hero";
-import HomepageCollectionTabs from "@/components/homepage-collection-tabs";
 import PhilosophySlider from "@/components/philosophy-slider";
 import NewArrivalsRow from "@/components/new-arrivals-row";
 import { getAllProductsServer } from "@/lib/products-server";
@@ -51,17 +50,15 @@ export default async function HomePage() {
     <>
       <SiteHeader transparentOnHero />
       <main className="bg-ivory">
-        {/* Swarovski / Lab Grown Diamonds collection picker (2 Dec 2026,
-            client sent a reference mockup — glass card floating over the
-            hero photo, not a separate bar below the header any more). Wraps
-            CampaignHero + the picker in one `relative` box so the picker can
-            sit `absolute` over the hero image instead of pushing it down;
-            see components/homepage-collection-tabs.tsx for the positioning
-            details. */}
-        <div className="relative">
-          <CampaignHero />
-          <HomepageCollectionTabs />
-        </div>
+        {/* Swarovski / Lab Grown Diamonds collection picker (2 Dec 2026)
+            now renders INSIDE CampaignHero itself, as a normal flow sibling
+            of the hero's own heading/CTA — see components/campaign-hero.tsx
+            and components/homepage-collection-tabs.tsx. An earlier version
+            rendered it here as an absolutely-positioned overlay with a
+            guessed top offset, which overlapped the heading once real copy
+            loaded; moving it into the hero's own bottom-anchored flex
+            column fixes that for good instead of re-guessing coordinates. */}
+        <CampaignHero />
 
         {/* Philosophy — now a 3-slide carousel (30 Oct 2026, client request),
             see components/philosophy-slider.tsx for the 3 texts and why. */}
