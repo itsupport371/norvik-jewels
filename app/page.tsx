@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
-import CampaignHero from "@/components/campaign-hero";
+import HomepageSplitHero from "@/components/homepage-split-hero";
 import PhilosophySlider from "@/components/philosophy-slider";
 import NewArrivalsRow from "@/components/new-arrivals-row";
 import { getAllProductsServer } from "@/lib/products-server";
@@ -48,17 +48,22 @@ export default async function HomePage() {
 
   return (
     <>
-      <SiteHeader transparentOnHero />
+      {/* No `transparentOnHero` any more (2 Dec 2026) — the client's hero
+          redesign spec explicitly says "hero must begin below the navbar,
+          not overlap it". The old transparent/fixed header is exactly what
+          caused the last two rounds of overlap bugs on the collection
+          picker; a plain sticky header occupies real space in the page's
+          own flow, so HomepageSplitHero below just starts after it. */}
+      <SiteHeader />
       <main className="bg-ivory">
-        {/* Swarovski / Lab Grown Diamonds collection picker (2 Dec 2026)
-            now renders INSIDE CampaignHero itself, as a normal flow sibling
-            of the hero's own heading/CTA — see components/campaign-hero.tsx
-            and components/homepage-collection-tabs.tsx. An earlier version
-            rendered it here as an absolutely-positioned overlay with a
-            guessed top offset, which overlapped the heading once real copy
-            loaded; moving it into the hero's own bottom-anchored flex
-            column fixes that for good instead of re-guessing coordinates. */}
-        <CampaignHero />
+        {/* Full hero redesign (2 Dec 2026, client sent a detailed written
+            spec) — two full-bleed panels, Swarovski / Lab Grown Diamonds,
+            replacing the old CampaignHero carousel + collection-picker card
+            entirely. See components/homepage-split-hero.tsx. CampaignHero
+            itself is left in the codebase, just no longer rendered here —
+            same "kept, not deleted" pattern already used elsewhere in this
+            file for removed sections. */}
+        <HomepageSplitHero />
 
         {/* Philosophy — now a 3-slide carousel (30 Oct 2026, client request),
             see components/philosophy-slider.tsx for the 3 texts and why. */}
