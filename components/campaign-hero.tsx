@@ -178,8 +178,11 @@ export default function CampaignHero() {
             pushed up by however tall the slide text below it is, so the two
             can never collide. Constant across both slides (not part of the
             per-slide map below), so it doesn't duplicate or flicker when
-            the carousel changes. */}
-        <div className="mb-6 sm:mb-8">
+            the carousel changes. `mb-4` (not `mb-8`) — paired with shrinking
+            the card itself in homepage-collection-tabs.tsx, since the combo
+            of a tall card AND a wide gap is what pushed the whole bottom-
+            anchored stack up into the fixed header on shorter viewports. */}
+        <div className="mb-4 sm:mb-5">
           <HomepageCollectionTabs />
         </div>
         <div className="relative flex min-h-[260px] w-full max-w-2xl flex-col items-start justify-end">
