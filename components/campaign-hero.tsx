@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import HomepageCollectionTabs from '@/components/homepage-collection-tabs';
 
 type Slide = {
   // Client now supplies a dedicated portrait crop for phones alongside the
@@ -169,22 +168,6 @@ export default function CampaignHero() {
       </button>
 
       <div className="absolute inset-0 flex flex-col items-start justify-end px-6 pb-24 text-left sm:px-16 lg:px-24">
-        {/* Swarovski / Lab Grown Diamonds collection picker (2 Dec 2026).
-            Sits in the SAME bottom-anchored flex column as the slide text
-            below, with its own bottom margin for a gap — not absolutely
-            positioned with a guessed top offset like the first attempt,
-            which overlapped the heading on taller/shorter slides and
-            viewports. Being a normal flow sibling here means it is always
-            pushed up by however tall the slide text below it is, so the two
-            can never collide. Constant across both slides (not part of the
-            per-slide map below), so it doesn't duplicate or flicker when
-            the carousel changes. `mb-4` (not `mb-8`) — paired with shrinking
-            the card itself in homepage-collection-tabs.tsx, since the combo
-            of a tall card AND a wide gap is what pushed the whole bottom-
-            anchored stack up into the fixed header on shorter viewports. */}
-        <div className="mb-4 sm:mb-5">
-          <HomepageCollectionTabs />
-        </div>
         <div className="relative flex min-h-[260px] w-full max-w-2xl flex-col items-start justify-end">
           {/* 30 Oct 2026 fix: both slides' text blocks are `absolute
               inset-0` siblings with no z-index — the one rendered later in

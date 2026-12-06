@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
-import HomepageSplitHero from "@/components/homepage-split-hero";
+import CampaignHero from "@/components/campaign-hero";
 import PhilosophySlider from "@/components/philosophy-slider";
 import NewArrivalsRow from "@/components/new-arrivals-row";
 import { getAllProductsServer } from "@/lib/products-server";
@@ -48,22 +48,25 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* No `transparentOnHero` any more (2 Dec 2026) — the client's hero
-          redesign spec explicitly says "hero must begin below the navbar,
-          not overlap it". The old transparent/fixed header is exactly what
-          caused the last two rounds of overlap bugs on the collection
-          picker; a plain sticky header occupies real space in the page's
-          own flow, so HomepageSplitHero below just starts after it. */}
-      <SiteHeader />
+      {/* 6 Dec 2026 (client): "original hi ye sarowksi aur wo sab hata de
+          wo apna normal carousel with read more wala hi wapis karde" —
+          reverted the whole Swarovski / Lab Grown Diamonds hero redesign
+          (2 Dec 2026, tried several directions: a floating collection-picker
+          card, a two-panel split hero, then a single-photo hero with the
+          two collection cards). Back to the original CampaignHero carousel,
+          `transparentOnHero` restored on the header to match — CampaignHero
+          is built around a transparent/fixed header floating over it (own
+          top scrim for the logo/nav), not a sticky one. See
+          components/homepage-split-hero.tsx and
+          components/homepage-collection-tabs.tsx — left in the codebase,
+          just no longer rendered here (same "kept, not deleted" pattern
+          used elsewhere in this file for removed sections); the two
+          /collections/swarovski and /collections/lab-grown-diamonds
+          placeholder pages are left in place too, just unlinked from the
+          homepage now. */}
+      <SiteHeader transparentOnHero />
       <main className="bg-ivory">
-        {/* Full hero redesign (2 Dec 2026, client sent a detailed written
-            spec) — two full-bleed panels, Swarovski / Lab Grown Diamonds,
-            replacing the old CampaignHero carousel + collection-picker card
-            entirely. See components/homepage-split-hero.tsx. CampaignHero
-            itself is left in the codebase, just no longer rendered here —
-            same "kept, not deleted" pattern already used elsewhere in this
-            file for removed sections. */}
-        <HomepageSplitHero />
+        <CampaignHero />
 
         {/* Philosophy — now a 3-slide carousel (30 Oct 2026, client request),
             see components/philosophy-slider.tsx for the 3 texts and why. */}
