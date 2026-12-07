@@ -6,6 +6,7 @@ import CampaignHero from "@/components/campaign-hero";
 import PhilosophySlider from "@/components/philosophy-slider";
 import NewArrivalsRow from "@/components/new-arrivals-row";
 import { getAllProductsServer } from "@/lib/products-server";
+import { getLiveGoldRate24kPer10g } from "@/lib/gold-rate";
 
 // Phase 5: now includes the real, admin-managed catalogue (published rows
 // from Supabase) alongside the original static showcase products — see
@@ -35,6 +36,7 @@ const CATEGORY_TILES = [
 
 export default async function HomePage() {
   const products = await getAllProductsServer();
+  const goldRate24kPer10g = await getLiveGoldRate24kPer10g();
 
   // Keep a tile only if at least one published product in that category has
   // a real photo, and use that product's own first image as the tile photo
@@ -182,7 +184,7 @@ export default async function HomePage() {
                 Explore all jewellery
               </Link>
             </div>
-            <NewArrivalsRow products={products} />
+            <NewArrivalsRow products={products} goldRate={goldRate24kPer10g} />
           </div>
         </section>
 

@@ -206,7 +206,17 @@ function extractKaratFromLabel(metalLabel: string): 9 | 14 | 18 {
 // Home, Shop, Search, and Wishlist all call this instead of a hardcoded
 // number, so a price never has to be updated by hand in more than one place
 // and can never drift from what the customer sees on the product page.
-export function getDisplayPrice(product: Product): number {
+//
+// [6 Dec 2026] `goldRate` is now a parameter instead of always reading the
+// TEST_GOLD_RATE_24K_PER_10G constant directly — every call site that lists
+// products (new-arrivals-row.tsx, shop-content.tsx, search-content.tsx,
+// wishlist-content.tsx) is itself a client component, so it can't fetch the
+// live rate on its own; the page that renders it (app/page.tsx,
+// app/shop/page.tsx, etc.) fetches it once server-side via
+// lib/gold-rate.ts's getLiveGoldRate24kPer10g() and passes it down as a
+// prop, which then flows into every getDisplayPrice() call in that tree.
+// The default keeps this safe for any caller that doesn't pass one.
+export function getDisplayPrice(product: Product, goldRate: number = TEST_GOLD_RATE_24K_PER_10G): number {
   const karat = extractKaratFromLabel(product.metalOptions[0]?.label ?? '18K');
   const hasDiamond = Boolean(product.diamond) && (product.diamondCaratTotal ?? 0) > 0;
   const isRingOrEarring = product.category === 'Rings' || product.category === 'Earrings';
@@ -229,7 +239,7 @@ export function getDisplayPrice(product: Product): number {
       : 0;
 
   const pricing = calculatePrice({
-    goldRate24kPer10g: TEST_GOLD_RATE_24K_PER_10G,
+    goldRate24kPer10g: goldRate,
     desiredKarat: karat,
     goldWeightGrams: product.goldWeightGrams,
     makingChargePerGram: MAKING_CHARGE_PER_GRAM, // flat ₹1500/gm, client (30 Nov 2026) — matches product-configurator.tsx

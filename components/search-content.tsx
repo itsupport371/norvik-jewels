@@ -7,7 +7,15 @@ import { getDisplayPrice, type Product } from "@/lib/mock-products";
 import { useLocale } from "@/lib/locale-context";
 import WishlistQuickButton from "@/components/wishlist-quick-button";
 
-export default function SearchContent({ products }: { products: Product[] }) {
+export default function SearchContent({
+  products,
+  goldRate,
+}: {
+  products: Product[];
+  // [6 Dec 2026] Live 24K/10g gold rate — see components/new-arrivals-row.tsx's
+  // comment on the same prop for why this is threaded down instead of fetched here.
+  goldRate?: number;
+}) {
   const searchParams = useSearchParams();
   const { formatPrice } = useLocale();
   const q = searchParams.get("q") ?? "";
@@ -65,7 +73,7 @@ export default function SearchContent({ products }: { products: Product[] }) {
                   {product.name}
                 </p>
                 <p className="mt-1 text-[13px] leading-[1.35] text-muted">
-                  {formatPrice(getDisplayPrice(product))}
+                  {formatPrice(getDisplayPrice(product, goldRate))}
                 </p>
               </Link>
               <WishlistQuickButton slug={product.slug} />

@@ -7,7 +7,15 @@ import { getDisplayPrice, type Product } from '@/lib/mock-products';
 import { useLocale } from '@/lib/locale-context';
 import WishlistQuickButton from '@/components/wishlist-quick-button';
 
-export default function WishlistContent({ products }: { products: Product[] }) {
+export default function WishlistContent({
+  products,
+  goldRate,
+}: {
+  products: Product[];
+  // [6 Dec 2026] Live 24K/10g gold rate — see components/new-arrivals-row.tsx's
+  // comment on the same prop for why this is threaded down instead of fetched here.
+  goldRate?: number;
+}) {
   const { wishlist } = useWishlist();
   const { formatPrice } = useLocale();
   const items = products.filter((p) => wishlist.includes(p.slug));
@@ -54,7 +62,7 @@ export default function WishlistContent({ products }: { products: Product[] }) {
                   </p>
                   <p className="mt-1 line-clamp-2 w-full text-[13px] font-medium leading-[1.35] text-ink sm:text-[14px]">{product.name}</p>
                   <p className="mt-1 text-[13px] leading-[1.35] text-muted">
-                    {formatPrice(getDisplayPrice(product))}
+                    {formatPrice(getDisplayPrice(product, goldRate))}
                   </p>
                 </div>
               </Link>

@@ -85,8 +85,15 @@ export function calculatePrice(input: PricingInput): PricingResult {
 }
 
 // 24K gold rate — client-supplied (6 Nov 2026): ₹1,41,776 per 10g.
-// Still a manually-set rate, not a live MCX feed — replace with a live API
-// value once a provider is chosen (see OPEN QUESTIONS above).
+// [6 Dec 2026] This is now the FALLBACK ONLY, not the primary source — a
+// live rate (gold-api.com, refreshed every few hours) is read instead via
+// lib/gold-rate.ts's getLiveGoldRate24kPer10g(), everywhere this used to be
+// imported directly. This constant stays here and keeps its old 6 Nov value
+// so that function (and anything that still calls getDisplayPrice()/
+// computeBasePrice() without passing a rate) never breaks even if the live
+// feed or the database is unreachable — see lib/gold-rate.ts for the full
+// story and supabase/migrations/0010_gold_rate_settings.sql for where the
+// live value actually lives.
 export const TEST_GOLD_RATE_24K_PER_10G = 141776;
 
 // Making charge — client-supplied (30 Nov 2026): flat ₹1,500 per gram of

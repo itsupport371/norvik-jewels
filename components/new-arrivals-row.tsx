@@ -30,7 +30,17 @@ function Arrow({ direction }: { direction: 'left' | 'right' }) {
   );
 }
 
-export default function NewArrivalsRow({ products }: { products: Product[] }) {
+export default function NewArrivalsRow({
+  products,
+  goldRate,
+}: {
+  products: Product[];
+  // [6 Dec 2026] Live 24K/10g gold rate, fetched server-side by app/page.tsx
+  // via lib/gold-rate.ts and passed down — this is a client component so it
+  // can't fetch it itself. getDisplayPrice() falls back to the last-known
+  // manual rate if this is ever omitted.
+  goldRate?: number;
+}) {
   const { formatPrice } = useLocale();
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
@@ -121,7 +131,7 @@ export default function NewArrivalsRow({ products }: { products: Product[] }) {
                   {product.name}
                 </p>
                 <p className="mt-1 text-[13px] leading-[1.35] text-inknavy/60">
-                  {formatPrice(getDisplayPrice(product))}
+                  {formatPrice(getDisplayPrice(product, goldRate))}
                 </p>
               </div>
             </Link>

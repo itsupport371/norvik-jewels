@@ -104,13 +104,19 @@ export function buildSizeOptions(mode: 'one' | 'ring-run') {
   }));
 }
 
-export function computeBasePrice(v: ProductFormValue): number {
+// [6 Dec 2026] `goldRate` is now a parameter instead of always reading
+// TEST_GOLD_RATE_24K_PER_10G directly — ProductForm is a client component,
+// so its parent page (app/admin/products/new/page.tsx or
+// app/admin/products/[id]/edit/page.tsx) fetches the live rate server-side
+// via lib/gold-rate.ts and passes it down. The default keeps this safe for
+// any caller that doesn't pass one.
+export function computeBasePrice(v: ProductFormValue, goldRate: number = TEST_GOLD_RATE_24K_PER_10G): number {
   const metalOptions = buildMetalOptions(v.metal_option_keys);
   const firstKarat = metalOptions[0]?.label.match(/^(\d+)/)?.[1];
   const karat = firstKarat === '9' || firstKarat === '14' ? Number(firstKarat) : 18;
 
   const pricing = calculatePrice({
-    goldRate24kPer10g: TEST_GOLD_RATE_24K_PER_10G,
+    goldRate24kPer10g: goldRate,
     desiredKarat: karat as 9 | 14 | 18,
     goldWeightGrams: v.gold_weight_grams,
     makingChargePerGram: MAKING_CHARGE_PER_GRAM, // flat ₹1500/gm, client (30 Nov 2026) — same constant used sitewide, see lib/pricing.ts
@@ -130,7 +136,15 @@ export function computeBasePrice(v: ProductFormValue): number {
   return subtotal + gstAmount;
 }
 
-export default function ProductForm({ initial }: { initial: ProductFormValue }) {
+export default function ProductForm({
+  initial,
+  goldRate24kPer10g,
+}: {
+  initial: ProductFormValue;
+  // [6 Dec 2026] Live 24K/10g gold rate, fetched server-side by this
+  // component's parent page — see computeBasePrice()'s comment above.
+  goldRate24kPer10g?: number;
+}) {
   const router = useRouter();
   const [v, setV] = useState<ProductFormValue>(initial);
   const [slugTouched, setSlugTouched] = useState(Boolean(initial.slug));
@@ -138,7 +152,7 @@ export default function ProductForm({ initial }: { initial: ProductFormValue }) 
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const estimatedPrice = useMemo(() => computeBasePrice(v), [v]);
+  const estimatedPrice = useMemo(() => computeBasePrice(v, goldRate24kPer10g), [v, goldRate24kPer10g]);
 
   // Safety check (7 Oct 2026): a product with no photos should never be
   // publishable — it would show up live on the site with a broken/blank
@@ -229,7 +243,7 @@ export default function ProductForm({ initial }: { initial: ProductFormValue }) 
       gold_weight_grams: v.gold_weight_grams,
       diamond_piece_count: v.diamond_piece_count,
       diamond_carat_total: v.diamond_carat_total,
-      base_price: computeBasePrice(v),
+      base_price: computeBasePrice(v, goldRate24kPer10g),
       currency: '₹',
       is_signature: v.is_signature,
       status: v.status,

@@ -3,6 +3,7 @@ import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
 import ShopContent from '@/components/shop-content';
 import { getAllProductsServer } from '@/lib/products-server';
+import { getLiveGoldRate24kPer10g } from '@/lib/gold-rate';
 
 export const dynamic = 'force-dynamic';
 
@@ -60,11 +61,12 @@ export function generateMetadata({
 
 export default async function ShopPage() {
   const products = await getAllProductsServer();
+  const goldRate24kPer10g = await getLiveGoldRate24kPer10g();
   return (
     <>
       <SiteHeader />
       <Suspense fallback={null}>
-        <ShopContent products={products} />
+        <ShopContent products={products} goldRate={goldRate24kPer10g} />
       </Suspense>
       <SiteFooter />
     </>

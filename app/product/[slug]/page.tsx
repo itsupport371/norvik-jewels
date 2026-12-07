@@ -3,6 +3,7 @@ import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
 import ProductConfigurator from '@/components/product-configurator';
 import { getProductBySlugServer, getRelatedServer } from '@/lib/products-server';
+import { getLiveGoldRate24kPer10g } from '@/lib/gold-rate';
 
 // Phase 5: the real catalogue is a Draft/Publish workflow in Supabase, not a
 // fixed list known at build time, so this can no longer be statically
@@ -20,6 +21,8 @@ export default async function ProductPage({ params }: { params: { slug: string }
   }
 
   const related = await getRelatedServer(product.category, product.slug);
+  // Fetched once per page load, server-side — see lib/gold-rate.ts.
+  const goldRate24kPer10g = await getLiveGoldRate24kPer10g();
 
   return (
     <>
@@ -30,7 +33,7 @@ export default async function ProductPage({ params }: { params: { slug: string }
             be empty white space next to Specifications on desktop, instead
             of sitting as its own full-width section below everything. See
             components/related-products.tsx for the reasoning. */}
-        <ProductConfigurator product={product} related={related} />
+        <ProductConfigurator product={product} related={related} goldRate24kPer10g={goldRate24kPer10g} />
       </main>
       <SiteFooter />
     </>

@@ -14,7 +14,7 @@ import {
 } from '@/lib/mock-products';
 import ProductSpecifications from '@/components/product-specifications';
 import RelatedProducts from '@/components/related-products';
-import { calculatePrice, TEST_GOLD_RATE_24K_PER_10G, MAKING_CHARGE_PER_GRAM } from '@/lib/pricing';
+import { calculatePrice, MAKING_CHARGE_PER_GRAM } from '@/lib/pricing';
 import { useWishlist } from '@/lib/wishlist-context';
 import { useCart } from '@/lib/cart-context';
 import { useLocale } from '@/lib/locale-context';
@@ -90,9 +90,16 @@ function CardGrid({
 export default function ProductConfigurator({
   product,
   related,
+  goldRate24kPer10g,
 }: {
   product: Product;
   related: Product[];
+  // [6 Dec 2026] Used to be a direct import of the hardcoded
+  // TEST_GOLD_RATE_24K_PER_10G constant. This is a client component, so it
+  // can't fetch the live rate itself — its parent (app/product/[slug]/
+  // page.tsx) fetches it server-side via lib/gold-rate.ts and passes it
+  // down here. See lib/gold-rate.ts for the full story.
+  goldRate24kPer10g: number;
 }) {
   const router = useRouter();
   const [activeImage, setActiveImage] = useState(0);
@@ -245,7 +252,7 @@ export default function ProductConfigurator({
     : 100000; // placeholder — pending client confirmation (non-Ring/Earring categories)
 
   const rawPricing = calculatePrice({
-    goldRate24kPer10g: TEST_GOLD_RATE_24K_PER_10G,
+    goldRate24kPer10g,
     desiredKarat: karat,
     goldWeightGrams: effectiveGoldWeight,
     makingChargePerGram: MAKING_CHARGE_PER_GRAM, // flat ₹1500/gm, client (30 Nov 2026)

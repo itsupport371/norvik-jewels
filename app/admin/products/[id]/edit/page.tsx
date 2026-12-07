@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import ProductForm, { type ProductFormValue } from '../../product-form';
+import { getLiveGoldRate24kPer10g } from '@/lib/gold-rate';
 
 type MetalOption = { label: string; metalColor?: string };
 
@@ -44,5 +45,7 @@ export default async function EditProductPage({ params }: { params: { id: string
     status: product.status ?? 'draft',
   };
 
-  return <ProductForm initial={initial} />;
+  const goldRate24kPer10g = await getLiveGoldRate24kPer10g();
+
+  return <ProductForm initial={initial} goldRate24kPer10g={goldRate24kPer10g} />;
 }

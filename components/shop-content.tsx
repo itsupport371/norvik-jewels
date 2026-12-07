@@ -79,8 +79,8 @@ function toggleInArray(list: string[], value: string) {
 // `ignoreGroup` — used to compute each filter option's own count against
 // "everything else you've already picked," the way real storefront filter
 // counts work (pick a category, and the metal counts update to match it).
-function productMatches(p: Product, f: Filters, ignoreGroup?: keyof Filters) {
-  const price = getDisplayPrice(p);
+function productMatches(p: Product, f: Filters, ignoreGroup?: keyof Filters, goldRate?: number) {
+  const price = getDisplayPrice(p, goldRate);
 
   const categoryOk =
     ignoreGroup === "categories" || f.categories.length === 0 || f.categories.includes(p.category);
@@ -139,7 +139,15 @@ function deriveFilterOptions(products: Product[]) {
   };
 }
 
-export default function ShopContent({ products }: { products: Product[] }) {
+export default function ShopContent({
+  products,
+  goldRate,
+}: {
+  products: Product[];
+  // [6 Dec 2026] Live 24K/10g gold rate — see components/new-arrivals-row.tsx's
+  // comment on the same prop for why this is threaded down instead of fetched here.
+  goldRate?: number;
+}) {
   const searchParams = useSearchParams();
   const initialCategory = searchParams.get("category");
   const collectionParam = searchParams.get("collection");
@@ -177,11 +185,11 @@ export default function ShopContent({ products }: { products: Product[] }) {
   }, [normalizedInitialCategory, isSignatureCollection, isBestsellers]);
 
   const filtered = useMemo(() => {
-    let list = products.filter((p) => productMatches(p, filters));
+    let list = products.filter((p) => productMatches(p, filters, undefined, goldRate));
     if (sort === "price-low") {
-      list = [...list].sort((a, b) => getDisplayPrice(a) - getDisplayPrice(b));
+      list = [...list].sort((a, b) => getDisplayPrice(a, goldRate) - getDisplayPrice(b, goldRate));
     } else if (sort === "price-high") {
-      list = [...list].sort((a, b) => getDisplayPrice(b) - getDisplayPrice(a));
+      list = [...list].sort((a, b) => getDisplayPrice(b, goldRate) - getDisplayPrice(a, goldRate));
     }
     return list;
   }, [products, filters, sort]);
@@ -232,7 +240,7 @@ export default function ShopContent({ products }: { products: Product[] }) {
         title="Product Type"
         items={options.categories.map((cat) => {
           const count = products.filter(
-            (p) => p.category === cat && productMatches(p, filters, "categories")
+            (p) => p.category === cat && productMatches(p, filters, "categories", goldRate)
           ).length;
           return (
             <FilterCheckbox
@@ -254,7 +262,7 @@ export default function ShopContent({ products }: { products: Product[] }) {
           const count = products.filter(
             (p) =>
               p.metalOptions.some((m) => m.label === metal) &&
-              productMatches(p, filters, "metals")
+              productMatches(p, filters, "metals", goldRate)
           ).length;
           return (
             <FilterCheckbox
@@ -272,8 +280,8 @@ export default function ShopContent({ products }: { products: Product[] }) {
         {PRICE_RANGES.map((range) => {
           const count = products.filter(
             (p) =>
-              priceInRange(getDisplayPrice(p), range.key) &&
-              productMatches(p, filters, "priceRanges")
+              priceInRange(getDisplayPrice(p, goldRate), range.key) &&
+              productMatches(p, filters, "priceRanges", goldRate)
           ).length;
           return (
             <FilterCheckbox
@@ -294,7 +302,7 @@ export default function ShopContent({ products }: { products: Product[] }) {
           const count = products.filter(
             (p) =>
               weightInRange(p.goldWeightGrams, range.key) &&
-              productMatches(p, filters, "weights")
+              productMatches(p, filters, "weights", goldRate)
           ).length;
           return (
             <FilterCheckbox
@@ -320,7 +328,7 @@ export default function ShopContent({ products }: { products: Product[] }) {
                 (p) =>
                   p.category === "Rings" &&
                   p.sizeOptions.some((s) => s.label === label) &&
-                  productMatches(p, filters, "sizes")
+                  productMatches(p, filters, "sizes", goldRate)
               ).length;
               return (
                 <FilterCheckbox
@@ -343,7 +351,7 @@ export default function ShopContent({ products }: { products: Product[] }) {
             checked={filters.diamondOnly}
             onChange={() => setFilters((f) => ({ ...f, diamondOnly: !f.diamondOnly }))}
             label="With Diamond"
-            count={products.filter((p) => Boolean(p.diamond) && productMatches(p, filters, "diamondOnly")).length}
+            count={products.filter((p) => Boolean(p.diamond) && productMatches(p, filters, "diamondOnly", goldRate)).length}
           />,
         ]}
       />
@@ -357,7 +365,7 @@ export default function ShopContent({ products }: { products: Product[] }) {
             onChange={() => setFilters((f) => ({ ...f, signatureOnly: !f.signatureOnly }))}
             label="Signature Collection"
             count={
-              products.filter((p) => Boolean(p.isSignature) && productMatches(p, filters, "signatureOnly"))
+              products.filter((p) => Boolean(p.isSignature) && productMatches(p, filters, "signatureOnly", goldRate))
                 .length
             }
           />,
@@ -504,7 +512,7 @@ export default function ShopContent({ products }: { products: Product[] }) {
                         {product.name}
                       </p>
                       <p className="mt-1 text-[13px] leading-[1.35] text-muted">
-                        {formatPrice(getDisplayPrice(product))}
+                        {formatPrice(getDisplayPrice(product, goldRate))}
                       </p>
                     </div>
                   </Link>
