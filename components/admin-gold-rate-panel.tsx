@@ -88,8 +88,8 @@ export default function AdminGoldRatePanel({ initialRate, initialUpdatedAt, init
     <div className="mt-4 max-w-xl border border-line bg-white p-6">
       <p className="text-[13px] font-medium uppercase tracking-[0.06em] text-muted">Gold Rate (24K, per 10g)</p>
       <p className="mt-2 text-[13px] leading-[1.6] text-charcoal">
-        Used across the whole site for every product price. A scheduled job refreshes this automatically every 6
-        hours from gold-api.com; you can also refresh it on demand or type in a number by hand below.
+        Used across the whole site for every product price. A scheduled job refreshes this automatically once a
+        day from gold-api.com; you can also refresh it on demand (below) or type in a number by hand to override it.
       </p>
 
       <div className="mt-4 flex items-center gap-3">
