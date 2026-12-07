@@ -2,7 +2,7 @@
   "crons": [
     {
       "path": "/api/cron/update-gold-rate",
-      "schedule": "0 */6 * * *"
+      "schedule": "0 3 * * *"
     }
   ]
 }
