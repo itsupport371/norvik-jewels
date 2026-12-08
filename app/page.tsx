@@ -93,19 +93,23 @@ export default async function HomePage() {
               awkward-looking row). A fixed grid always breaks evenly: 2 per
               row on phones (4 tiny circles side by side was too cramped),
               4 per row from `sm:` up, so 8 categories read as a clean 2x4. */}
-          <div className="grid grid-cols-2 justify-items-center gap-x-8 gap-y-10 sm:grid-cols-4 sm:gap-x-10 lg:gap-x-14">
+          {/* [8 Dec 2026] Tiles sized up per client request ("shop by category
+              size increase") — circles went from 96/128/144px to
+              112/160/192px across the three breakpoints; gaps and the label
+              max-width widened to match so the bigger circles don't crowd. */}
+          <div className="grid grid-cols-2 justify-items-center gap-x-10 gap-y-12 sm:grid-cols-4 sm:gap-x-12 lg:gap-x-16">
             {categoryTiles.map((c) => (
               <Link key={c.label} href={c.href} className="group flex flex-col items-center gap-3 text-center">
-                <div className="relative h-24 w-24 overflow-hidden rounded-full sm:h-32 sm:w-32 lg:h-36 lg:w-36">
+                <div className="relative h-28 w-28 overflow-hidden rounded-full sm:h-40 sm:w-40 lg:h-48 lg:w-48">
                   <Image
                     src={c.image}
                     alt={`${c.label} collection`}
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-110"
-                    sizes="(min-width: 1024px) 144px, (min-width: 640px) 128px, 96px"
+                    sizes="(min-width: 1024px) 192px, (min-width: 640px) 160px, 112px"
                   />
                 </div>
-                <span className="max-w-[110px] text-[13px] font-medium leading-[1.35] text-inknavy transition-colors duration-300 group-hover:text-antiquegold sm:text-[14px]">
+                <span className="max-w-[140px] text-[13px] font-medium leading-[1.35] text-inknavy transition-colors duration-300 group-hover:text-antiquegold sm:text-[14px]">
                   {c.label}
                 </span>
               </Link>
