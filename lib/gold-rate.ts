@@ -55,8 +55,18 @@ export async function getLiveGoldRate24kPer10g(): Promise<number> {
 // 1 troy ounce in grams — client's own formula uses this exact figure.
 const TROY_OZ_TO_GRAM = 31.1034768;
 
+// [8 Dec 2026] gold-api.com's XAU/INR price is the raw INTERNATIONAL spot
+// rate, which ran ~20% below India's actual local bullion/jewellery market
+// rate (flagged when this integration was first tested, confirmed again
+// once live). Client (Kabir sir) confirmed in a call: add a flat 15% margin
+// on top of the raw converted rate so it tracks the local market instead of
+// the international one. This is applied once, here, so every caller
+// (cron + admin refresh) and every page downstream automatically gets the
+// marked-up rate — nothing else needed to change.
+const LOCAL_MARKET_PREMIUM = 1.15;
+
 // Shared by both routes that can trigger a live refresh:
-//   - app/api/cron/update-gold-rate/route.ts (scheduled, every few hours)
+//   - app/api/cron/update-gold-rate/route.ts (scheduled, once a day)
 //   - app/api/admin/refresh-gold-rate/route.ts (admin's own "Refresh Now"
 //     button on /admin/settings)
 // Fetches gold-api.com's XAU/INR price and applies the client's formula:
@@ -64,9 +74,10 @@ const TROY_OZ_TO_GRAM = 31.1034768;
 // gold-api.com's `price` field for /price/XAU/INR is already XAU/USD x
 // USD/INR (it does that multiplication server-side and separately reports
 // the USD/INR factor it used as `exchangeRate`), so this only needs the
-// remaining /31.1034768*10 step. Returns null on ANY failure — bad status,
-// unexpected shape, network error — never throws, so a caller can just
-// treat null as "skip this run, keep the old value."
+// remaining /31.1034768*10 step, then the 15% local-market markup above.
+// Returns null on ANY failure — bad status, unexpected shape, network
+// error — never throws, so a caller can just treat null as "skip this run,
+// keep the old value."
 export async function fetchSpotRateFromApi(): Promise<number | null> {
   try {
     const res = await fetch('https://api.gold-api.com/price/XAU/INR', { cache: 'no-store' });
@@ -80,7 +91,8 @@ export async function fetchSpotRateFromApi(): Promise<number | null> {
       console.error('fetchSpotRateFromApi: unexpected response shape', data);
       return null;
     }
-    const rate24kPer10g = (pricePerTroyOzInr / TROY_OZ_TO_GRAM) * 10;
+    const rawRate24kPer10g = (pricePerTroyOzInr / TROY_OZ_TO_GRAM) * 10;
+    const rate24kPer10g = rawRate24kPer10g * LOCAL_MARKET_PREMIUM;
     return Math.round(rate24kPer10g * 100) / 100;
   } catch (err) {
     console.error('fetchSpotRateFromApi: fetch failed', err);
