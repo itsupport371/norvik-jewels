@@ -515,9 +515,20 @@ export default function ProductConfigurator({
       {/* Details & configurator — second on mobile, right column on desktop */}
       <div className="lg:col-start-2 lg:row-start-1">
         <div className="flex items-start justify-between gap-4">
-          <h1 className="font-sans text-[14px] font-medium leading-[1.35] text-ink sm:text-[15px]">
-            {product.name}
-          </h1>
+          <div>
+            <h1 className="font-sans text-[14px] font-medium leading-[1.35] text-ink sm:text-[15px]">
+              {product.name}
+            </h1>
+            {/* [8 Dec 2026] Client: Tanmaniya (mangalsutra-style) pieces are
+                sold as the pendant only, no chain included — note this on
+                the product page ONLY, not on listing cards (shop/search/
+                wishlist/home), per client's follow-up correction. Rendered
+                here rather than baked into the stored `name`, so it never
+                leaks onto any card that reuses product.name. */}
+            {product.category === 'Tanmaniya' && (
+              <p className="mt-1 text-[12px] text-muted">(No Chain, Only Pendant)</p>
+            )}
+          </div>
         </div>
 
         <div className="mt-3 flex items-center justify-between gap-3">
