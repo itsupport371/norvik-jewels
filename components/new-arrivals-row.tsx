@@ -5,7 +5,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { getDisplayPrice, type Product } from '@/lib/mock-products';
 import { useLocale } from '@/lib/locale-context';
-import WishlistQuickButton from '@/components/wishlist-quick-button';
 
 // Was a filled gold triangle "play button" on a glowing dark-navy circle —
 // client pointed out it read as an odd video-player icon rather than a
@@ -135,7 +134,10 @@ export default function NewArrivalsRow({
                 </p>
               </div>
             </Link>
-            <WishlistQuickButton slug={product.slug} />
+            {/* [9 Dec 2026] Client: no wishlist heart button on "The Norvik
+                Edit" (homepage New Arrivals) cards — scoped to this
+                carousel only, every other product grid (shop/search/
+                wishlist) keeps it. */}
           </div>
         ))}
       </div>
