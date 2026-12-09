@@ -23,15 +23,20 @@ export const dynamic = 'force-dynamic';
 // possible categories (lib/mock-products.ts `Product['category']`); which
 // ones actually render, and which photo each uses, is computed per-request
 // below from the real `products` list.
+// [9 Dec 2026] Client picked one specific product per category to use as
+// that tile's photo (`pinnedName`, exact `products.name` match) instead of
+// whichever product happened to be Signature/first. Falls back to the old
+// Signature-then-first logic below if the named product isn't found (e.g.
+// renamed or unpublished), so a tile never just disappears.
 const CATEGORY_TILES = [
-  { href: '/shop?category=rings', label: 'Rings' },
-  { href: '/shop?category=earrings', label: 'Earrings' },
-  { href: '/shop?category=pendants', label: 'Pendants' },
-  { href: '/shop?category=pendant set', label: 'Pendant Set' },
-  { href: '/shop?category=nose pin', label: 'Nose Pin' },
-  { href: '/shop?category=baby earrings', label: 'Baby Earrings' },
-  { href: '/shop?category=tanmaniya', label: 'Tanmaniya' },
-  { href: '/shop?category=bracelet', label: 'Bracelet' },
+  { href: '/shop?category=rings', label: 'Rings', pinnedName: 'Infinity Weave Solitaire Ring' as string | undefined },
+  { href: '/shop?category=earrings', label: 'Earrings', pinnedName: 'Luna Spiral Stud Earrings' as string | undefined },
+  { href: '/shop?category=pendants', label: 'Pendants', pinnedName: 'Infinity Lattice Pendant Set' as string | undefined },
+  { href: '/shop?category=pendant set', label: 'Pendant Set', pinnedName: undefined as string | undefined },
+  { href: '/shop?category=nose pin', label: 'Nose Pin', pinnedName: undefined as string | undefined },
+  { href: '/shop?category=baby earrings', label: 'Baby Earrings', pinnedName: undefined as string | undefined },
+  { href: '/shop?category=tanmaniya', label: 'Tanmaniya', pinnedName: 'Ribbon Bloom Tanmaniya' as string | undefined },
+  { href: '/shop?category=bracelet', label: 'Bracelet', pinnedName: undefined as string | undefined },
 ] as const;
 
 export default async function HomePage() {
@@ -40,11 +45,14 @@ export default async function HomePage() {
 
   // Keep a tile only if at least one published product in that category has
   // a real photo, and use that product's own first image as the tile photo
-  // — prefers a Signature piece (closest thing to a "best" product) when
-  // one exists, otherwise just the first match found.
+  // — the client's `pinnedName` choice wins when that exact product is
+  // found; otherwise falls back to a Signature piece, then just the first
+  // match, so a tile never disappears just because a pinned product was
+  // renamed or unpublished.
   const categoryTiles = CATEGORY_TILES.flatMap((tile) => {
     const inCategory = products.filter((p) => p.category === tile.label && p.images?.[0]);
-    const chosen = inCategory.find((p) => p.isSignature) ?? inCategory[0];
+    const pinned = tile.pinnedName ? inCategory.find((p) => p.name === tile.pinnedName) : undefined;
+    const chosen = pinned ?? inCategory.find((p) => p.isSignature) ?? inCategory[0];
     return chosen ? [{ ...tile, image: chosen.images[0] }] : [];
   });
 
