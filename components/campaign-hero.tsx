@@ -151,7 +151,20 @@ export default function CampaignHero() {
         </div>
       ))}
 
-      <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/15 to-ink/5" />
+      {/* [9 Dec 2026] Strengthened + a new left-side scrim added: the old
+          "navy"/"gold" photos were themselves dark across most of the
+          frame, so a light bottom-only fade was enough for the ivory text
+          to read. The new model photos (client-supplied) have an open
+          WHITE background behind the text instead, which that same fade
+          left too bright — text and the "Enter our world"/"Explore the
+          collections" button both washed out against it. The vertical fade
+          alone can't fix this since it's uniform left-to-right; added a
+          horizontal fade too so the left text column (bottom-left, where
+          both slides' copy always sits) is reliably dark regardless of how
+          bright that particular photo's background is, while the model on
+          the right stays clearly visible. */}
+      <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/40 to-ink/10" />
+      <div className="absolute inset-0 bg-gradient-to-r from-ink/75 via-ink/30 to-transparent sm:w-2/3" />
       {/* Constant top scrim so the transparent header's ivory logo/nav stays
           readable regardless of how bright either slide's own background is. */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/50 to-transparent" />
