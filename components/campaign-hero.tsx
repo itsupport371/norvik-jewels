@@ -46,18 +46,20 @@ type Slide = {
 const SLIDES: Slide[] = [
   {
     desktopImage: '/images/campaign-navy-desktop.jpg',
-    // New photo (Sep 2026, same butterfly-earring/ring shot now used on the
-    // login/signup pages — see auth-visual-desktop.jpg): she sits at roughly
-    // x 75-78%, y 20-46% (face to chin) in this ~16:9 crop. This section is
-    // taller than 16:9 on most desktop viewports (92vh, usually wider-aspect
-    // than the photo), so object-cover crops top/bottom — biasing y toward
-    // her face keeps her in frame instead of a centered crop clipping her.
-    desktopPosition: 'object-[75%_35%]',
+    // [9 Dec 2026] New model photo (client-supplied, black dress/ring+
+    // earrings+necklace+bracelet shot). Only one crop was supplied this
+    // time (no separate portrait version), so the same file is used for
+    // both desktop and mobile — just the object-position is tuned per
+    // breakpoint. She sits in the right ~40% of this 16:9 frame (face/
+    // jewellery around x 72-82%, y 10-45%); the open background on the left
+    // is where the text block sits on desktop. Positions verified by
+    // rendering both crops before committing.
+    desktopPosition: 'object-[72%_30%]',
     mobileImage: '/images/campaign-navy-mobile.jpg',
-    // Same photo's matching portrait crop. Face/hands sit around x 65-75%
-    // across — bias right so a narrow-phone horizontal crop doesn't push her
-    // out of frame the way a centered crop would.
-    mobilePosition: 'object-[68%_50%]',
+    // Same photo, narrower crop — biased further right/down than the
+    // desktop position so her face+jewellery stay in frame once the open
+    // background on the sides gets cropped away on a phone-width screen.
+    mobilePosition: 'object-[78%_42%]',
     eyebrow: 'NORVIK JEWELS',
     heading: ['Some light', 'stays with you.'],
     body: "One sun lingers through a Swedish summer night. The other leaves Arabia glowing as the day draws to a close. In Norvik's 18K gold, their quiet and warmth become something intimate — a piece whose meaning grows with you.",
@@ -70,15 +72,20 @@ const SLIDES: Slide[] = [
   },
   {
     // 30 Oct 2026: client replaced "Details That Endure" with the content
-    // brief's "Supporting brand story" copy instead — no new photo supplied,
-    // so the same gold/rings image set stays. CTA changed from "Explore
-    // Rings" to "Enter our world" since this slide isn't ring-specific any
-    // more. No eyebrow label, matching the reference image she sent (just
-    // heading + full body paragraph, no small uppercase line above it).
+    // brief's "Supporting brand story" copy instead. CTA changed from
+    // "Explore Rings" to "Enter our world" since this slide isn't
+    // ring-specific any more. No eyebrow label, matching the reference image
+    // she sent (just heading + full body paragraph, no small uppercase line
+    // above it).
+    // [9 Dec 2026] New model photo (client-supplied, navy turtleneck/
+    // earrings+ring shot), replacing the old gold/rings image. Same single
+    // crop used for both breakpoints again — face/jewellery sits around x
+    // 76-87%, y 6-45% of this 16:9 frame. Positions verified by rendering
+    // both crops before committing.
     desktopImage: '/images/campaign-gold-desktop.jpg',
-    desktopPosition: 'object-[75%_22%]',
+    desktopPosition: 'object-[76%_25%]',
     mobileImage: '/images/campaign-gold-mobile.jpg',
-    mobilePosition: 'object-[62%_42%]',
+    mobilePosition: 'object-[80%_40%]',
     eyebrow: '',
     heading: ['Born between', 'two suns.'],
     body: 'One shines through the night in a Swedish summer. The other pours gold across Arabia every evening. Norvik lives where their light meets — in 18K gold that holds the calm of the North and the fire of the East.',
