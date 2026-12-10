@@ -125,7 +125,7 @@ export default function CampaignHero() {
   }, [index]);
 
   return (
-    <section className="relative h-[92vh] min-h-[640px] w-full overflow-hidden bg-ink">
+    <section className="relative h-[92vh] min-h-[640px] w-full overflow-hidden bg-scandi">
       {SLIDES.map((slide, i) => (
         <div
           key={slide.desktopImage}
@@ -151,23 +151,14 @@ export default function CampaignHero() {
         </div>
       ))}
 
-      {/* [9 Dec 2026] Strengthened + a new left-side scrim added: the old
-          "navy"/"gold" photos were themselves dark across most of the
-          frame, so a light bottom-only fade was enough for the ivory text
-          to read. The new model photos (client-supplied) have an open
-          WHITE background behind the text instead, which that same fade
-          left too bright — text and the "Enter our world"/"Explore the
-          collections" button both washed out against it. The vertical fade
-          alone can't fix this since it's uniform left-to-right; added a
-          horizontal fade too so the left text column (bottom-left, where
-          both slides' copy always sits) is reliably dark regardless of how
-          bright that particular photo's background is, while the model on
-          the right stays clearly visible. */}
-      <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/40 to-ink/10" />
-      <div className="absolute inset-0 bg-gradient-to-r from-ink/75 via-ink/30 to-transparent sm:w-2/3" />
-      {/* Constant top scrim so the transparent header's ivory logo/nav stays
-          readable regardless of how bright either slide's own background is. */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/50 to-transparent" />
+      {/* [10 Dec 2026] Client: "pura white hi rakh carousel don't change
+          this instead change text color" — the dark bottom/left scrims
+          added 9 Dec (to make ivory text read against these photos' open
+          white background) are reverted entirely. The photo stays exactly
+          as supplied, untouched; every bit of text/UI below is recoloured
+          dark (inknavy/charcoal/ink) instead, and the header
+          (components/header-chrome.tsx) was updated to match since it used
+          to assume a dark hero behind its own ivory logo/nav. */}
 
       {/* Scroll cue — nudges visitors down past this hero to the shop grid below. */}
       <button
@@ -176,7 +167,7 @@ export default function CampaignHero() {
           document.getElementById('shop-collection')?.scrollIntoView({ behavior: 'smooth' });
         }}
         aria-label="Scroll to shop collection"
-        className="absolute bottom-8 right-6 hidden flex-col items-center gap-2 text-ivory/80 transition-colors hover:text-ivory sm:right-16 sm:flex lg:right-24"
+        className="absolute bottom-8 right-6 hidden flex-col items-center gap-2 text-inknavy/70 transition-colors hover:text-inknavy sm:right-16 sm:flex lg:right-24"
       >
         <span className="text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em]">
           Scroll to Explore
@@ -210,7 +201,7 @@ export default function CampaignHero() {
                   {slide.eyebrow}
                 </p>
               )}
-              <h1 className="font-display max-w-2xl text-[44px] font-medium leading-[0.98] tracking-[-0.02em] text-ivory sm:text-[clamp(64px,5vw,72px)] sm:leading-[0.95]">
+              <h1 className="font-display max-w-2xl text-[44px] font-medium leading-[0.98] tracking-[-0.02em] text-inknavy sm:text-[clamp(64px,5vw,72px)] sm:leading-[0.95]">
                 {slide.heading[0]}
                 <br />
                 {slide.heading[1]}
@@ -228,21 +219,21 @@ export default function CampaignHero() {
                 <button
                   type="button"
                   onClick={() => setExpanded((prev) => ({ ...prev, [i]: true }))}
-                  className="mt-4 inline-block text-left text-[12px] font-medium uppercase leading-[1.2] tracking-[0.1em] text-ivory/85 underline underline-offset-4 transition-colors hover:text-ivory sm:text-[13px]"
+                  className="mt-4 inline-block text-left text-[12px] font-medium uppercase leading-[1.2] tracking-[0.1em] text-charcoal underline underline-offset-4 transition-colors hover:text-inknavy sm:text-[13px]"
                 >
                   Read more
                 </button>
               ) : (
                 slide.body && (
                   <>
-                    <p className="mt-5 max-w-md text-[14px] leading-[1.6] text-ivory/85 sm:text-[15px]">
+                    <p className="mt-5 max-w-md text-[14px] leading-[1.6] text-charcoal sm:text-[15px]">
                       {slide.body}
                     </p>
                     {slide.showReadMore && (
                       <button
                         type="button"
                         onClick={() => setExpanded((prev) => ({ ...prev, [i]: false }))}
-                        className="mt-3 inline-block text-left text-[12px] font-medium uppercase leading-[1.2] tracking-[0.1em] text-ivory/85 underline underline-offset-4 transition-colors hover:text-ivory sm:text-[13px]"
+                        className="mt-3 inline-block text-left text-[12px] font-medium uppercase leading-[1.2] tracking-[0.1em] text-charcoal underline underline-offset-4 transition-colors hover:text-inknavy sm:text-[13px]"
                       >
                         Read less
                       </button>
@@ -252,16 +243,16 @@ export default function CampaignHero() {
               )}
               <Link
                 href={slide.ctaHref}
-                className="mt-8 inline-block bg-ivory px-8 py-3.5 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink transition-opacity hover:opacity-90 sm:text-[12px]"
+                className="mt-8 inline-block bg-ink px-8 py-3.5 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ivory transition-opacity hover:opacity-90 sm:text-[12px]"
               >
                 {slide.ctaLabel}
               </Link>
               {slide.secondaryLabel && slide.secondaryHref && (
-                <p className="mt-4 text-[13px] leading-[1.5] text-ivory/70">
+                <p className="mt-4 text-[13px] leading-[1.5] text-charcoal/80">
                   {slide.secondaryText}{' '}
                   <Link
                     href={slide.secondaryHref}
-                    className="font-medium text-ivory underline decoration-[#D9BE93] underline-offset-4 hover:text-[#D9BE93]"
+                    className="font-medium text-inknavy underline decoration-antiquegold underline-offset-4 hover:text-antiquegold"
                   >
                     {slide.secondaryLabel}
                   </Link>
@@ -280,7 +271,7 @@ export default function CampaignHero() {
                 onClick={() => setIndex(i)}
                 aria-label={`Go to slide ${i + 1}`}
                 className={`h-1.5 rounded-full transition-all ${
-                  i === index ? 'w-6 bg-[#D9BE93]' : 'w-1.5 bg-ivory/40'
+                  i === index ? 'w-6 bg-antiquegold' : 'w-1.5 bg-inknavy/25'
                 }`}
               />
             ))}

@@ -37,10 +37,19 @@ export default function HeaderChrome({
   products: Product[];
 }) {
   // On pages with a full-bleed hero (currently just the homepage), the header
-  // starts transparent so it blends into the hero photo's own dark
-  // background instead of sitting on top of it as a solid white bar — then
-  // solidifies to the normal white header as soon as the visitor scrolls or
-  // hovers over it, so the nav is always easy to read once they interact.
+  // starts transparent so it has no background box of its own while
+  // floating over the hero — then solidifies to the normal white
+  // header-with-border as soon as the visitor scrolls or hovers over it.
+  // [10 Dec 2026] CampaignHero's own backdrop is now plain white (client:
+  // "pura white hi rakh carousel... instead change text color" — darkening
+  // the new banner photos was reverted in favour of just recolouring the
+  // hero's own text), so the dark-logo/ivory-text styling this header used
+  // to show while `!solid` (meant for a dark photo behind it) would now be
+  // invisible against that white backdrop. Every `solid ? A : B` below has
+  // been collapsed to just `A` — this header reads as "solid-styled" at all
+  // times now, `transparentOnHero` only still controls whether it carries
+  // its own background box/border before the visitor scrolls (see the JSX
+  // below), not text/logo colour.
   const [scrolled, setScrolled] = useState(!transparentOnHero);
   const [hovered, setHovered] = useState(false);
 
@@ -89,7 +98,7 @@ export default function HeaderChrome({
         } ${
           solid
             ? 'border-warmstone bg-scandi py-2 text-inknavy/80'
-            : 'border-transparent bg-transparent py-2 text-ivory/90'
+            : 'border-transparent bg-transparent py-2 text-inknavy/80'
         }`}
       >
         <div className="flex items-center gap-1.5">
@@ -128,7 +137,7 @@ export default function HeaderChrome({
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open menu"
-              className={`flex items-center transition-colors lg:hidden ${solid ? 'text-inknavy' : 'text-ivory'}`}
+              className="flex items-center text-inknavy transition-colors lg:hidden"
             >
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
                 <path d="M3 6h18" />
@@ -140,7 +149,7 @@ export default function HeaderChrome({
             {/* Logo */}
             <Link href="/" className="flex items-center">
               <Image
-                src={solid ? '/images/logo-full-jewels-light.png' : '/images/logo-full-jewels-dark.png'}
+                src="/images/logo-full-jewels-light.png"
                 alt="Norvik Jewels"
                 width={280}
                 height={93}
@@ -151,9 +160,7 @@ export default function HeaderChrome({
 
           {/* Nav — placeholder links until those pages are built */}
           <nav
-            className={`hidden items-center gap-8 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.02em] transition-colors duration-300 lg:flex ${
-              solid ? 'text-inknavy/85' : 'text-ivory'
-            }`}
+            className="hidden items-center gap-8 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-inknavy/85 transition-colors duration-300 lg:flex"
           >
             {NAV_CATEGORIES.map((cat) => (
               <Link key={cat.href} href={cat.href} className="transition-colors hover:text-antiquegold">
@@ -195,9 +202,7 @@ export default function HeaderChrome({
               instead of the search icon's exact x-position; see the
               positioning comment in search-trigger.tsx for why. */}
           <div
-            className={`relative flex items-center gap-3 transition-colors duration-300 sm:gap-5 ${
-              solid ? 'text-inknavy/80' : 'text-ivory'
-            }`}
+            className="relative flex items-center gap-3 text-inknavy/80 transition-colors duration-300 sm:gap-5"
           >
             {/* Below 1024px the utility bar above (which carries this on
                 desktop) is hidden entirely, and until now the only other
@@ -209,7 +214,7 @@ export default function HeaderChrome({
             <div className="lg:hidden">
               <LocaleSwitcher />
             </div>
-            <SearchTrigger light={!solid} products={products} />
+            <SearchTrigger products={products} />
             <Link href={accountHref} aria-label="Account" className="relative transition-colors hover:text-antiquegold">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
                 <circle cx="12" cy="8" r="4" />
