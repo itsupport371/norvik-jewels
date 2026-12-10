@@ -63,18 +63,26 @@ export default async function HomePage() {
           reverted the whole Swarovski / Lab Grown Diamonds hero redesign
           (2 Dec 2026, tried several directions: a floating collection-picker
           card, a two-panel split hero, then a single-photo hero with the
-          two collection cards). Back to the original CampaignHero carousel,
-          `transparentOnHero` restored on the header to match — CampaignHero
-          is built around a transparent/fixed header floating over it (own
-          top scrim for the logo/nav), not a sticky one. See
-          components/homepage-split-hero.tsx and
+          two collection cards). Back to the original CampaignHero carousel.
+          See components/homepage-split-hero.tsx and
           components/homepage-collection-tabs.tsx — left in the codebase,
           just no longer rendered here (same "kept, not deleted" pattern
           used elsewhere in this file for removed sections); the two
           /collections/swarovski and /collections/lab-grown-diamonds
           placeholder pages are left in place too, just unlinked from the
-          homepage now. */}
-      <SiteHeader transparentOnHero />
+          homepage now.
+          [10 Dec 2026] `transparentOnHero` removed again — client reported
+          the header menu wasn't visible ("header menu is not visible in
+          desktop view"). It was floating with no background box of its own
+          until scrolled, which only reads fine when the hero photo directly
+          behind it happens to be plain/open at that exact viewport width;
+          the new client-supplied hero photos don't guarantee that at every
+          width (their open background sits in a different place than the
+          old photo's did), so the logo/nav sat directly on the model's hair
+          at several widths and effectively disappeared. SiteHeader now
+          renders the same way it does on every other page — solid white
+          background, sticky — removing that whole class of bug for good. */}
+      <SiteHeader />
       <main className="bg-ivory">
         <CampaignHero />
 
