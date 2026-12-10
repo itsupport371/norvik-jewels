@@ -219,7 +219,7 @@ export default function CampaignHero() {
                   {slide.eyebrow}
                 </p>
               )}
-              <h1 className="font-display max-w-2xl text-[44px] font-medium leading-[0.98] tracking-[-0.02em] text-ivory sm:text-[clamp(64px,5vw,72px)] sm:leading-[0.95] sm:text-inknavy">
+              <h1 className="font-display w-full max-w-2xl break-words text-[44px] font-medium leading-[0.98] tracking-[-0.02em] text-ivory sm:text-[clamp(64px,5vw,72px)] sm:leading-[0.95] sm:text-inknavy">
                 {slide.heading[0]}
                 <br />
                 {slide.heading[1]}
