@@ -1,33 +1,32 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { getDisplayPrice, type Product } from '@/lib/mock-products';
 import { useLocale } from '@/lib/locale-context';
 
-// Was a filled gold triangle "play button" on a glowing dark-navy circle —
-// client pointed out it read as an odd video-player icon rather than a
-// scroll arrow, and asked this be restyled to match the thin-bordered
-// antiquegold arrows now used for photo navigation on the product page
-// (28 Sep 2026). Same chevron glyph, same square-with-thin-border treatment.
-function Arrow({ direction }: { direction: 'left' | 'right' }) {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d={direction === 'left' ? 'M15 18l-6-6 6-6' : 'M9 6l6 6-6 6'} />
-    </svg>
-  );
-}
+// [10 Dec 2026] Client: "The Norvik Edit" should be a self-playing carousel
+// with no visible nav buttons at all (previous version had thin-bordered
+// antiquegold arrow squares — removed entirely, not just hidden), and on
+// phones it should show exactly 2 cards at a time instead of the old
+// 42%-width cards (~2.3 visible, an awkward partial third card peeking in).
+//
+// How this works:
+//   - Card width is tuned per breakpoint so a whole number of cards (2 on
+//     phones, 3 on tablets, 4 on desktop) fits the row exactly, accounting
+//     for the gap between them (`calc(50% - Xpx)` etc., X = half the gap).
+//   - `snap-x snap-mandatory` + `snap-start` on each card makes the browser
+//     settle on a clean card boundary after any scroll (auto or manual),
+//     so it never stops mid-card.
+//   - A plain `setInterval` advances one "page" (one scroller-width) at a
+//     time and loops back to the start when it reaches the end — no
+//     external carousel library, same lightweight approach as
+//     components/campaign-hero.tsx's `useCarousel`.
+//   - Autoplay pauses while the visitor is actually touching/dragging the
+//     row (pointerdown -> pointerup/pointercancel), so it doesn't fight a
+//     manual swipe, and resumes after they let go.
+const AUTOPLAY_INTERVAL_MS = 3500;
 
 export default function NewArrivalsRow({
   products,
@@ -42,72 +41,52 @@ export default function NewArrivalsRow({
 }) {
   const { formatPrice } = useLocale();
   const scrollerRef = useRef<HTMLDivElement>(null);
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(false);
-
-  function updateArrows() {
-    const el = scrollerRef.current;
-    if (!el) return;
-    setCanScrollLeft(el.scrollLeft > 4);
-    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 4);
-  }
+  const pausedRef = useRef(false);
 
   useEffect(() => {
-    updateArrows();
     const el = scrollerRef.current;
-    if (!el) return;
-    el.addEventListener('scroll', updateArrows, { passive: true });
-    window.addEventListener('resize', updateArrows);
-    return () => {
-      el.removeEventListener('scroll', updateArrows);
-      window.removeEventListener('resize', updateArrows);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    if (!el || products.length <= 1) return;
+
+    const id = setInterval(() => {
+      if (pausedRef.current) return;
+      const atEnd = el.scrollLeft >= el.scrollWidth - el.clientWidth - 4;
+      el.scrollTo({
+        left: atEnd ? 0 : el.scrollLeft + el.clientWidth,
+        behavior: 'smooth',
+      });
+    }, AUTOPLAY_INTERVAL_MS);
+
+    return () => clearInterval(id);
   }, [products.length]);
 
-  function scroll(direction: 'left' | 'right') {
-    const el = scrollerRef.current;
-    if (!el) return;
-    const amount = el.clientWidth * 0.8 * (direction === 'left' ? -1 : 1);
-    el.scrollBy({ left: amount, behavior: 'smooth' });
+  function pause() {
+    pausedRef.current = true;
+  }
+  function resume() {
+    pausedRef.current = false;
   }
 
   return (
     <div className="relative">
-      {/* Left/right nav — thin-bordered antiquegold squares, same look as the
-          product page's photo-nav arrows, instead of the old glowing
-          gold-on-navy "play button" circles. Fade out (and stop taking
-          clicks) once there's nothing further to scroll to on that side. */}
-      <button
-        type="button"
-        onClick={() => scroll('left')}
-        aria-label="Scroll to previous products"
-        className={`absolute left-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center border border-warmstone bg-softwhite text-antiquegold transition-all duration-300 hover:border-antiquegold hover:bg-antiquegold hover:text-white sm:h-10 sm:w-10 ${
-          canScrollLeft ? 'opacity-100' : 'pointer-events-none opacity-0'
-        }`}
+      {/* Single auto-playing row (not a wrapping grid) — client wanted the
+          products to stay side-by-side, not stack into more rows, and to
+          move on its own with no nav buttons at all. Native scrollbar
+          hidden (no-scrollbar, in globals.css); snap makes it still feel
+          precise without the old arrow buttons. Pausing on pointerdown
+          lets a visitor swipe through manually on touch devices without
+          autoplay yanking it away mid-gesture. */}
+      <div
+        ref={scrollerRef}
+        onPointerDown={pause}
+        onPointerUp={resume}
+        onPointerCancel={resume}
+        onPointerLeave={resume}
+        className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 sm:gap-5"
       >
-        <Arrow direction="left" />
-      </button>
-      <button
-        type="button"
-        onClick={() => scroll('right')}
-        aria-label="Scroll to more products"
-        className={`absolute right-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center border border-warmstone bg-softwhite text-antiquegold transition-all duration-300 hover:border-antiquegold hover:bg-antiquegold hover:text-white sm:h-10 sm:w-10 ${
-          canScrollRight ? 'opacity-100' : 'pointer-events-none opacity-0'
-        }`}
-      >
-        <Arrow direction="right" />
-      </button>
-
-      {/* Single scrollable row (not a wrapping grid) — client wanted the
-          products to stay side-by-side, not stack into more rows. Native
-          scrollbar hidden (no-scrollbar, in globals.css) since the arrow
-          buttons above are the intended way to navigate. */}
-      <div ref={scrollerRef} className="no-scrollbar flex gap-4 overflow-x-auto scroll-smooth pb-2 sm:gap-5">
         {products.map((product) => (
           <div
             key={product.slug}
-            className="group relative w-[42%] shrink-0 sm:w-[30%] lg:w-[23%]"
+            className="group relative w-[calc(50%-8px)] shrink-0 snap-start sm:w-[calc(33.333%-14px)] lg:w-[calc(25%-15px)]"
           >
             <Link
               href={`/product/${product.slug}`}
