@@ -27,14 +27,21 @@ export type Product = {
   name: string;
   // Client-requested category list (Sep 2026). "Necklaces" was renamed to
   // "Pendants" to match the client's own naming — the existing swan-pendant
-  // products didn't change, just their category label. The last four are
+  // products didn't change, just their category label. The last three are
   // brand-new placeholder categories (see the products below) pending real
   // catalogue data and photography from the client.
+  // [11 Dec 2026] "Pendant Set" removed entirely (client: "humko pendant set
+  // category nahi rakhni hein should be pendant only not pendant set") — it
+  // was one of these placeholder categories, with no real catalogue data
+  // behind it; client decided against keeping it as its own category at
+  // all, not just renaming it. Anything under it belongs in "Pendants"
+  // instead. See supabase/migrations/0011_remove_pendant_set_category.sql
+  // for the matching database-side change (re-categorizes any real products
+  // and drops it from the category check constraint).
   category:
     | 'Rings'
     | 'Earrings'
     | 'Pendants'
-    | 'Pendant Set'
     | 'Nose Pin'
     | 'Baby Earrings'
     | 'Tanmaniya'
@@ -635,7 +642,7 @@ export const products: Product[] = [
   },
 
   // ---------- Placeholder entries for new categories (Sep 2026) ----------
-  // Client asked for these 4 new categories to exist on the site. There's no
+  // Client asked for these new categories to exist on the site. There's no
   // real product data or photography for them yet, so each one below is a
   // single stand-in SKU built from images already in the catalogue — just
   // enough for the category to actually show up in the Shop filters and the
@@ -643,27 +650,10 @@ export const products: Product[] = [
   // category list and naming before real catalogue data comes in. Every
   // field (name, price, images, description) here is a placeholder to be
   // replaced once the client sends real SKUs.
-  {
-    slug: 'pendant-set-placeholder',
-    name: 'Pendant & Earring Set (Placeholder)',
-    category: 'Pendant Set',
-    images: ['/images/swan-pendant-b-white.jpg', '/images/swan-pendant-b-yellow.jpg'],
-    metalImages: {
-      white: '/images/swan-pendant-b-white.jpg',
-      yellow: '/images/swan-pendant-b-yellow.jpg',
-    },
-    basePrice: 95000,
-    currency: '₹',
-    description:
-      'PLACEHOLDER — reusing the Swan Pendant Signature photos until real matching-set photography is provided. A pendant-and-earring set is meant to pair two coordinated pieces sold together; swap in the real SKU once the client confirms this category.',
-    metalOptions: [
-      { label: '9 KT White Gold', priceModifier: 0, stock: 'Made to Order', metalColor: 'white' },
-      { label: '18 KT White Gold', priceModifier: 0, stock: 'Made to Order', metalColor: 'white' },
-      { label: '18 KT Yellow Gold', priceModifier: 300, stock: 'Made to Order', metalColor: 'yellow' },
-    ],
-    sizeOptions: [{ label: 'One Size', priceModifier: 0, stock: 'Made to Order' }],
-    goldWeightGrams: 4.5,
-  },
+  // [11 Dec 2026] "Pendant Set" placeholder removed — client doesn't want
+  // this as a category at all (see the `category` type comment above), not
+  // just renamed, so there's nothing to hold a placeholder slot for any
+  // more.
   {
     slug: 'baby-earrings-placeholder',
     name: 'Baby Stud Earrings (Placeholder)',

@@ -13,11 +13,12 @@ import type { Product } from '@/lib/mock-products';
 // longer has a "Shop" dropdown — client asked to show the main categories
 // directly in the nav line instead ("shop ki jagah saare options dikha line
 // wise ring earring tanmaniya pendants"). Hardcoded to these 4 named
-// categories, not all 8 live ones — Pendant Set, Nose Pin, Baby Earrings and
-// Bracelet are still reachable from the Shop page's own filters, just not
-// from the header. Module-level (not derived from `products`) since the
-// client named these specifically, unlike the old SHOP_CATEGORIES list this
-// replaces.
+// categories, not all the live ones — Nose Pin, Baby Earrings and Bracelet
+// are still reachable from the Shop page's own filters, just not from the
+// header. Module-level (not derived from `products`) since the client named
+// these specifically, unlike the old SHOP_CATEGORIES list this replaces.
+// ("Pendant Set" used to be in that "not in header" list too — removed
+// entirely as a category, 11 Dec 2026, see lib/mock-products.ts.)
 const NAV_CATEGORIES = [
   { label: 'Rings', href: '/shop?category=rings' },
   { label: 'Earrings', href: '/shop?category=earrings' },

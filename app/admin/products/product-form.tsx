@@ -5,11 +5,15 @@ import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { calculatePrice, TEST_GOLD_RATE_24K_PER_10G, MAKING_CHARGE_PER_GRAM } from '@/lib/pricing';
 
+// [11 Dec 2026] "Pendant Set" removed — client doesn't want it as a
+// category at all ("humko pendant set category nahi rakhni hein should be
+// pendant only not pendant set"); use "Pendants" for these instead. See
+// lib/mock-products.ts and supabase/migrations/0011_remove_pendant_set_category.sql
+// for the matching type/database changes.
 export const CATEGORIES = [
   'Rings',
   'Earrings',
   'Pendants',
-  'Pendant Set',
   'Nose Pin',
   'Baby Earrings',
   'Tanmaniya',

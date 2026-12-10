@@ -11,10 +11,13 @@ export const dynamic = 'force-dynamic';
 // Metadata section (rows 140-143). Categories are a query param here
 // (/shop?category=...), not separate routes, so this maps the live
 // category values (lib/mock-products.ts) onto the brief's closest matching
-// row rather than inventing new ones — "Pendants"/"Pendant Set" both read
-// as the brief's "Necklaces and Pendants" row. Anything else (Tanmaniya,
-// Nose Pin, Baby Earrings, or no category) falls back to a generic title
-// since the brief has no row for it.
+// row rather than inventing new ones — "Pendants" reads as the brief's
+// "Necklaces and Pendants" row. Anything else (Tanmaniya, Nose Pin, Baby
+// Earrings, or no category) falls back to a generic title since the brief
+// has no row for it.
+// [11 Dec 2026] "Pendant Set" entry removed — client no longer wants it as
+// a category at all (see lib/mock-products.ts and app/page.tsx for the
+// matching removal).
 const CATEGORY_METADATA: Record<string, { title: string; description: string }> = {
   rings: {
     title: '18K Gold Rings | Norvik Jewels',
@@ -22,11 +25,6 @@ const CATEGORY_METADATA: Record<string, { title: string; description: string }> 
       'Explore Norvik Jewels rings in 18K gold. Discover considered forms and view the materials, dimensions, and details of each piece.',
   },
   pendants: {
-    title: '18K Gold Necklaces and Pendants | Norvik Jewels',
-    description:
-      'Explore 18K gold necklaces and pendants by Norvik Jewels. Find a personal expression through considered form and a quiet kind of light.',
-  },
-  'pendant set': {
     title: '18K Gold Necklaces and Pendants | Norvik Jewels',
     description:
       'Explore 18K gold necklaces and pendants by Norvik Jewels. Find a personal expression through considered form and a quiet kind of light.',

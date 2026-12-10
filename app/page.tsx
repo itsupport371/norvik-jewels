@@ -19,20 +19,23 @@ export const dynamic = 'force-dynamic';
 // that have no real published products yet — client wants only the
 // categories that actually exist in the catalogue, each tile using a real
 // photo from one of its own products instead of a generic placeholder.
-// `href`/`label` for all 8 stay here since they're the fixed set of
-// possible categories (lib/mock-products.ts `Product['category']`); which
-// ones actually render, and which photo each uses, is computed per-request
-// below from the real `products` list.
+// `href`/`label` for all stay here since they're the fixed set of possible
+// categories (lib/mock-products.ts `Product['category']`); which ones
+// actually render, and which photo each uses, is computed per-request below
+// from the real `products` list.
 // [9 Dec 2026] Client picked one specific product per category to use as
 // that tile's photo (`pinnedName`, exact `products.name` match) instead of
 // whichever product happened to be Signature/first. Falls back to the old
 // Signature-then-first logic below if the named product isn't found (e.g.
 // renamed or unpublished), so a tile never just disappears.
+// [11 Dec 2026] "Pendant Set" tile removed — client: "humko pendant set
+// category nahi rakhni hein should be pendant only not pendant set". It's
+// gone from the category type/admin form/Supabase check constraint too (see
+// lib/mock-products.ts and supabase/migrations/0011_remove_pendant_set_category.sql).
 const CATEGORY_TILES = [
   { href: '/shop?category=rings', label: 'Rings', pinnedName: 'Infinity Weave Solitaire Ring' as string | undefined },
   { href: '/shop?category=earrings', label: 'Earrings', pinnedName: 'Luna Spiral Stud Earrings' as string | undefined },
   { href: '/shop?category=pendants', label: 'Pendants', pinnedName: 'Infinity Lattice Pendant Set' as string | undefined },
-  { href: '/shop?category=pendant set', label: 'Pendant Set', pinnedName: undefined as string | undefined },
   { href: '/shop?category=nose pin', label: 'Nose Pin', pinnedName: undefined as string | undefined },
   { href: '/shop?category=baby earrings', label: 'Baby Earrings', pinnedName: undefined as string | undefined },
   { href: '/shop?category=tanmaniya', label: 'Tanmaniya', pinnedName: 'Ribbon Bloom Tanmaniya' as string | undefined },
