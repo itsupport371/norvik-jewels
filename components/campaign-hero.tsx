@@ -88,14 +88,21 @@ const SLIDES: Slide[] = [
     // desktop sees (same reason slide 1's mobile crop needed the same
     // treatment back on 10 Dec), so `mobilePosition`'s old 80% put almost
     // nothing but her face/shoulder in frame — zero open background left
-    // for the text to sit on. Shifted left to 62% — earring and jewellery
-    // stay in frame, with enough open space on the left again. Desktop
-    // already had plenty of open space at 76% (checked at 800/1024/1440px
-    // wide — no change needed there), so only `mobilePosition` moved.
+    // for the text to sit on. First tried 62%, checked only in an offline
+    // render — but on the LIVE site at 390/360/414px wide (this hero is
+    // h-[92vh] min-h-[640px], not the shorter height the offline test
+    // assumed) that undershot badly: it showed mostly blank white
+    // background with just a sliver of hair/ear at the very edge, client's
+    // "cut off" screenshot. Re-tested directly on the live mobile site
+    // across several x values and landed on 78% — earring, eye and hand/
+    // ring all clearly in frame with open space still left for the text,
+    // confirmed at 360/390/414px. Desktop already had plenty of open space
+    // at 76% (checked at 800/1024/1440px wide — no change needed there), so
+    // only `mobilePosition` moved.
     desktopImage: '/images/campaign-gold-desktop.jpg',
     desktopPosition: 'object-[76%_25%]',
     mobileImage: '/images/campaign-gold-mobile.jpg',
-    mobilePosition: 'object-[62%_30%]',
+    mobilePosition: 'object-[78%_30%]',
     eyebrow: '',
     heading: ['Born between', 'two suns.'],
     body: 'One shines through the night in a Swedish summer. The other pours gold across Arabia every evening. Norvik lives where their light meets — in 18K gold that holds the calm of the North and the fire of the East.',
