@@ -161,14 +161,27 @@ export default function ClientCarePage() {
             of this page, above Guidance. Copy is the brief's own "Fit"
             pillar text (already used in the grid above), given the bigger
             featured treatment here since it's the one pillar with a real,
-            on-brand photo already in the project (the ring sizing shot). */}
+            on-brand photo already in the project (the ring sizing shot).
+            [11 Dec 2026, client] "client care mein iski alignment proper kar
+            de" — ring-size-guide.jpg is a wide (1819x865) screenshot of a
+            reference chart: two size tables side by side with a big blank
+            gap between them (and the Norvik logo in the top-left corner).
+            `object-cover` centres the crop, and the image's horizontal
+            centre falls right in that blank gap — so visitors were seeing a
+            sliver of each table with a large dead gap in between, and the
+            logo corner cut off, not the actual alignment issue it looked
+            like. Switched to `object-contain` (plus a background colour
+            sampled from the chart's own cream backdrop, so any letterboxed
+            edge blends in) so the whole chart — both tables, the logo,
+            everything — is always shown in full, never cropped into that
+            gap, at any screen width. */}
         <section id="fit" className="grid grid-cols-1 lg:grid-cols-2">
-          <div className="relative aspect-[4/3] lg:aspect-auto">
+          <div className="relative aspect-[4/3] bg-[#e3d5bb] lg:aspect-auto">
             <Image
               src="/images/ring-size-guide.jpg"
               alt="Norvik Jewels ring sizing guidance"
               fill
-              className="object-cover"
+              className="object-contain"
               sizes="(min-width: 1024px) 50vw, 100vw"
             />
           </div>
