@@ -82,10 +82,20 @@ const SLIDES: Slide[] = [
     // crop used for both breakpoints again — face/jewellery sits around x
     // 76-87%, y 6-45% of this 16:9 frame. Positions verified by rendering
     // both crops before committing.
+    // [11 Dec 2026, client] "blue girl wala banner mein photo thoda left
+    // side align karo... taaki mobile and desktop mein proper dikhe" — on a
+    // phone, this is a much narrower vertical slice of the same photo than
+    // desktop sees (same reason slide 1's mobile crop needed the same
+    // treatment back on 10 Dec), so `mobilePosition`'s old 80% put almost
+    // nothing but her face/shoulder in frame — zero open background left
+    // for the text to sit on. Shifted left to 62% — earring and jewellery
+    // stay in frame, with enough open space on the left again. Desktop
+    // already had plenty of open space at 76% (checked at 800/1024/1440px
+    // wide — no change needed there), so only `mobilePosition` moved.
     desktopImage: '/images/campaign-gold-desktop.jpg',
     desktopPosition: 'object-[76%_25%]',
     mobileImage: '/images/campaign-gold-mobile.jpg',
-    mobilePosition: 'object-[80%_40%]',
+    mobilePosition: 'object-[62%_30%]',
     eyebrow: '',
     heading: ['Born between', 'two suns.'],
     body: 'One shines through the night in a Swedish summer. The other pours gold across Arabia every evening. Norvik lives where their light meets — in 18K gold that holds the calm of the North and the fire of the East.',
