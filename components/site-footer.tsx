@@ -195,21 +195,23 @@ export default async function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-2 border-t border-white/10 pt-6 text-[13px] leading-[1.35] text-white/40 sm:flex-row sm:items-start sm:justify-between">
-          <div className="space-y-1">
-            <p>
-              © {new Date().getFullYear()} Norvik Jewels Private Limited. All
-              rights reserved.
-            </p>
-            <p>CIN: U47733PN2026PTC262332 · Incorporated in India</p>
-          </div>
-          {/* Physical address still not shown on the storefront (6 Nov 2026,
-              client instruction: "address mat show kar website mein"); the
-              full registered address is published on the policy pages
-              instead (Terms §2, Grievance Redressal §7). Phone/email below
-              updated 30 Nov 2026 to the new India support number and the
-              now-canonical norvikjewels.com email. */}
-          <p>+91 88474 46303 · info@norvikjewels.com</p>
+        {/* Physical address still not shown on the storefront (6 Nov 2026,
+            client instruction: "address mat show kar website mein"); the
+            full registered address is published on the policy pages instead
+            (Terms §2, Grievance Redressal §7).
+            [11 Dec 2026, client] This row used to split copyright/CIN
+            (left) and phone/email (right) on a wide screen. Client sent two
+            annotated screenshots: "Remove" over the phone/email line and
+            "Centre align" over the copyright/CIN block — the phone/email
+            line is gone now (still reachable via the "Contact Us" link
+            above and the policy pages), and with only the one block left,
+            the whole row is just centered rather than split/justified. */}
+        <div className="mt-14 flex flex-col items-center gap-1 border-t border-white/10 pt-6 text-center text-[13px] leading-[1.35] text-white/40">
+          <p>
+            © {new Date().getFullYear()} Norvik Jewels Private Limited. All
+            rights reserved.
+          </p>
+          <p>CIN: U47733PN2026PTC262332 · Incorporated in India</p>
         </div>
       </div>
     </footer>
