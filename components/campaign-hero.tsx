@@ -102,13 +102,23 @@ const SLIDES: Slide[] = [
     // clears the heading/CTA button cleanly only at 66% and below, while
     // 66% still keeps the earring, ear and a good slice of the face in
     // frame with open space on the left — confirmed clean at 360/390/414px.
-    // Desktop already had plenty of open space at 76% (checked at
-    // 800/1024/1440px wide — no change needed there), so only
+    // [11 Dec 2026, follow-up 2] Client's next screenshot of 66% still
+    // showed it as "cut" — but that screenshot had Chrome DevTools docked
+    // open on the right, eating ~120px of the actual page width, so the
+    // real content area she was looking at wasn't a genuine phone width/
+    // aspect at all (not reproducible on an actual phone or in a proper
+    // device-emulation view). Re-checked on true phone widths
+    // (360/390/414px, no devtools involved): 66% under-showed the face
+    // compared to 72%, which brings the eye/nose/lips fully into frame
+    // while the hand/ring still stays clear of the heading and the "Enter
+    // our world" button at all three widths — settled on 72% as the
+    // better balance. Desktop already had plenty of open space at 76%
+    // (checked at 800/1024/1440px wide — no change needed there), so only
     // `mobilePosition` moved.
     desktopImage: '/images/campaign-gold-desktop.jpg',
     desktopPosition: 'object-[76%_25%]',
     mobileImage: '/images/campaign-gold-mobile.jpg',
-    mobilePosition: 'object-[66%_28%]',
+    mobilePosition: 'object-[72%_30%]',
     eyebrow: '',
     heading: ['Born between', 'two suns.'],
     body: 'One shines through the night in a Swedish summer. The other pours gold across Arabia every evening. Norvik lives where their light meets — in 18K gold that holds the calm of the North and the fire of the East.',
