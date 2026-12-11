@@ -153,25 +153,23 @@ export default function OurWorldPage() {
             "Founder" site-wide (4 Nov 2026, client instruction), and the
             placeholder campaign photo swapped for her own portrait
             (public/images/founder-portrait.jpg, client-supplied). Sign-off
-            name used exactly as given in the brief. */}
-        <section id="co-founder" className="grid grid-cols-1 lg:grid-cols-2">
-          <div className="relative order-first aspect-[4/3] bg-white lg:order-none lg:aspect-auto">
-            <Image
-              src="/images/founder-portrait.jpg"
-              alt="Neha S Shah, Founder, Norvik Jewels"
-              fill
-              className="object-contain"
-              sizes="(min-width: 1024px) 50vw, 100vw"
-            />
-          </div>
-          <div className="flex flex-col items-start justify-center bg-white px-8 py-16 lg:px-16">
+            name used exactly as given in the brief.
+            [11 Dec 2026, client] "next isme se ye photo remove kar de and
+            then text alignment center kar dena" — portrait removed
+            entirely (file left in place, unused, per the project's usual
+            "never delete, just stop referencing" pattern) along with the
+            2-column grid it needed; this is now a single centered column,
+            matching how the page's other text-only sections (e.g. the
+            closing brand line below) are already centered. */}
+        <section id="co-founder" className="bg-white px-6 py-16 text-center lg:py-20">
+          <div className="mx-auto flex max-w-2xl flex-col items-center">
             <p className="mb-3 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
               Founder
             </p>
-            <h2 className="font-display mb-6 max-w-md text-[28px] font-medium leading-[1.1] tracking-[-0.01em] text-ink sm:text-[36px]">
+            <h2 className="font-display mb-6 text-[28px] font-medium leading-[1.1] tracking-[-0.01em] text-ink sm:text-[36px]">
               A life between two worlds.
             </h2>
-            <div className="max-w-md space-y-4 text-[14px] leading-[1.7] text-charcoal sm:text-[15px]">
+            <div className="space-y-4 text-[14px] leading-[1.7] text-charcoal sm:text-[15px]">
               <p>
                 When I moved to Sweden, I was not planning to create a jewellery
                 house. But living there changed the way I understood beauty. I
