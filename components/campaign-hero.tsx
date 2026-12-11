@@ -93,16 +93,22 @@ const SLIDES: Slide[] = [
     // h-[92vh] min-h-[640px], not the shorter height the offline test
     // assumed) that undershot badly: it showed mostly blank white
     // background with just a sliver of hair/ear at the very edge, client's
-    // "cut off" screenshot. Re-tested directly on the live mobile site
-    // across several x values and landed on 78% — earring, eye and hand/
-    // ring all clearly in frame with open space still left for the text,
-    // confirmed at 360/390/414px. Desktop already had plenty of open space
-    // at 76% (checked at 800/1024/1440px wide — no change needed there), so
-    // only `mobilePosition` moved.
+    // "cut off" screenshot.
+    // [11 Dec 2026, follow-up] Moved to 78% next — but at that x the raised
+    // hand/ring sits right on top of the "Born between" heading text itself
+    // (visible in the client's next screenshot, same "cut ho rahi hein"
+    // complaint — this time the TEXT reading as interrupted by the hand,
+    // not the photo missing). Re-tested live across x=66–78%: the hand
+    // clears the heading/CTA button cleanly only at 66% and below, while
+    // 66% still keeps the earring, ear and a good slice of the face in
+    // frame with open space on the left — confirmed clean at 360/390/414px.
+    // Desktop already had plenty of open space at 76% (checked at
+    // 800/1024/1440px wide — no change needed there), so only
+    // `mobilePosition` moved.
     desktopImage: '/images/campaign-gold-desktop.jpg',
     desktopPosition: 'object-[76%_25%]',
     mobileImage: '/images/campaign-gold-mobile.jpg',
-    mobilePosition: 'object-[78%_30%]',
+    mobilePosition: 'object-[66%_28%]',
     eyebrow: '',
     heading: ['Born between', 'two suns.'],
     body: 'One shines through the night in a Swedish summer. The other pours gold across Arabia every evening. Norvik lives where their light meets — in 18K gold that holds the calm of the North and the fire of the East.',
