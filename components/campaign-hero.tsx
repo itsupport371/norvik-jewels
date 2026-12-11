@@ -157,26 +157,31 @@ export default function CampaignHero() {
           white background) are reverted entirely. The photo stays exactly
           as supplied, untouched.
           [10 Dec 2026, follow-up] Client reported the mobile crop ("mobile
-          view kuch bhi text and dikh raha") — turns out `mobilePosition`
-          for both slides sits right on top of the model's dark hair/dress
-          (the mobile crop is a much narrower vertical slice of the same
-          photo than desktop sees, so the open plain-background area visible
-          on desktop isn't visible on a phone at all — there's no object-
-          position value that shows both the open background AND keeps her
-          face/jewellery in frame on that narrow a slice). So dark text,
-          which reads fine on desktop's open background, went straight back
-          to being nearly invisible on mobile for the same reason the old
-          ivory text was invisible on desktop. Fix: text below is ivory
-          (light) by default — correct for the mobile crop — and switches to
-          dark (inknavy/charcoal) at `sm:` and up, where the desktop crop's
-          open background takes over. Still just a text-colour change, never
-          the photo, per the client's instruction — just applied per
-          breakpoint since the two crops have opposite-brightness backdrops.
-          The CTA button is untouched by any of this — it's always had its
-          own solid dark fill, so it was never affected by what's behind it.
-          header-chrome.tsx was also changed: it no longer floats
-          transparent over this hero at all (see that file's own comment) —
-          its background wasn't reliably over open space either. */}
+          view kuch bhi text and dikh raha") — tried making mobile text ivory
+          (light) instead of dark, reasoning that `mobilePosition`'s narrow
+          vertical slice sits mostly over dark hair/dress. header-chrome.tsx
+          was changed too: it no longer floats transparent over this hero at
+          all (see that file's own comment) — its background wasn't
+          reliably over open space either.
+          [11 Dec 2026] Client: "mobile mein still text nahi dikh raha white
+          hein isiliye usko dark blue kar de" — on her actual phone the
+          ivory text wasn't working either (the mobile crop isn't uniformly
+          dark the way the 9 Dec test render assumed — it varies by exact
+          device width/aspect, landing on lighter skin tones in places too).
+          Rather than keep guessing a single colour that depends on exactly
+          which bit of a photo sits behind it, every piece of text below is
+          back to one dark colour (inknavy/charcoal, matching the desktop
+          look) at every breakpoint, PLUS a soft light `text-shadow` halo
+          that's only active below `sm:` (removed entirely at `sm:` and up,
+          where it's not needed) — it's invisible on the open white
+          background but gives the dark text enough of a light "glow" to
+          stay readable wherever the mobile crop happens to be darker
+          (hair/dress), without requiring the text colour itself to track
+          which part of the photo it's sitting over. Still never touches the
+          photo itself, per the client's original instruction — purely a
+          text treatment. The CTA button is untouched by any of this — it's
+          always had its own solid dark fill, so it was never affected by
+          what's behind it. */}
 
       {/* Scroll cue — nudges visitors down past this hero to the shop grid below. */}
       <button
@@ -219,7 +224,7 @@ export default function CampaignHero() {
                   {slide.eyebrow}
                 </p>
               )}
-              <h1 className="font-display w-full max-w-2xl break-words text-[44px] font-medium leading-[0.98] tracking-[-0.02em] text-ivory sm:text-[clamp(64px,5vw,72px)] sm:leading-[0.95] sm:text-inknavy">
+              <h1 className="font-display w-full max-w-2xl break-words text-[44px] font-medium leading-[0.98] tracking-[-0.02em] text-inknavy [text-shadow:0_2px_14px_rgba(255,255,255,0.85)] sm:text-[clamp(64px,5vw,72px)] sm:leading-[0.95] sm:[text-shadow:none]">
                 {slide.heading[0]}
                 <br />
                 {slide.heading[1]}
@@ -237,21 +242,21 @@ export default function CampaignHero() {
                 <button
                   type="button"
                   onClick={() => setExpanded((prev) => ({ ...prev, [i]: true }))}
-                  className="mt-4 inline-block text-left text-[12px] font-medium uppercase leading-[1.2] tracking-[0.1em] text-ivory/90 underline underline-offset-4 transition-colors hover:text-ivory sm:text-[13px] sm:text-charcoal sm:hover:text-inknavy"
+                  className="mt-4 inline-block text-left text-[12px] font-medium uppercase leading-[1.2] tracking-[0.1em] text-charcoal [text-shadow:0_1px_10px_rgba(255,255,255,0.85)] underline underline-offset-4 transition-colors hover:text-inknavy sm:text-[13px] sm:[text-shadow:none]"
                 >
                   Read more
                 </button>
               ) : (
                 slide.body && (
                   <>
-                    <p className="mt-5 max-w-md text-[14px] leading-[1.6] text-ivory/90 sm:text-[15px] sm:text-charcoal">
+                    <p className="mt-5 max-w-md text-[14px] leading-[1.6] text-charcoal [text-shadow:0_1px_10px_rgba(255,255,255,0.85)] sm:text-[15px] sm:[text-shadow:none]">
                       {slide.body}
                     </p>
                     {slide.showReadMore && (
                       <button
                         type="button"
                         onClick={() => setExpanded((prev) => ({ ...prev, [i]: false }))}
-                        className="mt-3 inline-block text-left text-[12px] font-medium uppercase leading-[1.2] tracking-[0.1em] text-ivory/90 underline underline-offset-4 transition-colors hover:text-ivory sm:text-[13px] sm:text-charcoal sm:hover:text-inknavy"
+                        className="mt-3 inline-block text-left text-[12px] font-medium uppercase leading-[1.2] tracking-[0.1em] text-charcoal [text-shadow:0_1px_10px_rgba(255,255,255,0.85)] underline underline-offset-4 transition-colors hover:text-inknavy sm:text-[13px] sm:[text-shadow:none]"
                       >
                         Read less
                       </button>
@@ -266,11 +271,11 @@ export default function CampaignHero() {
                 {slide.ctaLabel}
               </Link>
               {slide.secondaryLabel && slide.secondaryHref && (
-                <p className="mt-4 text-[13px] leading-[1.5] text-ivory/80 sm:text-charcoal/80">
+                <p className="mt-4 text-[13px] leading-[1.5] text-charcoal/80 [text-shadow:0_1px_10px_rgba(255,255,255,0.85)] sm:[text-shadow:none]">
                   {slide.secondaryText}{' '}
                   <Link
                     href={slide.secondaryHref}
-                    className="font-medium text-ivory underline decoration-antiquegold underline-offset-4 hover:text-antiquegold sm:text-inknavy"
+                    className="font-medium text-inknavy underline decoration-antiquegold underline-offset-4 hover:text-antiquegold"
                   >
                     {slide.secondaryLabel}
                   </Link>
@@ -288,8 +293,8 @@ export default function CampaignHero() {
                 key={i}
                 onClick={() => setIndex(i)}
                 aria-label={`Go to slide ${i + 1}`}
-                className={`h-1.5 rounded-full transition-all ${
-                  i === index ? 'w-6 bg-antiquegold' : 'w-1.5 bg-ivory/40 sm:bg-inknavy/25'
+                className={`h-1.5 rounded-full shadow-[0_0_6px_rgba(255,255,255,0.6)] transition-all sm:shadow-none ${
+                  i === index ? 'w-6 bg-antiquegold' : 'w-1.5 bg-inknavy/30'
                 }`}
               />
             ))}
