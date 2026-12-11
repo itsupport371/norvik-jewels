@@ -32,10 +32,18 @@ export const dynamic = 'force-dynamic';
 // category nahi rakhni hein should be pendant only not pendant set". It's
 // gone from the category type/admin form/Supabase check constraint too (see
 // lib/mock-products.ts and supabase/migrations/0011_remove_pendant_set_category.sql).
+// [11 Dec 2026, follow-up] Client: "jo bhi products name mein pendant set
+// hein waha sirf pendant chahiye" — same thing, but in product NAMES this
+// time, not just the category. The Pendants tile's own pinned product was
+// named "Infinity Lattice Pendant Set", renamed to "Infinity Lattice
+// Pendant" (see supabase/migrations/0012_rename_pendant_set_in_product_names.sql
+// for the matching database rename) — updated here to match or this tile's
+// pinnedName lookup would stop finding it and silently fall back to the old
+// Signature-then-first logic.
 const CATEGORY_TILES = [
   { href: '/shop?category=rings', label: 'Rings', pinnedName: 'Infinity Weave Solitaire Ring' as string | undefined },
   { href: '/shop?category=earrings', label: 'Earrings', pinnedName: 'Luna Spiral Stud Earrings' as string | undefined },
-  { href: '/shop?category=pendants', label: 'Pendants', pinnedName: 'Infinity Lattice Pendant Set' as string | undefined },
+  { href: '/shop?category=pendants', label: 'Pendants', pinnedName: 'Infinity Lattice Pendant' as string | undefined },
   { href: '/shop?category=nose pin', label: 'Nose Pin', pinnedName: undefined as string | undefined },
   { href: '/shop?category=baby earrings', label: 'Baby Earrings', pinnedName: undefined as string | undefined },
   { href: '/shop?category=tanmaniya', label: 'Tanmaniya', pinnedName: 'Ribbon Bloom Tanmaniya' as string | undefined },
