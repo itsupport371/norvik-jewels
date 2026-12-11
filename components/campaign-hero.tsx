@@ -112,13 +112,29 @@ const SLIDES: Slide[] = [
     // compared to 72%, which brings the eye/nose/lips fully into frame
     // while the hand/ring still stays clear of the heading and the "Enter
     // our world" button at all three widths — settled on 72% as the
-    // better balance. Desktop already had plenty of open space at 76%
+    // better balance.
+    // [11 Dec 2026, follow-up 3] Client sent a genuine phone screenshot
+    // (Android Chrome, status bar visible) of 72% and called it "ganda"
+    // (messy/ugly) — at that x the crop is an extreme close-up of just the
+    // eye/ear with her hand right up against the "Born between" text, which
+    // reads as cramped rather than elegant. Tried shrinking the hero's
+    // height instead of shifting x (reasoning: a shorter box reveals a
+    // wider slice of the photo) — tested in an offline render against the
+    // real image file, but that made it WORSE: a wider slice at the same x
+    // pulls in more of her hand/arm on the right, not more breathing room.
+    // Went back to shifting x alone and tested the full range 56–72% in the
+    // same offline render: 56–60% swings back to the earlier "mostly blank"
+    // problem, 68–72% keeps the hand pressed against the text. 64% is the
+    // actual sweet spot — earring and a clean 3/4 angle of her face stay in
+    // frame, with open space on the left and her hand/sleeve staying clear
+    // of the heading and the "Enter our world" button, confirmed at
+    // 360/390/414px. Desktop already had plenty of open space at 76%
     // (checked at 800/1024/1440px wide — no change needed there), so only
     // `mobilePosition` moved.
     desktopImage: '/images/campaign-gold-desktop.jpg',
     desktopPosition: 'object-[76%_25%]',
     mobileImage: '/images/campaign-gold-mobile.jpg',
-    mobilePosition: 'object-[72%_30%]',
+    mobilePosition: 'object-[64%_30%]',
     eyebrow: '',
     heading: ['Born between', 'two suns.'],
     body: 'One shines through the night in a Swedish summer. The other pours gold across Arabia every evening. Norvik lives where their light meets — in 18K gold that holds the calm of the North and the fire of the East.',
