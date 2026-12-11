@@ -205,13 +205,18 @@ export default async function SiteFooter() {
             "Centre align" over the copyright/CIN block — the phone/email
             line is gone now (still reachable via the "Contact Us" link
             above and the policy pages), and with only the one block left,
-            the whole row is just centered rather than split/justified. */}
+            the whole row is just centered rather than split/justified.
+            [11 Dec 2026, client follow-up] "CIN: ... Incorporated in India
+            ek ke niche ek" — that one line is now its own two lines (CIN
+            number, then "Incorporated in India"), instead of being joined
+            with "·". */}
         <div className="mt-14 flex flex-col items-center gap-1 border-t border-white/10 pt-6 text-center text-[13px] leading-[1.35] text-white/40">
           <p>
             © {new Date().getFullYear()} Norvik Jewels Private Limited. All
             rights reserved.
           </p>
-          <p>CIN: U47733PN2026PTC262332 · Incorporated in India</p>
+          <p>CIN: U47733PN2026PTC262332</p>
+          <p>Incorporated in India</p>
         </div>
       </div>
     </footer>

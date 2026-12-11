@@ -220,7 +220,7 @@ export default function CampaignHero() {
               style={{ opacity: i === index ? 1 : 0, pointerEvents: i === index ? 'auto' : 'none' }}
             >
               {slide.eyebrow && (
-                <p className="mb-4 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+                <p className="mb-4 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold [text-shadow:0_1px_10px_rgba(255,255,255,0.85)] sm:text-[11px] sm:[text-shadow:none]">
                   {slide.eyebrow}
                 </p>
               )}
