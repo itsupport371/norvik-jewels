@@ -236,7 +236,21 @@ export default async function HomePage() {
             /our-world Founder section only, reverted this one back. CTA
             points at the Founder Story section on /our-world
             (id="co-founder" kept as the anchor id — internal, not shown to
-            visitors), not a standalone page — there wasn't one. */}
+            visitors), not a standalone page — there wasn't one.
+            [12 Dec 2026, client via Kabir Vora: "tshirt wali founder story
+            banner"] This section reused slide 1's hero photo
+            (campaign-navy-desktop.jpg) as a placeholder; now has its own
+            dedicated photo instead — black t-shirt, gold whale/mermaid-tail
+            motif set (necklace pendant, bracelet, earring, ring), hand near
+            chin. Saved as its own file (founder-story-banner.jpg) rather
+            than reusing a hero-slide filename, so the two sections can be
+            swapped independently going forward. This section only ever uses
+            one crop at one position for both breakpoints (the container
+            just changes aspect — aspect-[4/3] on mobile, aspect-auto
+            matching the text column on desktop) — position chosen by
+            rendering both container shapes and finding a value that keeps
+            the full face, hand, and all three jewellery pieces in frame at
+            both. */}
         <section className="grid grid-cols-1 lg:grid-cols-2">
           <div className="flex flex-col items-start justify-center bg-white px-8 py-16 lg:px-16">
             <p className="mb-3 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
@@ -258,10 +272,10 @@ export default async function HomePage() {
           </div>
           <div className="relative aspect-[4/3] lg:aspect-auto">
             <Image
-              src="/images/campaign-navy-desktop.jpg"
+              src="/images/founder-story-banner.jpg"
               alt="Neha S Shah, Founder, Norvik Jewels"
               fill
-              className="object-cover object-[75%_35%]"
+              className="object-cover object-[60%_25%]"
               sizes="(min-width: 1024px) 50vw, 100vw"
             />
           </div>

@@ -46,20 +46,27 @@ type Slide = {
 const SLIDES: Slide[] = [
   {
     desktopImage: '/images/campaign-navy-desktop.jpg',
-    // [9 Dec 2026] New model photo (client-supplied, black dress/ring+
-    // earrings+necklace+bracelet shot). Only one crop was supplied this
-    // time (no separate portrait version), so the same file is used for
-    // both desktop and mobile — just the object-position is tuned per
-    // breakpoint. She sits in the right ~40% of this 16:9 frame (face/
-    // jewellery around x 72-82%, y 10-45%); the open background on the left
-    // is where the text block sits on desktop. Positions verified by
-    // rendering both crops before committing.
-    desktopPosition: 'object-[72%_30%]',
+    // [12 Dec 2026] Client (via Kabir Vora, relayed by client as "Top
+    // Banner") sent a new photo for this slide — navy blazer, sapphire +
+    // pearl flower-motif set (earring, necklace pendant, bracelet), sitting
+    // in a chair. Again only one crop was supplied (no separate portrait
+    // version), so the same file is reused for both desktop and mobile —
+    // only the object-position differs per breakpoint. She sits in the
+    // right half of this 16:9 frame (face around x 73-85%, y 5-35%;
+    // necklace pendant x 68-75%, y 55-70%); open background on the left
+    // for the text block on desktop. Positions verified by rendering both
+    // crops against the real hero container (h-[92vh] min-h-[640px], not a
+    // generic aspect box — see the slide-2 history below for why that
+    // distinction matters) before committing: full face/eye/lips kept in
+    // frame at every width, per the client's standing "pura face dikhe"
+    // preference from the slide-2 saga.
+    desktopPosition: 'object-[75%_20%]',
     mobileImage: '/images/campaign-navy-mobile.jpg',
-    // Same photo, narrower crop — biased further right/down than the
-    // desktop position so her face+jewellery stay in frame once the open
-    // background on the sides gets cropped away on a phone-width screen.
-    mobilePosition: 'object-[78%_42%]',
+    // Same photo, biased further right so the full face/earring/necklace
+    // stay in frame once the open background on the sides is cropped away
+    // on a phone-width screen; also brings the bracelet into frame at the
+    // bottom-right.
+    mobilePosition: 'object-[78%_20%]',
     eyebrow: 'NORVIK JEWELS',
     heading: ['Some light', 'stays with you.'],
     body: "One sun lingers through a Swedish summer night. The other leaves Arabia glowing as the day draws to a close. In Norvik's 18K gold, their quiet and warmth become something intimate — a piece whose meaning grows with you.",
@@ -138,10 +145,25 @@ const SLIDES: Slide[] = [
     // to be the one thing she doesn't want. Desktop already had plenty of
     // open space at 76% (checked at 800/1024/1440px wide — no change
     // needed there), so only `mobilePosition` moved.
+    // [12 Dec 2026] Client (via Kabir Vora, "Top Banner") sent a new photo
+    // for this slide too — black dress, diamond flower-motif set (earring,
+    // necklace pendant, bracelet), both hands raised near her face (one
+    // with a ring). Replaces the navy-turtleneck photo the long "blue girl"
+    // mobile-position saga above was about; none of those tuned values
+    // carry over since it's a different photo with a different
+    // composition. Same single-crop-for-both-breakpoints pattern as slide
+    // 1 above (only one crop supplied). Face/jewellery sits in the right
+    // ~30% of this 16:9 frame (face x 80-100%, y 15-50%; raised hand/ring x
+    // 45-60%, y 15-60%) — on a narrow phone crop there isn't room for both
+    // the face and the raised hand in frame at once, so per the client's
+    // explicit "pura face dikhe" preference from the slide-2 history above,
+    // full face wins and the hand is cropped rather than the reverse.
+    // Positions verified by rendering against the real hero container
+    // (h-[92vh] min-h-[640px]) before committing.
     desktopImage: '/images/campaign-gold-desktop.jpg',
-    desktopPosition: 'object-[76%_25%]',
+    desktopPosition: 'object-[70%_30%]',
     mobileImage: '/images/campaign-gold-mobile.jpg',
-    mobilePosition: 'object-[72%_30%]',
+    mobilePosition: 'object-[80%_25%]',
     eyebrow: '',
     heading: ['Born between', 'two suns.'],
     body: 'One shines through the night in a Swedish summer. The other pours gold across Arabia every evening. Norvik lives where their light meets — in 18K gold that holds the calm of the North and the fire of the East.',
