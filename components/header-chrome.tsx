@@ -148,13 +148,22 @@ export default function HeaderChrome({
             </button>
 
             {/* Logo */}
+            {/* [14 Dec 2026, client, screenshot of this header] "logo mein to
+                abhi bhi jewels nahi padh paa raha hoon" — the JEWELS subtext
+                had already been enlarged inside the source PNG itself
+                (logo-full-jewels-light.png), but at this component's actual
+                rendered size (h-10/h-11 — only 40-44px tall for the whole
+                icon+NORVIK+JEWELS lockup) it was still too small to read, no
+                matter how big it is inside the source file. Bumped the
+                rendered size instead (h-10/h-11 → h-14/h-16), width/height
+                props scaled to match the same aspect ratio. */}
             <Link href="/" className="flex items-center">
               <Image
                 src="/images/logo-full-jewels-light.png"
                 alt="Norvik Jewels"
-                width={280}
-                height={93}
-                className="h-10 w-auto sm:h-11"
+                width={380}
+                height={126}
+                className="h-14 w-auto sm:h-16"
               />
             </Link>
           </div>
@@ -259,9 +268,9 @@ export default function HeaderChrome({
               <Image
                 src="/images/logo-full-jewels-light.png"
                 alt="Norvik Jewels"
-                width={280}
-                height={93}
-                className="h-9 w-auto"
+                width={320}
+                height={106}
+                className="h-12 w-auto"
               />
               <button type="button" onClick={closeMobileMenu} aria-label="Close menu" className="text-inknavy">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
