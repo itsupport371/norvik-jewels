@@ -174,7 +174,25 @@ export default function ClientCarePage() {
             sampled from the chart's own cream backdrop, so any letterboxed
             edge blends in) so the whole chart — both tables, the logo,
             everything — is always shown in full, never cropped into that
-            gap, at any screen width. */}
+            gap, at any screen width.
+            [14 Dec 2026, client, screenshot of this section] "iski
+            alignment proper kar in client care section" — object-contain
+            was already showing the whole source file, but the source file
+            itself had a problem: it was a screenshot that cut off mid-row
+            (ring size 16/31's row was only ~12px tall at the very bottom
+            edge, the rest below it never captured). In a wide/short box
+            (this section's text column is short — just eyebrow + heading +
+            one line — so `lg:aspect-auto` gives the image a short, wide
+            row), that half-cut row became much more visible, reading as
+            "cut off"/misaligned again even though nothing was being cropped
+            by CSS. Fixed the source file directly: cropped off the
+            incomplete row (ends cleanly after ring size 15/30 now) and
+            added a uniform ~40px margin of the same cream background color
+            on all four sides (the original only had a very tight ~15-20px
+            margin around the logo/title, which also read as cramped). No
+            code change needed here — object-contain + the matching
+            background colour just handles the new, slightly different
+            aspect ratio automatically. */}
         <section id="fit" className="grid grid-cols-1 lg:grid-cols-2">
           <div className="relative aspect-[4/3] bg-[#e3d5bb] lg:aspect-auto">
             <Image
