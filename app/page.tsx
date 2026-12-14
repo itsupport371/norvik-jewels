@@ -123,20 +123,24 @@ export default async function HomePage() {
           {/* [8 Dec 2026] Tiles sized up per client request ("shop by category
               size increase") — circles went from 96/128/144px to
               112/160/192px across the three breakpoints; gaps and the label
-              max-width widened to match so the bigger circles don't crowd. */}
-          <div className="grid grid-cols-2 justify-items-center gap-x-10 gap-y-12 sm:grid-cols-4 sm:gap-x-12 lg:gap-x-16">
+              max-width widened to match so the bigger circles don't crowd.
+              [14 Dec 2026, client, screenshot of this section] "shop by
+              category badha size products ki" — sized up again:
+              112/160/192px → 144/192/224px. Gaps and the label max-width
+              widened again to match, same reasoning as 8 Dec. */}
+          <div className="grid grid-cols-2 justify-items-center gap-x-12 gap-y-14 sm:grid-cols-4 sm:gap-x-14 lg:gap-x-20">
             {categoryTiles.map((c) => (
               <Link key={c.label} href={c.href} className="group flex flex-col items-center gap-3 text-center">
-                <div className="relative h-28 w-28 overflow-hidden rounded-full sm:h-40 sm:w-40 lg:h-48 lg:w-48">
+                <div className="relative h-36 w-36 overflow-hidden rounded-full sm:h-48 sm:w-48 lg:h-56 lg:w-56">
                   <Image
                     src={c.image}
                     alt={`${c.label} collection`}
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-110"
-                    sizes="(min-width: 1024px) 192px, (min-width: 640px) 160px, 112px"
+                    sizes="(min-width: 1024px) 224px, (min-width: 640px) 192px, 144px"
                   />
                 </div>
-                <span className="max-w-[140px] text-[15px] font-medium leading-[1.35] text-inknavy transition-colors duration-300 group-hover:text-antiquegold sm:text-[16px]">
+                <span className="max-w-[160px] text-[15px] font-medium leading-[1.35] text-inknavy transition-colors duration-300 group-hover:text-antiquegold sm:text-[16px]">
                   {c.label}
                 </span>
               </Link>
