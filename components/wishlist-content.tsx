@@ -22,19 +22,19 @@ export default function WishlistContent({
 
   return (
     <main className="mx-auto max-w-7xl px-6 py-12 lg:px-10 lg:py-16">
-      <h1 className="font-display text-[26px] font-medium leading-[1.05] tracking-[-0.01em] text-ink sm:text-[36px]">
+      <h1 className="font-display text-[29px] font-medium leading-[1.05] tracking-[-0.01em] text-ink sm:text-[39px]">
         Wishlist
       </h1>
-      <p className="mt-2 text-[14px] leading-[1.6] text-muted">
+      <p className="mt-2 text-[16px] leading-[1.6] text-muted">
         {items.length} {items.length === 1 ? 'piece' : 'pieces'}
       </p>
 
       {items.length === 0 ? (
         <div className="py-20 text-center">
-          <p className="text-[14px] leading-[1.6] text-muted">Your wishlist is empty.</p>
+          <p className="text-[16px] leading-[1.6] text-muted">Your wishlist is empty.</p>
           <Link
             href="/shop"
-            className="mt-4 inline-block bg-ink px-6 py-3 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-white sm:text-[12px]"
+            className="mt-4 inline-block bg-ink px-6 py-3 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-white sm:text-[14px]"
           >
             Start Browsing
           </Link>
@@ -57,11 +57,11 @@ export default function WishlistContent({
                   />
                 </div>
                 <div className="flex h-[88px] flex-col items-center justify-center overflow-hidden px-1 text-center sm:h-[104px]">
-                  <p className="text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+                  <p className="text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
                     {product.category}
                   </p>
-                  <p className="mt-1 line-clamp-2 w-full text-[13px] font-medium leading-[1.35] text-ink sm:text-[14px]">{product.name}</p>
-                  <p className="mt-1 text-[13px] leading-[1.35] text-muted">
+                  <p className="mt-1 line-clamp-2 w-full text-[15px] font-medium leading-[1.35] text-ink sm:text-[16px]">{product.name}</p>
+                  <p className="mt-1 text-[15px] leading-[1.35] text-muted">
                     {formatPrice(getDisplayPrice(product, goldRate))}
                   </p>
                 </div>

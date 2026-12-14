@@ -36,13 +36,13 @@ export default function ContactPage() {
       <SiteHeader />
       <main>
         <section className="bg-midnight px-6 py-20 text-center lg:py-28">
-          <p className="mb-3 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+          <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
             Get in Touch
           </p>
-          <h1 className="font-display mx-auto max-w-2xl text-[30px] font-medium leading-[1.08] tracking-[-0.01em] text-softwhite sm:text-[40px]">
+          <h1 className="font-display mx-auto max-w-2xl text-[33px] font-medium leading-[1.08] tracking-[-0.01em] text-softwhite sm:text-[44px]">
             We would love to hear what brought you here.
           </h1>
-          <p className="mx-auto mt-4 max-w-lg text-[14px] leading-[1.6] text-warmstone sm:text-[15px]">
+          <p className="mx-auto mt-4 max-w-lg text-[16px] leading-[1.6] text-warmstone sm:text-[17px]">
             A piece that caught your eye. A gift you are trying to find. A
             story you would like to turn into gold. Tell us how we can help.
           </p>
@@ -52,25 +52,25 @@ export default function ContactPage() {
           <div className="mx-auto grid max-w-5xl grid-cols-1 gap-12 lg:grid-cols-[320px_1fr] lg:gap-16">
             {/* Contact details */}
             <div>
-              <h2 className="font-display mb-6 text-[20px] font-medium leading-[1.1] tracking-[-0.01em] text-inknavy">
+              <h2 className="font-display mb-6 text-[22px] font-medium leading-[1.1] tracking-[-0.01em] text-inknavy">
                 Contact Details
               </h2>
 
               <div className="space-y-6">
                 <div>
-                  <p className="text-[11px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold">
+                  <p className="text-[13px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold">
                     Email
                   </p>
-                  <a href="mailto:info@norvikjewels.com" className="mt-1 block text-[14px] text-inknavy/80 hover:text-antiquegold">
+                  <a href="mailto:info@norvikjewels.com" className="mt-1 block text-[16px] text-inknavy/80 hover:text-antiquegold">
                     info@norvikjewels.com
                   </a>
                 </div>
 
                 <div>
-                  <p className="text-[11px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold">
+                  <p className="text-[13px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold">
                     Phone / WhatsApp
                   </p>
-                  <a href="tel:+918847446303" className="mt-1 block text-[14px] text-inknavy/80 hover:text-antiquegold">
+                  <a href="tel:+918847446303" className="mt-1 block text-[16px] text-inknavy/80 hover:text-antiquegold">
                     +91 88474 46303
                   </a>
                 </div>
@@ -80,7 +80,7 @@ export default function ContactPage() {
 
             {/* Form */}
             <div>
-              <h2 className="font-display mb-6 text-[20px] font-medium leading-[1.1] tracking-[-0.01em] text-inknavy">
+              <h2 className="font-display mb-6 text-[22px] font-medium leading-[1.1] tracking-[-0.01em] text-inknavy">
                 Send a Message
               </h2>
               <ContactForm />

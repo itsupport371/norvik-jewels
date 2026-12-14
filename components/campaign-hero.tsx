@@ -270,7 +270,7 @@ export default function CampaignHero() {
         aria-label="Scroll to shop collection"
         className="absolute bottom-8 right-6 hidden flex-col items-center gap-2 text-inknavy/70 transition-colors hover:text-inknavy sm:right-16 sm:flex lg:right-24"
       >
-        <span className="text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em]">
+        <span className="text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em]">
           Scroll to Explore
         </span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="animate-bounce">
@@ -298,11 +298,11 @@ export default function CampaignHero() {
               style={{ opacity: i === index ? 1 : 0, pointerEvents: i === index ? 'auto' : 'none' }}
             >
               {slide.eyebrow && (
-                <p className="mb-4 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold [text-shadow:0_1px_10px_rgba(255,255,255,0.85)] sm:text-[11px] sm:[text-shadow:none]">
+                <p className="mb-4 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold [text-shadow:0_1px_10px_rgba(255,255,255,0.85)] sm:text-[13px] sm:[text-shadow:none]">
                   {slide.eyebrow}
                 </p>
               )}
-              <h1 className="font-display w-full max-w-2xl break-words text-[44px] font-medium leading-[0.98] tracking-[-0.02em] text-inknavy [text-shadow:0_2px_14px_rgba(255,255,255,0.85)] sm:text-[clamp(64px,5vw,72px)] sm:leading-[0.95] sm:[text-shadow:none]">
+              <h1 className="font-display w-full max-w-2xl break-words text-[48px] font-medium leading-[0.98] tracking-[-0.02em] text-inknavy [text-shadow:0_2px_14px_rgba(255,255,255,0.85)] sm:text-[clamp(68px,5vw,76px)] sm:leading-[0.95] sm:[text-shadow:none]">
                 {slide.heading[0]}
                 <br />
                 {slide.heading[1]}
@@ -320,21 +320,21 @@ export default function CampaignHero() {
                 <button
                   type="button"
                   onClick={() => setExpanded((prev) => ({ ...prev, [i]: true }))}
-                  className="mt-4 inline-block text-left text-[12px] font-medium uppercase leading-[1.2] tracking-[0.1em] text-charcoal [text-shadow:0_1px_10px_rgba(255,255,255,0.85)] underline underline-offset-4 transition-colors hover:text-inknavy sm:text-[13px] sm:[text-shadow:none]"
+                  className="mt-4 inline-block text-left text-[14px] font-medium uppercase leading-[1.2] tracking-[0.1em] text-charcoal [text-shadow:0_1px_10px_rgba(255,255,255,0.85)] underline underline-offset-4 transition-colors hover:text-inknavy sm:text-[15px] sm:[text-shadow:none]"
                 >
                   Read more
                 </button>
               ) : (
                 slide.body && (
                   <>
-                    <p className="mt-5 max-w-md text-[14px] leading-[1.6] text-charcoal [text-shadow:0_1px_10px_rgba(255,255,255,0.85)] sm:text-[15px] sm:[text-shadow:none]">
+                    <p className="mt-5 max-w-md text-[16px] leading-[1.6] text-charcoal [text-shadow:0_1px_10px_rgba(255,255,255,0.85)] sm:text-[17px] sm:[text-shadow:none]">
                       {slide.body}
                     </p>
                     {slide.showReadMore && (
                       <button
                         type="button"
                         onClick={() => setExpanded((prev) => ({ ...prev, [i]: false }))}
-                        className="mt-3 inline-block text-left text-[12px] font-medium uppercase leading-[1.2] tracking-[0.1em] text-charcoal [text-shadow:0_1px_10px_rgba(255,255,255,0.85)] underline underline-offset-4 transition-colors hover:text-inknavy sm:text-[13px] sm:[text-shadow:none]"
+                        className="mt-3 inline-block text-left text-[14px] font-medium uppercase leading-[1.2] tracking-[0.1em] text-charcoal [text-shadow:0_1px_10px_rgba(255,255,255,0.85)] underline underline-offset-4 transition-colors hover:text-inknavy sm:text-[15px] sm:[text-shadow:none]"
                       >
                         Read less
                       </button>
@@ -344,12 +344,12 @@ export default function CampaignHero() {
               )}
               <Link
                 href={slide.ctaHref}
-                className="mt-8 inline-block bg-ink px-8 py-3.5 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ivory transition-opacity hover:opacity-90 sm:text-[12px]"
+                className="mt-8 inline-block bg-ink px-8 py-3.5 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ivory transition-opacity hover:opacity-90 sm:text-[14px]"
               >
                 {slide.ctaLabel}
               </Link>
               {slide.secondaryLabel && slide.secondaryHref && (
-                <p className="mt-4 text-[13px] leading-[1.5] text-charcoal/80 [text-shadow:0_1px_10px_rgba(255,255,255,0.85)] sm:[text-shadow:none]">
+                <p className="mt-4 text-[15px] leading-[1.5] text-charcoal/80 [text-shadow:0_1px_10px_rgba(255,255,255,0.85)] sm:[text-shadow:none]">
                   {slide.secondaryText}{' '}
                   <Link
                     href={slide.secondaryHref}

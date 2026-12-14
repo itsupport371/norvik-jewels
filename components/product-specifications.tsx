@@ -83,7 +83,7 @@ function AccordionSection({
         onClick={() => setOpen((o) => !o)}
         className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left"
       >
-        <span className="flex items-center gap-2 text-[11px] font-semibold uppercase leading-[1.2] tracking-[0.1em] text-antiquegold">
+        <span className="flex items-center gap-2 text-[13px] font-semibold uppercase leading-[1.2] tracking-[0.1em] text-antiquegold">
           <SectionIcon kind={icon} />
           {title}
         </span>
@@ -96,7 +96,7 @@ function AccordionSection({
 
 function SpecRow({ label, value }: { label: string; value: React.ReactNode }) {
   return (
-    <div className="flex justify-between gap-2 py-1 text-[13px] leading-[1.4]">
+    <div className="flex justify-between gap-2 py-1 text-[15px] leading-[1.4]">
       <dt className="text-charcoal">{label}</dt>
       <dd className="font-medium text-ink">{value}</dd>
     </div>
@@ -118,10 +118,10 @@ function PriceRow({
 }) {
   return (
     <tr className={strong ? 'border-t border-line' : 'border-t border-line/60'}>
-      <td className={`py-2.5 pr-2 text-[13px] ${strong ? 'font-semibold text-ink' : 'text-ink'}`}>{label}</td>
+      <td className={`py-2.5 pr-2 text-[15px] ${strong ? 'font-semibold text-ink' : 'text-ink'}`}>{label}</td>
       <td className="py-2.5 px-2 text-right text-[12.5px] text-charcoal">{rate}</td>
       <td className="py-2.5 px-2 text-right text-[12.5px] text-charcoal">{weight}</td>
-      <td className={`py-2.5 pl-2 text-right text-[13px] ${strong ? 'font-semibold text-ink' : 'text-ink'}`}>{value}</td>
+      <td className={`py-2.5 pl-2 text-right text-[15px] ${strong ? 'font-semibold text-ink' : 'text-ink'}`}>{value}</td>
     </tr>
   );
 }
@@ -189,7 +189,7 @@ export default function ProductSpecifications({
 
   return (
     <div className="mt-10 border-t border-line pt-6">
-      <p className="mb-4 text-[13px] leading-[1.5] text-charcoal">
+      <p className="mb-4 text-[15px] leading-[1.5] text-charcoal">
         Set in {karat} KT {metalColorLabel} ({goldWeightGrams.toFixed(2)} g)
         {hasDiamond && (
           <>
@@ -202,7 +202,7 @@ export default function ProductSpecifications({
         <button
           type="button"
           onClick={() => setTab('details')}
-          className={`rounded-full px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.06em] transition-colors sm:px-5 sm:text-[12px] ${
+          className={`rounded-full px-4 py-1.5 text-[13px] font-medium uppercase tracking-[0.06em] transition-colors sm:px-5 sm:text-[14px] ${
             tab === 'details' ? 'bg-ink text-white' : 'text-charcoal'
           }`}
         >
@@ -211,7 +211,7 @@ export default function ProductSpecifications({
         <button
           type="button"
           onClick={() => setTab('price')}
-          className={`rounded-full px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.06em] transition-colors sm:px-5 sm:text-[12px] ${
+          className={`rounded-full px-4 py-1.5 text-[13px] font-medium uppercase tracking-[0.06em] transition-colors sm:px-5 sm:text-[14px] ${
             tab === 'price' ? 'bg-ink text-white' : 'text-charcoal'
           }`}
         >
@@ -246,7 +246,7 @@ export default function ProductSpecifications({
             <dl>
               <SpecRow label="Category" value={product.category} />
               {product.norvikSku && (
-                <div className="flex items-center justify-between gap-2 py-1 text-[13px] leading-[1.4]">
+                <div className="flex items-center justify-between gap-2 py-1 text-[15px] leading-[1.4]">
                   <dt className="text-charcoal">SKU</dt>
                   <dd>
                     <button
@@ -260,7 +260,7 @@ export default function ProductSpecifications({
                         <rect x="9" y="9" width="13" height="13" rx="2" />
                         <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
                       </svg>
-                      {copied && <span className="text-[11px] font-normal text-antiquegold">Copied</span>}
+                      {copied && <span className="text-[13px] font-normal text-antiquegold">Copied</span>}
                     </button>
                   </dd>
                 </div>
@@ -270,11 +270,11 @@ export default function ProductSpecifications({
 
           {product.description && (
             <AccordionSection icon="description" title="Description">
-              <p className="text-[13px] leading-[1.6] text-charcoal">{product.description}</p>
+              <p className="text-[15px] leading-[1.6] text-charcoal">{product.description}</p>
             </AccordionSection>
           )}
 
-          <p className="pt-1 text-[12px] leading-[1.35] text-muted">
+          <p className="pt-1 text-[14px] leading-[1.35] text-muted">
             *Weight may vary in the final product. Differential amount if any, will be charged extra.
           </p>
         </div>
@@ -285,10 +285,10 @@ export default function ProductSpecifications({
           <table className="w-full border-collapse">
             <thead>
               <tr className="border-b border-line">
-                <th className="pb-2 text-left text-[10px] font-semibold uppercase tracking-[0.08em] text-antiquegold">Item</th>
-                <th className="pb-2 px-2 text-right text-[10px] font-semibold uppercase tracking-[0.08em] text-antiquegold">Rate</th>
-                <th className="pb-2 px-2 text-right text-[10px] font-semibold uppercase tracking-[0.08em] text-antiquegold">Weight</th>
-                <th className="pb-2 pl-2 text-right text-[10px] font-semibold uppercase tracking-[0.08em] text-antiquegold">Value</th>
+                <th className="pb-2 text-left text-[12px] font-semibold uppercase tracking-[0.08em] text-antiquegold">Item</th>
+                <th className="pb-2 px-2 text-right text-[12px] font-semibold uppercase tracking-[0.08em] text-antiquegold">Rate</th>
+                <th className="pb-2 px-2 text-right text-[12px] font-semibold uppercase tracking-[0.08em] text-antiquegold">Weight</th>
+                <th className="pb-2 pl-2 text-right text-[12px] font-semibold uppercase tracking-[0.08em] text-antiquegold">Value</th>
               </tr>
             </thead>
             <tbody>
@@ -312,7 +312,7 @@ export default function ProductSpecifications({
               <PriceRow label="Grand Total" rate="" weight="" value={formatPrice(grandTotal)} strong />
             </tbody>
           </table>
-          <p className="pt-3 text-[12px] leading-[1.35] text-muted">
+          <p className="pt-3 text-[14px] leading-[1.35] text-muted">
             *Weight may vary in the final product. Differential amount if any, will be charged extra.
           </p>
         </div>

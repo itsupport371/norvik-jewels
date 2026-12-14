@@ -218,10 +218,10 @@ export default function ShopContent({
   const sidebar = (
     <div>
       <div className="flex items-center justify-between">
-        <p className="flex items-center gap-2 text-[13px] font-semibold uppercase leading-[1.2] tracking-[0.1em] text-ink">
+        <p className="flex items-center gap-2 text-[15px] font-semibold uppercase leading-[1.2] tracking-[0.1em] text-ink">
           Filters
           {activeFilterCount > 0 && (
-            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-antiquegold text-[11px] font-medium text-softwhite">
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-antiquegold text-[13px] font-medium text-softwhite">
               {activeFilterCount}
             </span>
           )}
@@ -229,7 +229,7 @@ export default function ShopContent({
         {activeFilterCount > 0 && (
           <button
             onClick={clearAll}
-            className="text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-antiquegold underline underline-offset-4"
+            className="text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-antiquegold underline underline-offset-4"
           >
             Clear All
           </button>
@@ -377,20 +377,20 @@ export default function ShopContent({
   return (
     <main className="mx-auto max-w-7xl px-6 py-12 lg:px-10 lg:py-16">
       <div className="mb-8">
-        <h1 className="font-display text-[26px] font-medium leading-[1.05] tracking-[-0.01em] text-ink sm:text-[36px]">
+        <h1 className="font-display text-[29px] font-medium leading-[1.05] tracking-[-0.01em] text-ink sm:text-[39px]">
           {heading}
         </h1>
-        <p className="mt-2 text-[14px] leading-[1.6] text-muted">{filtered.length} pieces</p>
+        <p className="mt-2 text-[16px] leading-[1.6] text-muted">{filtered.length} pieces</p>
       </div>
 
       <div className="mb-6 flex items-center justify-between gap-4 border-b border-line pb-5 lg:hidden">
         <button
           onClick={() => setMobileFiltersOpen(true)}
-          className="flex items-center gap-2 border border-line px-4 py-2.5 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink"
+          className="flex items-center gap-2 border border-line px-4 py-2.5 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink"
         >
           Filters
           {activeFilterCount > 0 && (
-            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-antiquegold text-[10px] text-softwhite">
+            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-antiquegold text-[12px] text-softwhite">
               {activeFilterCount}
             </span>
           )}
@@ -398,7 +398,7 @@ export default function ShopContent({
         <select
           value={sort}
           onChange={(e) => setSort(e.target.value as SortOption)}
-          className="border border-line bg-ivory px-3 py-2 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-charcoal outline-none focus:border-ink"
+          className="border border-line bg-ivory px-3 py-2 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-charcoal outline-none focus:border-ink"
         >
           <option value="featured">Featured</option>
           <option value="price-low">Price: Low to High</option>
@@ -434,7 +434,7 @@ export default function ShopContent({
             />
             <div className="absolute inset-y-0 left-0 w-[85vw] max-w-sm overflow-y-auto bg-white p-6 shadow-xl">
               <div className="mb-6 flex items-center justify-between">
-                <p className="text-[13px] font-semibold uppercase leading-[1.2] tracking-[0.1em] text-ink">
+                <p className="text-[15px] font-semibold uppercase leading-[1.2] tracking-[0.1em] text-ink">
                   Filters
                 </p>
                 <button
@@ -448,7 +448,7 @@ export default function ShopContent({
               {sidebar}
               <button
                 onClick={() => setMobileFiltersOpen(false)}
-                className="mt-8 w-full bg-ink py-3.5 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-white"
+                className="mt-8 w-full bg-ink py-3.5 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-white"
               >
                 Show {filtered.length} Results
               </button>
@@ -462,7 +462,7 @@ export default function ShopContent({
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value as SortOption)}
-              className="border border-line bg-ivory px-3 py-2 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-charcoal outline-none focus:border-ink sm:text-[12px]"
+              className="border border-line bg-ivory px-3 py-2 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-charcoal outline-none focus:border-ink sm:text-[14px]"
             >
               <option value="featured">Featured</option>
               <option value="price-low">Price: Low to High</option>
@@ -471,7 +471,7 @@ export default function ShopContent({
           </div>
 
           {filtered.length === 0 ? (
-            <p className="py-20 text-center text-[14px] leading-[1.6] text-muted">
+            <p className="py-20 text-center text-[16px] leading-[1.6] text-muted">
               No pieces found. Try clearing a few filters.
             </p>
           ) : (
@@ -505,13 +505,13 @@ export default function ShopContent({
                       />
                     </div>
                     <div className="flex h-[72px] flex-col items-center justify-center overflow-hidden px-1 text-center sm:h-[104px] lg:h-[80px]">
-                      <p className="text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+                      <p className="text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
                         {product.category}
                       </p>
-                      <p className="mt-1 line-clamp-2 w-full text-[13px] font-medium leading-[1.35] text-ink sm:text-[14px] lg:text-[13px]">
+                      <p className="mt-1 line-clamp-2 w-full text-[15px] font-medium leading-[1.35] text-ink sm:text-[16px] lg:text-[15px]">
                         {product.name}
                       </p>
-                      <p className="mt-1 text-[13px] leading-[1.35] text-muted">
+                      <p className="mt-1 text-[15px] leading-[1.35] text-muted">
                         {formatPrice(getDisplayPrice(product, goldRate))}
                       </p>
                     </div>
@@ -530,7 +530,7 @@ export default function ShopContent({
 function FilterGroup({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="mt-6 border-t border-line pt-6 first:mt-6 first:border-t-0 first:pt-0">
-      <p className="mb-3 font-display text-[16px] font-medium leading-[1.1] text-ink">{title}</p>
+      <p className="mb-3 font-display text-[18px] font-medium leading-[1.1] text-ink">{title}</p>
       <div className="space-y-3">{children}</div>
     </div>
   );
@@ -556,13 +556,13 @@ function ExpandableFilterGroup({
 
   return (
     <div className="mt-6 border-t border-line pt-6 first:mt-6 first:border-t-0 first:pt-0">
-      <p className="mb-3 font-display text-[16px] font-medium leading-[1.1] text-ink">{title}</p>
+      <p className="mb-3 font-display text-[18px] font-medium leading-[1.1] text-ink">{title}</p>
       <div className="space-y-3">{visible}</div>
       {hiddenCount > 0 && (
         <button
           type="button"
           onClick={() => setExpanded((e) => !e)}
-          className="mt-3 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-antiquegold underline underline-offset-4"
+          className="mt-3 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-antiquegold underline underline-offset-4"
         >
           {expanded ? "View Less" : `View More (+${hiddenCount})`}
         </button>
@@ -584,7 +584,7 @@ function FilterCheckbox({
 }) {
   return (
     <label
-      className={`flex cursor-pointer items-center gap-2.5 text-[14px] leading-[1.35] ${
+      className={`flex cursor-pointer items-center gap-2.5 text-[16px] leading-[1.35] ${
         count === 0 && !checked ? "text-muted/50" : "text-charcoal"
       }`}
     >

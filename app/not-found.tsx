@@ -11,15 +11,15 @@ export default function NotFound() {
     <>
       <SiteHeader />
       <main className="flex min-h-[60vh] flex-col items-center justify-center bg-ivory px-6 py-24 text-center">
-        <p className="mb-3 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+        <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
           404
         </p>
-        <h1 className="font-display mx-auto max-w-lg text-[26px] font-medium leading-[1.15] tracking-[-0.01em] text-inknavy sm:text-[34px]">
+        <h1 className="font-display mx-auto max-w-lg text-[29px] font-medium leading-[1.15] tracking-[-0.01em] text-inknavy sm:text-[37px]">
           There is another way into the Norvik world.
         </h1>
         <Link
           href="/"
-          className="mt-7 inline-block border border-antiquegold px-8 py-3.5 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-inknavy transition-colors hover:bg-antiquegold hover:text-softwhite sm:text-[12px]"
+          className="mt-7 inline-block border border-antiquegold px-8 py-3.5 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-inknavy transition-colors hover:bg-antiquegold hover:text-softwhite sm:text-[14px]"
         >
           Return Home
         </Link>

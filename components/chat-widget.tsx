@@ -126,7 +126,7 @@ export default function ChatWidget() {
           <div className="flex items-center justify-between gap-3 bg-ink px-4 py-3.5">
             <div>
               <p className="font-display text-sm font-medium leading-[1.05] tracking-[-0.01em] text-white">Norvik Jewels Support</p>
-              <p className="text-[11px] leading-[1.35] text-white/50">Usually replies in a few minutes</p>
+              <p className="text-[13px] leading-[1.35] text-white/50">Usually replies in a few minutes</p>
             </div>
             <a
               href={buildWhatsAppLink(messages)}
@@ -144,7 +144,7 @@ export default function ChatWidget() {
             {messages.map((m, i) => (
               <div key={i} className={`flex flex-col ${m.role === 'user' ? 'items-end' : 'items-start'}`}>
                 <div
-                  className={`max-w-[80%] px-3.5 py-2.5 text-[14px] leading-[1.6] ${
+                  className={`max-w-[80%] px-3.5 py-2.5 text-[16px] leading-[1.6] ${
                     m.role === 'user' ? 'bg-ink text-white' : 'bg-[#F1EEE8] text-charcoal'
                   }`}
                 >
@@ -155,7 +155,7 @@ export default function ChatWidget() {
                     href={buildWhatsAppLink(messages.slice(0, i + 1))}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-1.5 inline-flex items-center gap-1.5 border border-[#25D366] px-3 py-1.5 text-[12px] font-medium leading-[1.2] text-[#128C7E] transition-colors hover:bg-[#25D366]/10"
+                    className="mt-1.5 inline-flex items-center gap-1.5 border border-[#25D366] px-3 py-1.5 text-[14px] font-medium leading-[1.2] text-[#128C7E] transition-colors hover:bg-[#25D366]/10"
                   >
                     <WhatsAppIcon className="h-3.5 w-3.5" />
                     Continue on WhatsApp
@@ -169,7 +169,7 @@ export default function ChatWidget() {
                   <button
                     key={q}
                     onClick={() => sendText(q)}
-                    className="border border-line bg-ivory px-3 py-1.5 text-[13px] leading-[1.35] text-charcoal transition-colors hover:border-ink hover:text-ink"
+                    className="border border-line bg-ivory px-3 py-1.5 text-[15px] leading-[1.35] text-charcoal transition-colors hover:border-ink hover:text-ink"
                   >
                     {q}
                   </button>
@@ -178,7 +178,7 @@ export default function ChatWidget() {
             )}
             {loading && (
               <div className="flex justify-start">
-                <div className="bg-[#F1EEE8] px-3.5 py-2.5 text-[14px] leading-[1.6] text-muted">Typing…</div>
+                <div className="bg-[#F1EEE8] px-3.5 py-2.5 text-[16px] leading-[1.6] text-muted">Typing…</div>
               </div>
             )}
           </div>
@@ -193,7 +193,7 @@ export default function ChatWidget() {
             <button
               type="submit"
               disabled={loading || !input.trim()}
-              className="bg-ink px-4 py-2.5 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-white disabled:opacity-30 sm:text-[12px]"
+              className="bg-ink px-4 py-2.5 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-white disabled:opacity-30 sm:text-[14px]"
             >
               Send
             </button>

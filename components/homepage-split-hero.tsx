@@ -120,10 +120,10 @@ export default function HomepageSplitHero() {
 
       <div className="relative z-10 flex h-full w-full items-center px-6 py-14 sm:px-16 lg:px-24">
         <div className="max-w-xl">
-          <p className="mb-4 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+          <p className="mb-4 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
             Norvik Jewels
           </p>
-          <h1 className="font-display mb-8 text-[32px] font-medium leading-[1.02] tracking-[-0.015em] text-ivory sm:text-[44px] lg:text-[54px]">
+          <h1 className="font-display mb-8 text-[35px] font-medium leading-[1.02] tracking-[-0.015em] text-ivory sm:text-[48px] lg:text-[58px]">
             Some light stays with you.
           </h1>
 
@@ -147,10 +147,10 @@ export default function HomepageSplitHero() {
               >
                 <div>
                   <span className="mb-3 block h-px w-8 bg-antiquegold/80 transition-all duration-300 group-hover:w-12 group-hover:bg-antiquegold" aria-hidden="true" />
-                  <h2 className="font-display mb-2 text-[14px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-ivory sm:text-[16px]">
+                  <h2 className="font-display mb-2 text-[16px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-ivory sm:text-[18px]">
                     {c.label}
                   </h2>
-                  <p className="text-[11px] leading-[1.5] text-ivory/75 sm:text-[12.5px]">
+                  <p className="text-[13px] leading-[1.5] text-ivory/75 sm:text-[12.5px]">
                     {c.tagline}
                   </p>
                 </div>

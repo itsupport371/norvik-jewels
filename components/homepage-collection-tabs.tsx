@@ -29,7 +29,7 @@ export default function HomepageCollectionTabs() {
   return (
     <div className="w-full max-w-[250px] rounded-2xl border border-white/20 bg-black/25 px-5 py-4 shadow-xl backdrop-blur-md sm:max-w-[300px] sm:px-6 sm:py-5">
       <span className="mb-2 block h-px w-8 bg-antiquegold" aria-hidden="true" />
-      <p className="mb-3 text-[9px] font-medium uppercase leading-[1.2] tracking-[0.16em] text-ivory/80 sm:text-[10px]">
+      <p className="mb-3 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.16em] text-ivory/80 sm:text-[12px]">
         Choose Your Collection
       </p>
       <div className="flex flex-col gap-2">
@@ -37,7 +37,7 @@ export default function HomepageCollectionTabs() {
           <Link
             key={tab.href}
             href={tab.href}
-            className="group flex items-center justify-between gap-3 rounded-full border border-white/25 bg-white/5 px-5 py-2.5 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ivory backdrop-blur-sm transition-colors hover:border-antiquegold hover:bg-antiquegold hover:text-midnight sm:text-[11px]"
+            className="group flex items-center justify-between gap-3 rounded-full border border-white/25 bg-white/5 px-5 py-2.5 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ivory backdrop-blur-sm transition-colors hover:border-antiquegold hover:bg-antiquegold hover:text-midnight sm:text-[13px]"
           >
             {tab.label}
             <svg

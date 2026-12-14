@@ -232,7 +232,7 @@ export default function AccountDashboard({ email }: { email: string }) {
               key={item.key}
               type="button"
               onClick={() => setTab(item.key)}
-              className={`flex w-full items-center gap-3 border-b border-line px-5 py-3.5 text-left text-[13px] font-medium leading-[1.35] transition-colors last:border-b-0 sm:text-[14px] ${
+              className={`flex w-full items-center gap-3 border-b border-line px-5 py-3.5 text-left text-[15px] font-medium leading-[1.35] transition-colors last:border-b-0 sm:text-[16px] ${
                 tab === item.key ? 'bg-softwhite text-antiquegold' : 'text-ink hover:bg-softwhite/60'
               }`}
             >
@@ -244,7 +244,7 @@ export default function AccountDashboard({ email }: { email: string }) {
             type="button"
             onClick={handleSignOut}
             disabled={signingOut}
-            className="flex w-full items-center gap-3 px-5 py-3.5 text-left text-[13px] font-medium leading-[1.35] text-ink transition-colors hover:bg-softwhite/60 disabled:opacity-50 sm:text-[14px]"
+            className="flex w-full items-center gap-3 px-5 py-3.5 text-left text-[15px] font-medium leading-[1.35] text-ink transition-colors hover:bg-softwhite/60 disabled:opacity-50 sm:text-[16px]"
           >
             <span className="text-muted">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -263,7 +263,7 @@ export default function AccountDashboard({ email }: { email: string }) {
             the app ships. */}
         <div className="mt-5 flex items-center gap-4 border border-line bg-paper p-5">
           <QRPlaceholder />
-          <p className="text-[13px] font-semibold leading-[1.4] text-ink sm:text-[14px]">
+          <p className="text-[15px] font-semibold leading-[1.4] text-ink sm:text-[16px]">
             Simple way to shop
             <br />
             fine jewellery
@@ -281,7 +281,7 @@ export default function AccountDashboard({ email }: { email: string }) {
       <div className="min-h-[360px] border border-line bg-paper p-6 sm:p-8">
         {tab === 'orders' && (
           <div>
-            {loadingOrders && <p className="py-14 text-center text-[13px] text-muted">Loading…</p>}
+            {loadingOrders && <p className="py-14 text-center text-[15px] text-muted">Loading…</p>}
 
             {!loadingOrders && orders && orders.length === 0 && (
               <div className="flex flex-col items-center justify-center py-14 text-center">
@@ -289,15 +289,15 @@ export default function AccountDashboard({ email }: { email: string }) {
                   <path d="M6 8h12l-1 12H7L6 8z" />
                   <path d="M9 8V6a3 3 0 0 1 6 0v2" />
                 </svg>
-                <h2 className="font-display mt-5 text-[20px] font-medium leading-[1.1] text-ink sm:text-[24px]">
+                <h2 className="font-display mt-5 text-[22px] font-medium leading-[1.1] text-ink sm:text-[27px]">
                   You haven&apos;t placed an order yet
                 </h2>
-                <p className="mt-2 max-w-xs text-[13px] leading-[1.6] text-muted">
+                <p className="mt-2 max-w-xs text-[15px] leading-[1.6] text-muted">
                   Once you place an order, you&apos;ll be able to track it here.
                 </p>
                 <Link
                   href="/shop"
-                  className="mt-6 inline-block bg-ink px-6 py-3 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-white transition-opacity hover:opacity-90 sm:text-[12px]"
+                  className="mt-6 inline-block bg-ink px-6 py-3 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-white transition-opacity hover:opacity-90 sm:text-[14px]"
                 >
                   Start Shopping
                 </Link>
@@ -306,31 +306,31 @@ export default function AccountDashboard({ email }: { email: string }) {
 
             {!loadingOrders && orders && orders.length > 0 && (
               <div>
-                <h2 className="font-display text-[20px] font-medium leading-[1.1] text-ink sm:text-[24px]">My Orders</h2>
+                <h2 className="font-display text-[22px] font-medium leading-[1.1] text-ink sm:text-[27px]">My Orders</h2>
                 <div className="mt-5 space-y-4">
                   {orders.map((order) => (
                     <div key={order.id} className="border border-line p-4 sm:p-5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <p className="text-[13px] font-medium leading-[1.35] text-ink sm:text-[14px]">
+                        <p className="text-[15px] font-medium leading-[1.35] text-ink sm:text-[16px]">
                           {new Date(order.created_at).toLocaleDateString('en-IN', {
                             day: 'numeric',
                             month: 'short',
                             year: 'numeric',
                           })}
                         </p>
-                        <span className="inline-block bg-[#EEF6F1] px-2.5 py-1 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-[#1F4D3D]">
+                        <span className="inline-block bg-[#EEF6F1] px-2.5 py-1 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-[#1F4D3D]">
                           {order.status}
                         </span>
                       </div>
                       <div className="mt-3 space-y-1">
                         {order.items.map((item, i) => (
-                          <p key={i} className="text-[13px] leading-[1.5] text-charcoal">
+                          <p key={i} className="text-[15px] leading-[1.5] text-charcoal">
                             {item.name} <span className="text-muted">&times; {item.quantity}</span>
                           </p>
                         ))}
                       </div>
                       <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3">
-                        <p className="text-[14px] font-semibold text-ink">
+                        <p className="text-[16px] font-semibold text-ink">
                           ₹{order.total.toLocaleString('en-IN')}
                         </p>
                         {order.invoice_pdf_url && (
@@ -338,7 +338,7 @@ export default function AccountDashboard({ email }: { email: string }) {
                             href={order.invoice_pdf_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink underline underline-offset-4 hover:text-antiquegold"
+                            className="text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink underline underline-offset-4 hover:text-antiquegold"
                           >
                             Download Invoice
                           </a>
@@ -348,7 +348,7 @@ export default function AccountDashboard({ email }: { email: string }) {
                             type="button"
                             onClick={() => handleRetryInvoice(order)}
                             disabled={retryingOrderId === order.id}
-                            className="text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink underline underline-offset-4 hover:text-antiquegold disabled:opacity-50"
+                            className="text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink underline underline-offset-4 hover:text-antiquegold disabled:opacity-50"
                           >
                             {retryingOrderId === order.id ? 'Checking…' : 'Retry Invoice'}
                           </button>
@@ -367,10 +367,10 @@ export default function AccountDashboard({ email }: { email: string }) {
 
         {tab === 'addresses' && (
           <div>
-            <h2 className="font-display text-[20px] font-medium leading-[1.1] text-ink sm:text-[24px]">Saved Addresses</h2>
-            {loadingAddresses && <p className="mt-4 text-[13px] text-muted">Loading…</p>}
+            <h2 className="font-display text-[22px] font-medium leading-[1.1] text-ink sm:text-[27px]">Saved Addresses</h2>
+            {loadingAddresses && <p className="mt-4 text-[15px] text-muted">Loading…</p>}
             {!loadingAddresses && addresses && addresses.length === 0 && (
-              <p className="mt-4 text-[13px] leading-[1.6] text-muted">
+              <p className="mt-4 text-[15px] leading-[1.6] text-muted">
                 You have no saved addresses yet. Addresses you save at checkout will show up here.
               </p>
             )}
@@ -379,8 +379,8 @@ export default function AccountDashboard({ email }: { email: string }) {
                 {addresses.map((addr) => (
                   <div key={addr.id} className="flex items-start justify-between gap-4 border border-line p-4">
                     <div>
-                      <p className="text-[13px] font-medium leading-[1.35] text-ink sm:text-[14px]">{addr.full_name}</p>
-                      <p className="mt-1 text-[13px] leading-[1.5] text-muted">
+                      <p className="text-[15px] font-medium leading-[1.35] text-ink sm:text-[16px]">{addr.full_name}</p>
+                      <p className="mt-1 text-[15px] leading-[1.5] text-muted">
                         {addr.address_line1}
                         {addr.address_line2 ? `, ${addr.address_line2}` : ''}
                         {addr.landmark ? `, ${addr.landmark}` : ''}
@@ -393,7 +393,7 @@ export default function AccountDashboard({ email }: { email: string }) {
                     <button
                       type="button"
                       onClick={() => handleRemoveAddress(addr.id)}
-                      className="shrink-0 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-muted underline underline-offset-2 hover:text-ink"
+                      className="shrink-0 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-muted underline underline-offset-2 hover:text-ink"
                     >
                       Remove
                     </button>
@@ -411,8 +411,8 @@ export default function AccountDashboard({ email }: { email: string }) {
               <path d="M3 12h18" />
               <path d="M12 8v12" />
             </svg>
-            <h2 className="font-display mt-5 text-[20px] font-medium leading-[1.1] text-ink sm:text-[24px]">E-Gift Cards are coming soon</h2>
-            <p className="mt-2 max-w-xs text-[13px] leading-[1.6] text-muted">
+            <h2 className="font-display mt-5 text-[22px] font-medium leading-[1.1] text-ink sm:text-[27px]">E-Gift Cards are coming soon</h2>
+            <p className="mt-2 max-w-xs text-[15px] leading-[1.6] text-muted">
               You&apos;ll soon be able to buy and redeem Norvik Jewels gift cards right here.
             </p>
           </div>
@@ -420,7 +420,7 @@ export default function AccountDashboard({ email }: { email: string }) {
 
         {tab === 'faq' && (
           <div>
-            <h2 className="font-display text-[20px] font-medium leading-[1.1] text-ink sm:text-[24px]">Frequently Asked Questions</h2>
+            <h2 className="font-display text-[22px] font-medium leading-[1.1] text-ink sm:text-[27px]">Frequently Asked Questions</h2>
             <div className="mt-5 divide-y divide-line border-y border-line">
               {[
                 {
@@ -448,9 +448,9 @@ export default function AccountDashboard({ email }: { email: string }) {
 
         {tab === 'privacy' && (
           <div>
-            <h2 className="font-display text-[20px] font-medium leading-[1.1] text-ink sm:text-[24px]">Account Privacy</h2>
-            <p className="mt-4 text-[13px] leading-[1.6] text-muted">Signed in as {email}</p>
-            <p className="mt-4 max-w-md text-[13px] leading-[1.6] text-muted">
+            <h2 className="font-display text-[22px] font-medium leading-[1.1] text-ink sm:text-[27px]">Account Privacy</h2>
+            <p className="mt-4 text-[15px] leading-[1.6] text-muted">Signed in as {email}</p>
+            <p className="mt-4 max-w-md text-[15px] leading-[1.6] text-muted">
               We only use your information to process orders, deliveries, and account
               access. Read the full details in our{' '}
               <Link href="/policies/privacy" className="font-medium text-ink underline underline-offset-4 hover:text-antiquegold">
@@ -477,7 +477,7 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
         <span className="text-[13.5px] font-medium leading-[1.4] text-ink sm:text-[14.5px]">{question}</span>
         <span className="shrink-0 text-lg leading-none text-charcoal">{open ? '−' : '+'}</span>
       </button>
-      {open && <p className="mt-2.5 text-[13px] leading-[1.6] text-muted">{answer}</p>}
+      {open && <p className="mt-2.5 text-[15px] leading-[1.6] text-muted">{answer}</p>}
     </div>
   );
 }

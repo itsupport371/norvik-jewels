@@ -108,10 +108,10 @@ export default async function HomePage() {
             removed per client request. */}
         <section id="shop-collection" className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
           <div className="mb-10 text-center">
-            <p className="mb-3 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+            <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
               Explore
             </p>
-            <h2 className="font-display text-[26px] font-medium leading-[1.05] tracking-[-0.01em] text-inknavy sm:text-[36px]">
+            <h2 className="font-display text-[29px] font-medium leading-[1.05] tracking-[-0.01em] text-inknavy sm:text-[39px]">
               Shop by Category
             </h2>
           </div>
@@ -136,7 +136,7 @@ export default async function HomePage() {
                     sizes="(min-width: 1024px) 192px, (min-width: 640px) 160px, 112px"
                   />
                 </div>
-                <span className="max-w-[140px] text-[13px] font-medium leading-[1.35] text-inknavy transition-colors duration-300 group-hover:text-antiquegold sm:text-[14px]">
+                <span className="max-w-[140px] text-[15px] font-medium leading-[1.35] text-inknavy transition-colors duration-300 group-hover:text-antiquegold sm:text-[16px]">
                   {c.label}
                 </span>
               </Link>
@@ -162,17 +162,17 @@ export default async function HomePage() {
             <div className="absolute inset-0 bg-gradient-to-r from-midnight/40 via-transparent to-transparent lg:bg-gradient-to-l" />
           </div>
           <div className="flex flex-col items-start justify-center px-8 py-20 lg:order-1 lg:px-20">
-            <p className="mb-4 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+            <p className="mb-4 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
               Norvik Signature
             </p>
             {/* Headline/body/CTA updated per content brief (28 Oct 2026) —
                 eyebrow kept as "Norvik Signature" per the brief's own note to
                 retain the current staging collection name until a renamed
                 collection is approved. */}
-            <h2 className="font-display mb-6 text-[34px] font-medium leading-[1] tracking-[-0.015em] text-softwhite sm:text-[46px]">
+            <h2 className="font-display mb-6 text-[37px] font-medium leading-[1] tracking-[-0.015em] text-softwhite sm:text-[50px]">
               For the moments that stay.
             </h2>
-            <p className="mb-9 max-w-md text-[14px] leading-[1.6] text-warmstone sm:text-[15px]">
+            <p className="mb-9 max-w-md text-[16px] leading-[1.6] text-warmstone sm:text-[17px]">
               A little more presence. A detail you return to. Gold that gives a
               moment a form, so you can carry it beyond the day.
             </p>
@@ -183,7 +183,7 @@ export default async function HomePage() {
                 field would just show the same thing, if not less). */}
             <Link
               href="/shop"
-              className="border border-antiquegold px-8 py-3.5 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-softwhite transition-colors hover:bg-antiquegold hover:text-midnight sm:text-[12px]"
+              className="border border-antiquegold px-8 py-3.5 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-softwhite transition-colors hover:bg-antiquegold hover:text-midnight sm:text-[14px]"
             >
               Explore Signature
             </Link>
@@ -201,16 +201,16 @@ export default async function HomePage() {
           <div className="mx-auto max-w-7xl">
             <div className="mb-10 flex items-end justify-between border-b border-warmstone pb-6">
               <div>
-                <h2 className="font-display text-[26px] font-medium leading-[1.05] tracking-[-0.01em] text-inknavy sm:text-[36px]">
+                <h2 className="font-display text-[29px] font-medium leading-[1.05] tracking-[-0.01em] text-inknavy sm:text-[39px]">
                   The Norvik Edit
                 </h2>
-                <p className="mt-2 max-w-sm text-[13px] leading-[1.5] text-charcoal sm:text-[14px]">
+                <p className="mt-2 max-w-sm text-[15px] leading-[1.5] text-charcoal sm:text-[16px]">
                   A few pieces to begin with. The rest of the story is yours.
                 </p>
               </div>
               <Link
                 href="/shop"
-                className="whitespace-nowrap text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-inknavy underline underline-offset-4 transition-colors hover:text-antiquegold sm:text-[12px]"
+                className="whitespace-nowrap text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-inknavy underline underline-offset-4 transition-colors hover:text-antiquegold sm:text-[14px]"
               >
                 Explore all jewellery
               </Link>
@@ -253,19 +253,19 @@ export default async function HomePage() {
             both. */}
         <section className="grid grid-cols-1 lg:grid-cols-2">
           <div className="flex flex-col items-start justify-center bg-white px-8 py-16 lg:px-16">
-            <p className="mb-3 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+            <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
               Founder&rsquo;s Story
             </p>
-            <h2 className="font-display mb-5 max-w-md text-[30px] font-medium leading-[1.08] tracking-[-0.01em] text-ink sm:text-[38px]">
+            <h2 className="font-display mb-5 max-w-md text-[33px] font-medium leading-[1.08] tracking-[-0.01em] text-ink sm:text-[41px]">
               A life between two worlds.
             </h2>
-            <p className="mb-6 max-w-md text-[14px] leading-[1.6] text-charcoal sm:text-[15px]">
+            <p className="mb-6 max-w-md text-[16px] leading-[1.6] text-charcoal sm:text-[17px]">
               Norvik began with a feeling: that the quiet of Sweden and the warmth
               of Dubai could belong in the same piece of jewellery.
             </p>
             <Link
               href="/our-world#co-founder"
-              className="text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink underline underline-offset-4 hover:text-antiquegold sm:text-[12px]"
+              className="text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink underline underline-offset-4 hover:text-antiquegold sm:text-[14px]"
             >
               Read the founder&rsquo;s story
             </Link>
@@ -285,10 +285,10 @@ export default async function HomePage() {
             section. CTA points at the dedicated /client-care page (added
             30 Oct 2026) — see that file's own comment for why. */}
         <section className="bg-scandi px-6 py-20 text-center lg:px-10">
-          <h2 className="font-display mx-auto max-w-lg text-[26px] font-medium leading-[1.15] tracking-[-0.01em] text-inknavy sm:text-[34px]">
+          <h2 className="font-display mx-auto max-w-lg text-[29px] font-medium leading-[1.15] tracking-[-0.01em] text-inknavy sm:text-[37px]">
             Beauty deserves clarity.
           </h2>
-          <p className="mx-auto mt-5 max-w-lg text-[14px] leading-[1.6] text-charcoal sm:text-[15px]">
+          <p className="mx-auto mt-5 max-w-lg text-[16px] leading-[1.6] text-charcoal sm:text-[17px]">
             Know the gold. Understand the stone. Find the right fit. We make
             room for the questions that help a piece feel truly yours.
           </p>
@@ -299,7 +299,7 @@ export default async function HomePage() {
               guidance), not just the plain contact form. */}
           <Link
             href="/client-care"
-            className="mt-7 inline-block text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-inknavy underline underline-offset-4 transition-colors hover:text-antiquegold sm:text-[12px]"
+            className="mt-7 inline-block text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-inknavy underline underline-offset-4 transition-colors hover:text-antiquegold sm:text-[14px]"
           >
             Visit Client Care
           </Link>
@@ -312,21 +312,21 @@ export default async function HomePage() {
             it was showing — "Subscribe" didn't actually collect emails
             anywhere; worth flagging if/when this comes back.
         <section className="bg-ink px-6 py-20 text-center">
-          <p className="mx-auto mb-3 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+          <p className="mx-auto mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
             Stay in the Know
           </p>
-          <h2 className="font-display mx-auto mb-8 max-w-md text-[30px] font-medium leading-[1.08] tracking-[-0.01em] text-white sm:text-[38px]">
+          <h2 className="font-display mx-auto mb-8 max-w-md text-[33px] font-medium leading-[1.08] tracking-[-0.01em] text-white sm:text-[41px]">
             New collections, bespoke stories, and early access — in your inbox.
           </h2>
           <form className="mx-auto flex max-w-sm flex-col gap-3 sm:flex-row">
             <input
               type="email"
               placeholder="your@email.com"
-              className="flex-1 border border-white/20 bg-transparent px-4 py-3 text-[14px] leading-[1.6] text-white outline-none placeholder:text-white/40 focus:border-white sm:text-[15px]"
+              className="flex-1 border border-white/20 bg-transparent px-4 py-3 text-[16px] leading-[1.6] text-white outline-none placeholder:text-white/40 focus:border-white sm:text-[17px]"
             />
             <button
               type="submit"
-              className="whitespace-nowrap bg-ivory px-6 py-3 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink transition-opacity hover:opacity-90 sm:text-[12px]"
+              className="whitespace-nowrap bg-ivory px-6 py-3 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink transition-opacity hover:opacity-90 sm:text-[14px]"
             >
               Subscribe
             </button>

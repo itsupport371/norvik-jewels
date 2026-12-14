@@ -19,10 +19,10 @@ export default async function AccountPage() {
       <SiteHeader />
       <main className="min-h-screen bg-ivory px-6 py-12 lg:px-10 lg:py-16">
         <div className="mx-auto max-w-5xl">
-          <h1 className="font-display text-[26px] font-medium leading-[1.05] tracking-[-0.01em] text-ink sm:text-[36px]">
+          <h1 className="font-display text-[29px] font-medium leading-[1.05] tracking-[-0.01em] text-ink sm:text-[39px]">
             Your Account
           </h1>
-          <p className="mt-2 text-[14px] leading-[1.6] text-muted">Signed in as {user.email}</p>
+          <p className="mt-2 text-[16px] leading-[1.6] text-muted">Signed in as {user.email}</p>
 
           <div className="mt-8">
             <AccountDashboard email={user.email ?? ''} />

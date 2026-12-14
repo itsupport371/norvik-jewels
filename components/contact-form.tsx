@@ -68,12 +68,12 @@ export default function ContactForm() {
     return (
       <div className="border border-line bg-softwhite px-6 py-10 text-center">
         <p className="font-display text-xl text-ink">Message sent</p>
-        <p className="mt-2 text-[14px] leading-[1.6] text-charcoal">
+        <p className="mt-2 text-[16px] leading-[1.6] text-charcoal">
           Thank you for reaching out. The Norvik team will be in touch.
         </p>
         <button
           onClick={() => setSent(false)}
-          className="mt-5 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-antiquegold underline underline-offset-4"
+          className="mt-5 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-antiquegold underline underline-offset-4"
         >
           Send another message
         </button>
@@ -85,7 +85,7 @@ export default function ContactForm() {
     <form onSubmit={handleSubmit} className="space-y-5">
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
-          <label className="mb-1.5 block text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+          <label className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
             Name
           </label>
           <input
@@ -96,7 +96,7 @@ export default function ContactForm() {
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+          <label className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
             Email
           </label>
           <input
@@ -110,7 +110,7 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label className="mb-1.5 block text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+        <label className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
           Phone (optional)
         </label>
         <input
@@ -123,7 +123,7 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label className="mb-1.5 block text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+        <label className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
           Subject
         </label>
         <input
@@ -135,7 +135,7 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label className="mb-1.5 block text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+        <label className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
           Message
         </label>
         <textarea
@@ -148,12 +148,12 @@ export default function ContactForm() {
         />
       </div>
 
-      {error && <p className="text-[13px] text-red-700">{error}</p>}
+      {error && <p className="text-[15px] text-red-700">{error}</p>}
 
       <button
         type="submit"
         disabled={submitting}
-        className="w-full bg-antiquegold px-8 py-3.5 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-white transition-opacity hover:opacity-90 disabled:opacity-50 sm:w-auto sm:text-[12px]"
+        className="w-full bg-antiquegold px-8 py-3.5 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-white transition-opacity hover:opacity-90 disabled:opacity-50 sm:w-auto sm:text-[14px]"
       >
         {submitting ? 'Sending…' : 'Send Your Message'}
       </button>

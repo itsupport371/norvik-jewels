@@ -114,10 +114,10 @@ export default function CheckoutContent({ products }: { products: Product[] }) {
   if (isCartMode && cart.length === 0) {
     return (
       <main className="mx-auto max-w-xl px-6 py-24 text-center">
-        <h1 className="font-display text-[26px] font-medium leading-[1.05] tracking-[-0.01em] text-ink sm:text-[36px]">Your bag is empty</h1>
+        <h1 className="font-display text-[29px] font-medium leading-[1.05] tracking-[-0.01em] text-ink sm:text-[39px]">Your bag is empty</h1>
         <Link
           href="/shop"
-          className="mt-6 inline-block bg-ink px-6 py-3 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-white sm:text-[12px]"
+          className="mt-6 inline-block bg-ink px-6 py-3 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-white sm:text-[14px]"
         >
           Continue Shopping
         </Link>
@@ -128,13 +128,13 @@ export default function CheckoutContent({ products }: { products: Product[] }) {
   if (!isCartMode && !singleProduct) {
     return (
       <main className="mx-auto max-w-xl px-6 py-24 text-center">
-        <h1 className="font-display text-[26px] font-medium leading-[1.05] tracking-[-0.01em] text-ink sm:text-[36px]">No item selected</h1>
-        <p className="mt-3 text-[14px] leading-[1.6] text-muted">
+        <h1 className="font-display text-[29px] font-medium leading-[1.05] tracking-[-0.01em] text-ink sm:text-[39px]">No item selected</h1>
+        <p className="mt-3 text-[16px] leading-[1.6] text-muted">
           Please go back and choose a piece to check out.
         </p>
         <Link
           href="/shop"
-          className="mt-6 inline-block bg-ink px-6 py-3 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-white sm:text-[12px]"
+          className="mt-6 inline-block bg-ink px-6 py-3 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-white sm:text-[14px]"
         >
           Continue Shopping
         </Link>
@@ -213,19 +213,19 @@ export default function CheckoutContent({ products }: { products: Product[] }) {
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-10 lg:px-10 lg:py-14">
-      <h1 className="font-display mb-8 text-[26px] font-medium leading-[1.05] tracking-[-0.01em] text-ink sm:text-[36px]">
+      <h1 className="font-display mb-8 text-[29px] font-medium leading-[1.05] tracking-[-0.01em] text-ink sm:text-[39px]">
         Checkout
       </h1>
 
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_380px]">
         {/* Left: address form */}
         <div>
-          <h2 className="mb-4 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+          <h2 className="mb-4 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
             Delivery Address
           </h2>
 
           <div className="mb-4 border border-line p-5">
-            <label className="mb-1.5 block text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+            <label className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
               Email
             </label>
             <input
@@ -239,7 +239,7 @@ export default function CheckoutContent({ products }: { products: Product[] }) {
               }`}
             />
             {!isLoggedIn && (
-              <p className="mt-1.5 text-[13px] leading-[1.35] text-muted">
+              <p className="mt-1.5 text-[15px] leading-[1.35] text-muted">
                 Order confirmation and updates will be sent here.
               </p>
             )}
@@ -260,8 +260,8 @@ export default function CheckoutContent({ products }: { products: Product[] }) {
                       selected ? 'border-antiquegold bg-[#FBF7F0]' : 'border-line hover:border-warmstone'
                     }`}
                   >
-                    <p className="text-[13px] font-medium leading-[1.35] text-ink sm:text-[14px]">{addr.full_name}</p>
-                    <p className="mt-1 text-[13px] leading-[1.5] text-muted">
+                    <p className="text-[15px] font-medium leading-[1.35] text-ink sm:text-[16px]">{addr.full_name}</p>
+                    <p className="mt-1 text-[15px] leading-[1.5] text-muted">
                       {addr.address_line1}
                       {addr.address_line2 ? `, ${addr.address_line2}` : ''}
                       {addr.landmark ? `, ${addr.landmark}` : ''}
@@ -278,7 +278,7 @@ export default function CheckoutContent({ products }: { products: Product[] }) {
                 <button
                   type="button"
                   onClick={startNewAddress}
-                  className="text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink underline underline-offset-4 hover:text-antiquegold sm:text-[12px]"
+                  className="text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink underline underline-offset-4 hover:text-antiquegold sm:text-[14px]"
                 >
                   + Add a New Address
                 </button>
@@ -293,7 +293,7 @@ export default function CheckoutContent({ products }: { products: Product[] }) {
               <div className="space-y-4 border border-line p-5">
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1.5 block text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+                    <label className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
                       Full Name
                     </label>
                     <input
@@ -304,7 +304,7 @@ export default function CheckoutContent({ products }: { products: Product[] }) {
                     />
                   </div>
                   <div>
-                    <label className="mb-1.5 block text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+                    <label className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
                       Phone
                     </label>
                     <input
@@ -317,7 +317,7 @@ export default function CheckoutContent({ products }: { products: Product[] }) {
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+                  <label className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
                     Address Line 1
                   </label>
                   <input
@@ -329,7 +329,7 @@ export default function CheckoutContent({ products }: { products: Product[] }) {
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+                  <label className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
                     Address Line 2 <span className="normal-case text-muted/70">(Optional)</span>
                   </label>
                   <input
@@ -341,7 +341,7 @@ export default function CheckoutContent({ products }: { products: Product[] }) {
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+                  <label className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
                     Landmark <span className="normal-case text-muted/70">(Optional)</span>
                   </label>
                   <input
@@ -354,7 +354,7 @@ export default function CheckoutContent({ products }: { products: Product[] }) {
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1.5 block text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+                    <label className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
                       City
                     </label>
                     <input
@@ -365,7 +365,7 @@ export default function CheckoutContent({ products }: { products: Product[] }) {
                     />
                   </div>
                   <div>
-                    <label className="mb-1.5 block text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+                    <label className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
                       Pincode
                     </label>
                     <input
@@ -379,7 +379,7 @@ export default function CheckoutContent({ products }: { products: Product[] }) {
               </div>
 
               {isLoggedIn ? (
-                <label className="mt-3 flex items-center gap-2 text-[13px] leading-[1.35] text-charcoal">
+                <label className="mt-3 flex items-center gap-2 text-[15px] leading-[1.35] text-charcoal">
                   <input
                     type="checkbox"
                     checked={saveNewAddress}
@@ -389,7 +389,7 @@ export default function CheckoutContent({ products }: { products: Product[] }) {
                   Save this address for future orders
                 </label>
               ) : (
-                <p className="mt-3 text-[13px] leading-[1.35] text-muted">
+                <p className="mt-3 text-[15px] leading-[1.35] text-muted">
                   Sign in to save this address for next time.
                 </p>
               )}
@@ -399,7 +399,7 @@ export default function CheckoutContent({ products }: { products: Product[] }) {
 
         {/* Right: order summary */}
         <div>
-          <h2 className="mb-4 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+          <h2 className="mb-4 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
             Order Summary
           </h2>
           <div className="border border-line p-5">
@@ -418,14 +418,14 @@ export default function CheckoutContent({ products }: { products: Product[] }) {
                           <Image src={item.image} alt={item.name} fill className="object-cover" sizes="64px" />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-[13px] font-medium leading-[1.35] text-ink sm:text-[14px]">{item.name}</p>
-                          <p className="text-[13px] leading-[1.35] text-muted">Qty: {item.quantity}</p>
+                          <p className="truncate text-[15px] font-medium leading-[1.35] text-ink sm:text-[16px]">{item.name}</p>
+                          <p className="text-[15px] leading-[1.35] text-muted">Qty: {item.quantity}</p>
                         </div>
-                        <p className="shrink-0 text-[13px] font-medium leading-[1.35] text-ink sm:text-[14px]">
+                        <p className="shrink-0 text-[15px] font-medium leading-[1.35] text-ink sm:text-[16px]">
                           {formatPrice(item.price * item.quantity)}
                         </p>
                       </div>
-                      <div className="mt-2.5 grid grid-cols-3 gap-1 text-[10.5px] leading-[1.35] text-muted sm:gap-2 sm:pl-[76px] sm:text-[11px]">
+                      <div className="mt-2.5 grid grid-cols-3 gap-1 text-[10.5px] leading-[1.35] text-muted sm:gap-2 sm:pl-[76px] sm:text-[13px]">
                         <span className="truncate">
                           Item {formatPrice(itemValue * item.quantity)}
                         </span>
@@ -446,12 +446,12 @@ export default function CheckoutContent({ products }: { products: Product[] }) {
                   <Image src={singleProduct!.images[0]} alt={singleProduct!.name} fill className="object-cover" sizes="80px" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[13px] font-medium leading-[1.35] text-ink sm:text-[14px]">{singleProduct!.name}</p>
-                  <p className="mt-1 text-[13px] leading-[1.35] text-muted">{metal}</p>
-                  {color && <p className="text-[13px] leading-[1.35] text-muted">Diamond Quality: {color}</p>}
-                  {size && <p className="text-[13px] leading-[1.35] text-muted">Size: {size}</p>}
+                  <p className="truncate text-[15px] font-medium leading-[1.35] text-ink sm:text-[16px]">{singleProduct!.name}</p>
+                  <p className="mt-1 text-[15px] leading-[1.35] text-muted">{metal}</p>
+                  {color && <p className="text-[15px] leading-[1.35] text-muted">Diamond Quality: {color}</p>}
+                  {size && <p className="text-[15px] leading-[1.35] text-muted">Size: {size}</p>}
                 </div>
-                <p className="shrink-0 text-[13px] font-medium leading-[1.35] text-ink sm:text-[14px]">
+                <p className="shrink-0 text-[15px] font-medium leading-[1.35] text-ink sm:text-[16px]">
                   {formatPrice(price)}
                 </p>
               </div>
@@ -461,7 +461,7 @@ export default function CheckoutContent({ products }: { products: Product[] }) {
                 how much of the price is gold+diamond value vs. making vs.
                 GST, without the full per-line table from the product page's
                 Specifications panel. */}
-            <div className="mt-5 space-y-2 border-t border-line pt-4 text-[13px] leading-[1.35]">
+            <div className="mt-5 space-y-2 border-t border-line pt-4 text-[15px] leading-[1.35]">
               <div className="flex justify-between text-charcoal">
                 <span>Item Value (Gold + Diamond)</span>
                 <span>{formatPrice(priceDetails.itemValue)}</span>
@@ -489,7 +489,7 @@ export default function CheckoutContent({ products }: { products: Product[] }) {
           <button
             onClick={handlePayment}
             disabled={paying || !isAddressComplete}
-            className="mt-4 w-full bg-ink py-4 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 sm:text-[12px]"
+            className="mt-4 w-full bg-ink py-4 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 sm:text-[14px]"
           >
             {paying ? 'Redirecting…' : 'Proceed to Payment'}
           </button>
@@ -497,19 +497,19 @@ export default function CheckoutContent({ products }: { products: Product[] }) {
               a shopper browsing in another currency needs to know the actual
               charge won't be in the currency they've been looking at. */}
           {currency !== 'INR' && (
-            <p className="mt-2 text-center text-[13px] leading-[1.35] text-muted">
+            <p className="mt-2 text-center text-[15px] leading-[1.35] text-muted">
               You&rsquo;ll be charged ₹{Math.round(total).toLocaleString('en-IN')} (INR) — the amount above is an approximate conversion.
             </p>
           )}
           {!isAddressComplete && !paying && (
-            <p className="mt-2 text-center text-[13px] leading-[1.35] text-muted">
+            <p className="mt-2 text-center text-[15px] leading-[1.35] text-muted">
               Please fill in your delivery address to continue.
             </p>
           )}
           {payError && (
-            <p className="mt-2 text-center text-[13px] leading-[1.35] text-red-700">{payError}</p>
+            <p className="mt-2 text-center text-[15px] leading-[1.35] text-red-700">{payError}</p>
           )}
-          <p className="mt-2 text-center text-[13px] leading-[1.35] text-muted">
+          <p className="mt-2 text-center text-[15px] leading-[1.35] text-muted">
             Test mode — use card 4242 4242 4242 4242, any future date, any CVC.
           </p>
         </div>

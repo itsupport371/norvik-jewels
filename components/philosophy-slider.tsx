@@ -52,10 +52,10 @@ export default function PhilosophySlider() {
             className="absolute inset-0 transition-opacity duration-700"
             style={{ opacity: i === index ? 1 : 0, pointerEvents: i === index ? 'auto' : 'none' }}
           >
-            <h2 className="font-display text-[26px] font-medium leading-[1.15] tracking-[-0.01em] text-inknavy sm:text-[34px]">
+            <h2 className="font-display text-[29px] font-medium leading-[1.15] tracking-[-0.01em] text-inknavy sm:text-[37px]">
               {slide.heading}
             </h2>
-            <p className="mx-auto mt-5 max-w-lg text-[14px] leading-[1.6] text-charcoal sm:text-[15px]">
+            <p className="mx-auto mt-5 max-w-lg text-[16px] leading-[1.6] text-charcoal sm:text-[17px]">
               {slide.body}
             </p>
           </div>
@@ -64,7 +64,7 @@ export default function PhilosophySlider() {
 
       <Link
         href="/our-world"
-        className="mt-7 inline-block text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-inknavy underline underline-offset-4 transition-colors hover:text-antiquegold sm:text-[12px]"
+        className="mt-7 inline-block text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-inknavy underline underline-offset-4 transition-colors hover:text-antiquegold sm:text-[14px]"
       >
         Enter our world
       </Link>

@@ -149,17 +149,17 @@ export default function HeroCarousel() {
               className="absolute inset-0 flex flex-col items-start justify-end transition-opacity duration-1000"
               style={{ opacity: i === webIndex ? 1 : 0 }}
             >
-              <p className="mb-4 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+              <p className="mb-4 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
                 {slide.eyebrow}
               </p>
-              <h1 className="font-display max-w-2xl text-[44px] font-medium leading-[0.98] tracking-[-0.02em] text-ivory sm:text-[clamp(64px,5vw,72px)] sm:leading-[0.95]">
+              <h1 className="font-display max-w-2xl text-[48px] font-medium leading-[0.98] tracking-[-0.02em] text-ivory sm:text-[clamp(68px,5vw,76px)] sm:leading-[0.95]">
                 {slide.heading[0]}
                 <br />
                 {slide.heading[1]}
               </h1>
               <Link
                 href={slide.ctaHref}
-                className="mt-8 inline-block bg-ivory px-8 py-3.5 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink transition-opacity hover:opacity-90 sm:text-[12px]"
+                className="mt-8 inline-block bg-ivory px-8 py-3.5 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink transition-opacity hover:opacity-90 sm:text-[14px]"
               >
                 {slide.ctaLabel}
               </Link>
@@ -191,17 +191,17 @@ export default function HeroCarousel() {
               className="absolute inset-0 flex flex-col items-center justify-end transition-opacity duration-1000"
               style={{ opacity: i === mobileIndex ? 1 : 0 }}
             >
-              <p className="mb-4 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+              <p className="mb-4 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
                 {slide.eyebrow}
               </p>
-              <h1 className="font-display max-w-2xl text-[44px] font-medium leading-[0.98] tracking-[-0.02em] text-ivory sm:text-[clamp(64px,5vw,72px)] sm:leading-[0.95]">
+              <h1 className="font-display max-w-2xl text-[48px] font-medium leading-[0.98] tracking-[-0.02em] text-ivory sm:text-[clamp(68px,5vw,76px)] sm:leading-[0.95]">
                 {slide.heading[0]}
                 <br />
                 {slide.heading[1]}
               </h1>
               <Link
                 href={slide.ctaHref}
-                className="mt-8 inline-block bg-ivory px-8 py-3.5 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink transition-opacity hover:opacity-90 sm:text-[12px]"
+                className="mt-8 inline-block bg-ivory px-8 py-3.5 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink transition-opacity hover:opacity-90 sm:text-[14px]"
               >
                 {slide.ctaLabel}
               </Link>

@@ -18,11 +18,11 @@ export default function CartContent() {
   if (cart.length === 0) {
     return (
       <main className="mx-auto max-w-3xl px-6 py-24 text-center">
-        <h1 className="font-display text-[26px] font-medium leading-[1.05] tracking-[-0.01em] text-ink sm:text-[36px]">Your Bag</h1>
-        <p className="mt-4 text-[14px] leading-[1.6] text-muted">Your bag is empty.</p>
+        <h1 className="font-display text-[29px] font-medium leading-[1.05] tracking-[-0.01em] text-ink sm:text-[39px]">Your Bag</h1>
+        <p className="mt-4 text-[16px] leading-[1.6] text-muted">Your bag is empty.</p>
         <Link
           href="/shop"
-          className="mt-6 inline-block bg-ink px-6 py-3 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-white sm:text-[12px]"
+          className="mt-6 inline-block bg-ink px-6 py-3 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-white sm:text-[14px]"
         >
           Start Browsing
         </Link>
@@ -32,10 +32,10 @@ export default function CartContent() {
 
   return (
     <main className="mx-auto max-w-5xl px-6 py-12 lg:px-10 lg:py-16">
-      <h1 className="font-display text-[26px] font-medium leading-[1.05] tracking-[-0.01em] text-ink sm:text-[36px]">
+      <h1 className="font-display text-[29px] font-medium leading-[1.05] tracking-[-0.01em] text-ink sm:text-[39px]">
         Your Bag
       </h1>
-      <p className="mt-2 text-[14px] leading-[1.6] text-muted">
+      <p className="mt-2 text-[16px] leading-[1.6] text-muted">
         {cart.length} {cart.length === 1 ? 'item' : 'items'}
       </p>
 
@@ -61,17 +61,17 @@ export default function CartContent() {
                     <div className="min-w-0">
                       <Link
                         href={`/product/${item.slug}`}
-                        className="line-clamp-2 text-[13px] font-medium leading-[1.35] text-ink hover:underline sm:text-[14px]"
+                        className="line-clamp-2 text-[15px] font-medium leading-[1.35] text-ink hover:underline sm:text-[16px]"
                       >
                         {item.name}
                       </Link>
-                      <p className="mt-1 text-[12px] leading-[1.35] text-muted sm:text-[13px]">{item.metalKey}</p>
+                      <p className="mt-1 text-[14px] leading-[1.35] text-muted sm:text-[15px]">{item.metalKey}</p>
                       {item.colorKey && (
-                        <p className="text-[12px] leading-[1.35] text-muted sm:text-[13px]">Diamond Quality: {item.colorKey}</p>
+                        <p className="text-[14px] leading-[1.35] text-muted sm:text-[15px]">Diamond Quality: {item.colorKey}</p>
                       )}
-                      {item.sizeKey && <p className="text-[12px] leading-[1.35] text-muted sm:text-[13px]">Size: {item.sizeKey}</p>}
+                      {item.sizeKey && <p className="text-[14px] leading-[1.35] text-muted sm:text-[15px]">Size: {item.sizeKey}</p>}
                     </div>
-                    <p className="shrink-0 text-[13px] font-medium leading-[1.35] text-ink sm:text-[14px]">
+                    <p className="shrink-0 text-[15px] font-medium leading-[1.35] text-ink sm:text-[16px]">
                       {formatPrice(item.price * item.quantity)}
                     </p>
                   </div>
@@ -89,7 +89,7 @@ export default function CartContent() {
                       >
                         −
                       </button>
-                      <span className="flex h-8 w-8 items-center justify-center text-[13px] leading-[1.35]">
+                      <span className="flex h-8 w-8 items-center justify-center text-[15px] leading-[1.35]">
                         {item.quantity}
                       </span>
                       <button
@@ -102,7 +102,7 @@ export default function CartContent() {
                     </div>
                     <button
                       onClick={() => removeFromCart(item.id)}
-                      className="text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-muted underline underline-offset-2 hover:text-ink"
+                      className="text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-muted underline underline-offset-2 hover:text-ink"
                     >
                       Remove
                     </button>
@@ -115,20 +115,20 @@ export default function CartContent() {
                   other product in the bag. */}
               <div className="mt-4 grid grid-cols-3 gap-2 border-t border-line/60 pt-3 sm:ml-[112px]">
                 <div>
-                  <p className="text-[10px] font-medium uppercase leading-[1.2] tracking-[0.06em] text-muted">Item Value</p>
-                  <p className="mt-0.5 text-[12px] font-medium leading-[1.35] text-charcoal sm:text-[13px]">
+                  <p className="text-[12px] font-medium uppercase leading-[1.2] tracking-[0.06em] text-muted">Item Value</p>
+                  <p className="mt-0.5 text-[14px] font-medium leading-[1.35] text-charcoal sm:text-[15px]">
                     {formatPrice(itemValue * item.quantity)}
                   </p>
                 </div>
                 <div>
-                  <p className="text-[10px] font-medium uppercase leading-[1.2] tracking-[0.06em] text-muted">Making</p>
-                  <p className="mt-0.5 text-[12px] font-medium leading-[1.35] text-charcoal sm:text-[13px]">
+                  <p className="text-[12px] font-medium uppercase leading-[1.2] tracking-[0.06em] text-muted">Making</p>
+                  <p className="mt-0.5 text-[14px] font-medium leading-[1.35] text-charcoal sm:text-[15px]">
                     {formatPrice(making * item.quantity)}
                   </p>
                 </div>
                 <div>
-                  <p className="text-[10px] font-medium uppercase leading-[1.2] tracking-[0.06em] text-muted">GST (3%)</p>
-                  <p className="mt-0.5 text-[12px] font-medium leading-[1.35] text-charcoal sm:text-[13px]">
+                  <p className="text-[12px] font-medium uppercase leading-[1.2] tracking-[0.06em] text-muted">GST (3%)</p>
+                  <p className="mt-0.5 text-[14px] font-medium leading-[1.35] text-charcoal sm:text-[15px]">
                     {formatPrice(gst * item.quantity)}
                   </p>
                 </div>
@@ -141,8 +141,8 @@ export default function CartContent() {
       <div className="mt-8 flex flex-col items-center gap-4 sm:items-end">
         {/* Combined total across every product above (each of which already
             shows its own breakdown) — the grand summary for the whole bag. */}
-        <div className="w-full max-w-xs space-y-2 border-t border-line pt-4 text-[13px] leading-[1.35] sm:w-72">
-          <p className="text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold">
+        <div className="w-full max-w-xs space-y-2 border-t border-line pt-4 text-[15px] leading-[1.35] sm:w-72">
+          <p className="text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold">
             Bag Total ({cart.length} {cart.length === 1 ? 'item' : 'items'})
           </p>
           <div className="flex justify-between text-charcoal">
@@ -164,7 +164,7 @@ export default function CartContent() {
         </div>
         <button
           onClick={() => router.push('/checkout?cart=1')}
-          className="w-full max-w-xs bg-ink py-4 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-white transition-opacity hover:opacity-90 sm:w-72 sm:text-[12px]"
+          className="w-full max-w-xs bg-ink py-4 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-white transition-opacity hover:opacity-90 sm:w-72 sm:text-[14px]"
         >
           Proceed to Checkout
         </button>

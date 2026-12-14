@@ -126,13 +126,13 @@ export default function ClientCarePage() {
       <SiteHeader />
       <main>
         <section className="bg-midnight px-6 py-20 text-center lg:py-28">
-          <p className="mb-3 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+          <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
             Client Care
           </p>
-          <h1 className="font-display mx-auto max-w-2xl text-[30px] font-medium leading-[1.08] tracking-[-0.01em] text-softwhite sm:text-[40px]">
+          <h1 className="font-display mx-auto max-w-2xl text-[33px] font-medium leading-[1.08] tracking-[-0.01em] text-softwhite sm:text-[44px]">
             A piece feels different when it feels like you.
           </h1>
-          <p className="mx-auto mt-4 max-w-lg text-[14px] leading-[1.6] text-warmstone sm:text-[15px]">
+          <p className="mx-auto mt-4 max-w-lg text-[16px] leading-[1.6] text-warmstone sm:text-[17px]">
             The first connection may be a shape, a reflection, or a feeling you
             cannot quite name. The confidence that follows comes from knowing
             the details.
@@ -143,13 +143,13 @@ export default function ClientCarePage() {
           <div className="mx-auto grid max-w-5xl grid-cols-1 gap-10 sm:grid-cols-3">
             {PILLARS.map((p) => (
               <div key={p.label}>
-                <p className="mb-2 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+                <p className="mb-2 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
                   {p.label}
                 </p>
-                <p className="font-display mb-2 text-[18px] font-medium leading-[1.2] text-inknavy">
+                <p className="font-display mb-2 text-[20px] font-medium leading-[1.2] text-inknavy">
                   {p.heading}
                 </p>
-                <p className="text-[14px] leading-[1.6] text-inknavy/75">{p.body}</p>
+                <p className="text-[16px] leading-[1.6] text-inknavy/75">{p.body}</p>
               </div>
             ))}
           </div>
@@ -186,13 +186,13 @@ export default function ClientCarePage() {
             />
           </div>
           <div className="flex flex-col items-start justify-center bg-scandi px-8 py-16 lg:px-16">
-            <p className="mb-3 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+            <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
               Fit
             </p>
-            <h2 className="font-display mb-5 max-w-md text-[26px] font-medium leading-[1.1] tracking-[-0.01em] text-inknavy sm:text-[32px]">
+            <h2 className="font-display mb-5 max-w-md text-[29px] font-medium leading-[1.1] tracking-[-0.01em] text-inknavy sm:text-[35px]">
               A choice made with confidence.
             </h2>
-            <p className="max-w-md text-[14px] leading-[1.6] text-inknavy/75 sm:text-[15px]">
+            <p className="max-w-md text-[16px] leading-[1.6] text-inknavy/75 sm:text-[17px]">
               Clear measurements and sizing guidance help you find the form
               that feels right for you.
             </p>
@@ -208,7 +208,7 @@ export default function ClientCarePage() {
         <section className="bg-white px-6 py-16 lg:px-10 lg:py-20">
           <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 lg:grid-cols-[220px_1fr] lg:gap-16">
             <nav className="lg:sticky lg:top-28 lg:self-start">
-              <ul className="flex flex-wrap gap-x-6 gap-y-1 border-b border-line pb-6 text-[13px] leading-[1.6] text-charcoal lg:block lg:space-y-1 lg:border-b-0 lg:border-l lg:pb-0">
+              <ul className="flex flex-wrap gap-x-6 gap-y-1 border-b border-line pb-6 text-[15px] leading-[1.6] text-charcoal lg:block lg:space-y-1 lg:border-b-0 lg:border-l lg:pb-0">
                 {HUB_SECTIONS.map((s) => (
                   <li key={s.id}>
                     <a
@@ -225,13 +225,13 @@ export default function ClientCarePage() {
             <div className="space-y-20">
               {/* Gold and Materials */}
               <div id="gold-and-materials">
-                <p className="mb-3 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+                <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
                   Gold and Materials
                 </p>
-                <h2 className="font-display mb-4 max-w-lg text-[26px] font-medium leading-[1.15] tracking-[-0.01em] text-ink sm:text-[32px]">
+                <h2 className="font-display mb-4 max-w-lg text-[29px] font-medium leading-[1.15] tracking-[-0.01em] text-ink sm:text-[35px]">
                   The feeling begins with knowing.
                 </h2>
-                <p className="max-w-lg text-[14px] leading-[1.6] text-charcoal sm:text-[15px]">
+                <p className="max-w-lg text-[16px] leading-[1.6] text-charcoal sm:text-[17px]">
                   A beautiful piece deserves clear information. Here, you can
                   understand the gold and stones behind the designs you are
                   considering.
@@ -239,8 +239,8 @@ export default function ClientCarePage() {
                 <dl className="mt-8 space-y-6">
                   {GOLD_AND_MATERIALS_ITEMS.map((item) => (
                     <div key={item.label} className="grid grid-cols-1 gap-1 sm:grid-cols-[140px_1fr] sm:gap-8">
-                      <dt className="font-medium text-[14px] text-ink sm:text-[15px]">{item.label}</dt>
-                      <dd className="max-w-xl text-[14px] leading-[1.6] text-charcoal sm:text-[15px]">
+                      <dt className="font-medium text-[16px] text-ink sm:text-[17px]">{item.label}</dt>
+                      <dd className="max-w-xl text-[16px] leading-[1.6] text-charcoal sm:text-[17px]">
                         {item.body}
                       </dd>
                     </div>
@@ -250,21 +250,21 @@ export default function ClientCarePage() {
 
               {/* Jewellery Care */}
               <div id="jewellery-care">
-                <p className="mb-3 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+                <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
                   Jewellery Care
                 </p>
-                <h2 className="font-display mb-4 max-w-lg text-[26px] font-medium leading-[1.15] tracking-[-0.01em] text-ink sm:text-[32px]">
+                <h2 className="font-display mb-4 max-w-lg text-[29px] font-medium leading-[1.15] tracking-[-0.01em] text-ink sm:text-[35px]">
                   A little care for what you care about.
                 </h2>
-                <p className="max-w-lg text-[14px] leading-[1.6] text-charcoal sm:text-[15px]">
+                <p className="max-w-lg text-[16px] leading-[1.6] text-charcoal sm:text-[17px]">
                   Your jewellery becomes part of the moments you live. A
                   considered routine helps protect the materials, finish, and
                   settings along the way.
                 </p>
                 <div className="mt-8 space-y-6">
                   <div>
-                    <p className="mb-1 font-medium text-[14px] text-ink sm:text-[15px]">Everyday care</p>
-                    <p className="max-w-xl text-[14px] leading-[1.6] text-charcoal sm:text-[15px]">
+                    <p className="mb-1 font-medium text-[16px] text-ink sm:text-[17px]">Everyday care</p>
+                    <p className="max-w-xl text-[16px] leading-[1.6] text-charcoal sm:text-[17px]">
                       Follow the instructions for the particular gold, stones,
                       and finish in your piece. Keep jewellery away from harsh
                       chemicals and abrasive cleaners. Store pieces separately
@@ -274,15 +274,15 @@ export default function ClientCarePage() {
                     </p>
                   </div>
                   <div>
-                    <p className="mb-1 font-medium text-[14px] text-ink sm:text-[15px]">Settings and clasps</p>
-                    <p className="max-w-xl text-[14px] leading-[1.6] text-charcoal sm:text-[15px]">
+                    <p className="mb-1 font-medium text-[16px] text-ink sm:text-[17px]">Settings and clasps</p>
+                    <p className="max-w-xl text-[16px] leading-[1.6] text-charcoal sm:text-[17px]">
                       If a clasp feels loose, a setting catches, or something
                       seems different, stop wearing the piece and contact us
                       for guidance.
                     </p>
                     <Link
                       href="/contact"
-                      className="mt-2 inline-block text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink underline underline-offset-4 hover:text-antiquegold sm:text-[12px]"
+                      className="mt-2 inline-block text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink underline underline-offset-4 hover:text-antiquegold sm:text-[14px]"
                     >
                       Ask about jewellery care
                     </Link>
@@ -292,34 +292,34 @@ export default function ClientCarePage() {
 
               {/* Delivery */}
               <div id="delivery">
-                <p className="mb-3 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+                <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
                   Delivery
                 </p>
-                <h2 className="font-display mb-4 max-w-lg text-[26px] font-medium leading-[1.15] tracking-[-0.01em] text-ink sm:text-[32px]">
+                <h2 className="font-display mb-4 max-w-lg text-[29px] font-medium leading-[1.15] tracking-[-0.01em] text-ink sm:text-[35px]">
                   The last part of its journey. The first part of yours.
                 </h2>
-                <p className="max-w-lg text-[14px] leading-[1.6] text-charcoal sm:text-[15px]">
+                <p className="max-w-lg text-[16px] leading-[1.6] text-charcoal sm:text-[17px]">
                   Find delivery information for your destination, including
                   the available service, expected timeline, and any charges,
                   before you place your order.
                 </p>
-                <p className="mt-3 max-w-lg text-[12px] italic leading-[1.5] text-charcoal/50">
+                <p className="mt-3 max-w-lg text-[14px] italic leading-[1.5] text-charcoal/50">
                   Pending confirmation — the bracketed details below will be
                   replaced with final destinations, timelines and charges
                   once confirmed.
                 </p>
                 <div className="mt-8 space-y-6">
                   <div>
-                    <p className="mb-1 font-medium text-[14px] text-ink sm:text-[15px]">Destination details</p>
-                    <p className="max-w-xl text-[14px] leading-[1.6] text-charcoal sm:text-[15px]">
+                    <p className="mb-1 font-medium text-[16px] text-ink sm:text-[17px]">Destination details</p>
+                    <p className="max-w-xl text-[16px] leading-[1.6] text-charcoal sm:text-[17px]">
                       We deliver to [confirmed destinations]. Available
                       delivery options and charges are [shown at checkout /
                       described below].
                     </p>
                   </div>
                   <div>
-                    <p className="mb-1 font-medium text-[14px] text-ink sm:text-[15px]">Timing</p>
-                    <p className="max-w-xl text-[14px] leading-[1.6] text-charcoal sm:text-[15px]">
+                    <p className="mb-1 font-medium text-[16px] text-ink sm:text-[17px]">Timing</p>
+                    <p className="max-w-xl text-[16px] leading-[1.6] text-charcoal sm:text-[17px]">
                       In-stock pieces: [dispatch and delivery estimates].
                       <br />
                       Made-to-order or bespoke pieces: [how the timeline is
@@ -330,14 +330,14 @@ export default function ClientCarePage() {
                     </p>
                   </div>
                   <div>
-                    <p className="mb-1 font-medium text-[14px] text-ink sm:text-[15px]">Delivery support</p>
-                    <p className="max-w-xl text-[14px] leading-[1.6] text-charcoal sm:text-[15px]">
+                    <p className="mb-1 font-medium text-[16px] text-ink sm:text-[17px]">Delivery support</p>
+                    <p className="max-w-xl text-[16px] leading-[1.6] text-charcoal sm:text-[17px]">
                       For questions about an address, delivery option, or
                       order in transit, contact us with your order number.
                     </p>
                     <Link
                       href="/contact"
-                      className="mt-2 inline-block text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink underline underline-offset-4 hover:text-antiquegold sm:text-[12px]"
+                      className="mt-2 inline-block text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink underline underline-offset-4 hover:text-antiquegold sm:text-[14px]"
                     >
                       Contact Client Care
                     </Link>
@@ -347,26 +347,26 @@ export default function ClientCarePage() {
 
               {/* Returns, Exchanges and Aftercare */}
               <div id="returns-exchanges-aftercare">
-                <p className="mb-3 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+                <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
                   Returns, Exchanges and Aftercare
                 </p>
-                <h2 className="font-display mb-4 max-w-lg text-[26px] font-medium leading-[1.15] tracking-[-0.01em] text-ink sm:text-[32px]">
+                <h2 className="font-display mb-4 max-w-lg text-[29px] font-medium leading-[1.15] tracking-[-0.01em] text-ink sm:text-[35px]">
                   Choose with clarity.
                 </h2>
-                <p className="max-w-lg text-[14px] leading-[1.6] text-charcoal sm:text-[15px]">
+                <p className="max-w-lg text-[16px] leading-[1.6] text-charcoal sm:text-[17px]">
                   Please review the conditions that apply to your purchase,
                   including the return window, any eligible exchange or
                   resizing service, and the terms for personalised pieces.
                 </p>
-                <p className="mt-3 max-w-lg text-[12px] italic leading-[1.5] text-charcoal/50">
+                <p className="mt-3 max-w-lg text-[14px] italic leading-[1.5] text-charcoal/50">
                   Pending confirmation — the bracketed details below will be
                   replaced with final windows, conditions and warranty terms
                   once confirmed.
                 </p>
                 <div className="mt-8 space-y-6">
                   <div>
-                    <p className="mb-1 font-medium text-[14px] text-ink sm:text-[15px]">Returns</p>
-                    <p className="max-w-xl text-[14px] leading-[1.6] text-charcoal sm:text-[15px]">
+                    <p className="mb-1 font-medium text-[16px] text-ink sm:text-[17px]">Returns</p>
+                    <p className="max-w-xl text-[16px] leading-[1.6] text-charcoal sm:text-[17px]">
                       Eligible pieces may be returned within [confirmed
                       period], subject to [condition, packaging, return
                       process and applicable exclusions]. Refunds are
@@ -374,8 +374,8 @@ export default function ClientCarePage() {
                     </p>
                   </div>
                   <div>
-                    <p className="mb-1 font-medium text-[14px] text-ink sm:text-[15px]">Exchanges and resizing</p>
-                    <p className="max-w-xl text-[14px] leading-[1.6] text-charcoal sm:text-[15px]">
+                    <p className="mb-1 font-medium text-[16px] text-ink sm:text-[17px]">Exchanges and resizing</p>
+                    <p className="max-w-xl text-[16px] leading-[1.6] text-charcoal sm:text-[17px]">
                       Exchanges: [eligibility, window, process and any costs].
                       <br />
                       Resizing: [eligible designs, available sizes, charges
@@ -383,8 +383,8 @@ export default function ClientCarePage() {
                     </p>
                   </div>
                   <div>
-                    <p className="mb-1 font-medium text-[14px] text-ink sm:text-[15px]">Warranty and repairs</p>
-                    <p className="max-w-xl text-[14px] leading-[1.6] text-charcoal sm:text-[15px]">
+                    <p className="mb-1 font-medium text-[16px] text-ink sm:text-[17px]">Warranty and repairs</p>
+                    <p className="max-w-xl text-[16px] leading-[1.6] text-charcoal sm:text-[17px]">
                       Warranty: [coverage, duration and exclusions].
                       <br />
                       Repairs and aftercare: [available services and any
@@ -392,14 +392,14 @@ export default function ClientCarePage() {
                     </p>
                   </div>
                   <div>
-                    <p className="mb-1 font-medium text-[14px] text-ink sm:text-[15px]">Start an enquiry</p>
-                    <p className="max-w-xl text-[14px] leading-[1.6] text-charcoal sm:text-[15px]">
+                    <p className="mb-1 font-medium text-[16px] text-ink sm:text-[17px]">Start an enquiry</p>
+                    <p className="max-w-xl text-[16px] leading-[1.6] text-charcoal sm:text-[17px]">
                       Contact [verified support email or WhatsApp] with your
                       order number and a description of how we can help.
                     </p>
                     <Link
                       href="/contact"
-                      className="mt-2 inline-block text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink underline underline-offset-4 hover:text-antiquegold sm:text-[12px]"
+                      className="mt-2 inline-block text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink underline underline-offset-4 hover:text-antiquegold sm:text-[14px]"
                     >
                       Contact Client Care
                     </Link>
@@ -409,13 +409,13 @@ export default function ClientCarePage() {
 
               {/* FAQs */}
               <div id="faqs">
-                <p className="mb-3 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+                <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
                   Frequently Asked Questions
                 </p>
-                <h2 className="font-display mb-3 max-w-lg text-[26px] font-medium leading-[1.15] tracking-[-0.01em] text-ink sm:text-[32px]">
+                <h2 className="font-display mb-3 max-w-lg text-[29px] font-medium leading-[1.15] tracking-[-0.01em] text-ink sm:text-[35px]">
                   A little clarity, before you choose.
                 </h2>
-                <p className="mb-5 max-w-lg text-[12px] italic leading-[1.5] text-charcoal/50">
+                <p className="mb-5 max-w-lg text-[14px] italic leading-[1.5] text-charcoal/50">
                   A couple of answers below reference details still pending
                   confirmation — see Delivery and Returns, Exchanges and
                   Aftercare above.
@@ -423,14 +423,14 @@ export default function ClientCarePage() {
                 <div className="divide-y divide-line border-t border-line">
                   {FAQS.map((item) => (
                     <div key={item.q} className="py-6">
-                      <p className="mb-2 font-medium text-[14px] text-ink sm:text-[15px]">{item.q}</p>
-                      <p className="max-w-xl text-[14px] leading-[1.6] text-charcoal sm:text-[15px]">
+                      <p className="mb-2 font-medium text-[16px] text-ink sm:text-[17px]">{item.q}</p>
+                      <p className="max-w-xl text-[16px] leading-[1.6] text-charcoal sm:text-[17px]">
                         {item.a}
                       </p>
                       {item.ctaLabel && item.ctaHref && (
                         <Link
                           href={item.ctaHref}
-                          className="mt-2 inline-block text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink underline underline-offset-4 hover:text-antiquegold sm:text-[12px]"
+                          className="mt-2 inline-block text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink underline underline-offset-4 hover:text-antiquegold sm:text-[14px]"
                         >
                           {item.ctaLabel}
                         </Link>
@@ -445,19 +445,19 @@ export default function ClientCarePage() {
 
         {/* Guidance */}
         <section className="bg-white px-6 py-16 text-center lg:py-20">
-          <p className="mb-3 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+          <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
             Guidance
           </p>
-          <h2 className="font-display mx-auto max-w-lg text-[24px] font-medium leading-[1.15] tracking-[-0.01em] text-ink sm:text-[30px]">
+          <h2 className="font-display mx-auto max-w-lg text-[27px] font-medium leading-[1.15] tracking-[-0.01em] text-ink sm:text-[33px]">
             Room for your questions.
           </h2>
-          <p className="mx-auto mt-4 max-w-lg text-[14px] leading-[1.6] text-charcoal sm:text-[15px]">
+          <p className="mx-auto mt-4 max-w-lg text-[16px] leading-[1.6] text-charcoal sm:text-[17px]">
             Choosing something personal can take a conversation. Speak with us
             about a piece, a gift, or a design you would like to explore.
           </p>
           <Link
             href="/contact"
-            className="mt-7 inline-block border border-antiquegold px-8 py-3.5 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink transition-colors hover:bg-antiquegold hover:text-white sm:text-[12px]"
+            className="mt-7 inline-block border border-antiquegold px-8 py-3.5 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink transition-colors hover:bg-antiquegold hover:text-white sm:text-[14px]"
           >
             Contact Norvik
           </Link>

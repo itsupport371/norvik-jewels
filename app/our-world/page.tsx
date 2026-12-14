@@ -45,10 +45,10 @@ export default function OurWorldPage() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-midnight/90 via-midnight/40 to-midnight/20" />
           <div className="relative px-6">
-            <p className="mb-3 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+            <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
               Our World
             </p>
-            <h1 className="font-display mx-auto max-w-xl text-[34px] font-medium leading-[1] tracking-[-0.015em] text-softwhite sm:text-[46px]">
+            <h1 className="font-display mx-auto max-w-xl text-[37px] font-medium leading-[1] tracking-[-0.015em] text-softwhite sm:text-[50px]">
               Where their light meets.
             </h1>
           </div>
@@ -61,7 +61,7 @@ export default function OurWorldPage() {
             sections below it were already fixed — easy to miss since the
             page "looks done" once you scroll past the top. */}
         <section className="bg-scandi px-6 py-16 text-center lg:py-20">
-          <div className="mx-auto max-w-2xl space-y-4 text-[14px] leading-[1.6] text-inknavy/75 sm:text-[15px]">
+          <div className="mx-auto max-w-2xl space-y-4 text-[16px] leading-[1.6] text-inknavy/75 sm:text-[17px]">
             <p>
               There are places that change the way we see. Sweden gave Norvik
               a love of calm proportions, clear lines, and the beauty of
@@ -83,7 +83,7 @@ export default function OurWorldPage() {
           </div>
           <Link
             href="/collections"
-            className="mt-7 inline-block border border-antiquegold px-8 py-3.5 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-inknavy transition-colors hover:bg-antiquegold hover:text-softwhite sm:text-[12px]"
+            className="mt-7 inline-block border border-antiquegold px-8 py-3.5 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-inknavy transition-colors hover:bg-antiquegold hover:text-softwhite sm:text-[14px]"
           >
             Explore the Collections
           </Link>
@@ -106,13 +106,13 @@ export default function OurWorldPage() {
             instead, scrolled to the section, not just dropped at the same
             top-of-page spot plain "Our World" nav already goes to. */}
         <section id="philosophy" className="bg-scandi px-6 pb-16 pt-16 text-center lg:pb-20">
-          <p className="mb-3 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+          <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
             Philosophy
           </p>
-          <h2 className="font-display mx-auto max-w-lg text-[26px] font-medium leading-[1.15] tracking-[-0.01em] text-inknavy sm:text-[34px]">
+          <h2 className="font-display mx-auto max-w-lg text-[29px] font-medium leading-[1.15] tracking-[-0.01em] text-inknavy sm:text-[37px]">
             Luxury lives in what is left out.
           </h2>
-          <p className="mx-auto mt-5 max-w-lg text-[14px] leading-[1.6] text-inknavy/75 sm:text-[15px]">
+          <p className="mx-auto mt-5 max-w-lg text-[16px] leading-[1.6] text-inknavy/75 sm:text-[17px]">
             Restraint creates room for a feeling to come through. We are
             drawn to forms that are clear, details that feel considered, and
             a presence that belongs naturally to the person wearing it.
@@ -135,7 +135,7 @@ export default function OurWorldPage() {
                   sizes="(min-width: 640px) 33vw, 100vw"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-midnight/80 to-transparent p-5">
-                  <p className="text-[13px] leading-[1.35] text-softwhite">
+                  <p className="text-[15px] leading-[1.35] text-softwhite">
                     {e.caption}
                   </p>
                 </div>
@@ -163,13 +163,13 @@ export default function OurWorldPage() {
             closing brand line below) are already centered. */}
         <section id="co-founder" className="bg-white px-6 py-16 text-center lg:py-20">
           <div className="mx-auto flex max-w-2xl flex-col items-center">
-            <p className="mb-3 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+            <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
               Founder
             </p>
-            <h2 className="font-display mb-6 text-[28px] font-medium leading-[1.1] tracking-[-0.01em] text-ink sm:text-[36px]">
+            <h2 className="font-display mb-6 text-[31px] font-medium leading-[1.1] tracking-[-0.01em] text-ink sm:text-[39px]">
               A life between two worlds.
             </h2>
-            <div className="space-y-4 text-[14px] leading-[1.7] text-charcoal sm:text-[15px]">
+            <div className="space-y-4 text-[16px] leading-[1.7] text-charcoal sm:text-[17px]">
               <p>
                 When I moved to Sweden, I was not planning to create a jewellery
                 house. But living there changed the way I understood beauty. I
@@ -209,10 +209,10 @@ export default function OurWorldPage() {
                 story. And, in time, part of you.
               </p>
             </div>
-            <p className="mt-6 text-[14px] leading-[1.6] text-ink">
+            <p className="mt-6 text-[16px] leading-[1.6] text-ink">
               Neha S Shah
               <br />
-              <span className="text-[12px] text-charcoal">Founder, Norvik Jewels</span>
+              <span className="text-[14px] text-charcoal">Founder, Norvik Jewels</span>
             </p>
           </div>
         </section>
@@ -220,13 +220,13 @@ export default function OurWorldPage() {
         {/* Closing brand line + pull-quote — brief rows 51-52, missing
             entirely before the 2 Nov 2026 content recheck. */}
         <section className="bg-white px-6 py-16 text-center lg:py-20">
-          <p className="text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+          <p className="text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
             Norvik Jewels
           </p>
-          <p className="font-display mt-2 text-[20px] font-medium leading-[1.2] tracking-[-0.01em] text-ink sm:text-[24px]">
+          <p className="font-display mt-2 text-[22px] font-medium leading-[1.2] tracking-[-0.01em] text-ink sm:text-[27px]">
             Modern luxury. Unmistakably yours.
           </p>
-          <blockquote className="mx-auto mt-8 max-w-lg text-[17px] italic leading-[1.5] text-charcoal sm:text-[19px]">
+          <blockquote className="mx-auto mt-8 max-w-lg text-[19px] italic leading-[1.5] text-charcoal sm:text-[21px]">
             &ldquo;I wanted to bring the richness of Dubai and the restraint
             of Scandinavian design into gold that feels entirely your
             own.&rdquo;
@@ -235,15 +235,15 @@ export default function OurWorldPage() {
 
         {/* CTA strip */}
         <section className="bg-midnight px-6 py-16 text-center">
-          <p className="mb-3 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+          <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
             Free Insured Shipping
           </p>
-          <h2 className="font-display mx-auto mb-8 max-w-md text-[30px] font-medium leading-[1.08] tracking-[-0.01em] text-softwhite sm:text-[38px]">
+          <h2 className="font-display mx-auto mb-8 max-w-md text-[33px] font-medium leading-[1.08] tracking-[-0.01em] text-softwhite sm:text-[41px]">
             Wherever you are, Norvik ships to you.
           </h2>
           <Link
             href="/shop"
-            className="inline-block border border-antiquegold px-8 py-3.5 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-softwhite transition-colors hover:bg-antiquegold hover:text-midnight sm:text-[12px]"
+            className="inline-block border border-antiquegold px-8 py-3.5 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-softwhite transition-colors hover:bg-antiquegold hover:text-midnight sm:text-[14px]"
           >
             Explore the Shop
           </Link>

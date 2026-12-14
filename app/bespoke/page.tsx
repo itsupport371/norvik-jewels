@@ -24,13 +24,13 @@ export default function BespokePage() {
       <SiteHeader />
       <main>
         <section className="bg-midnight px-6 py-20 text-center lg:py-28">
-          <p className="mb-3 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+          <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
             Bespoke
           </p>
-          <h1 className="font-display mx-auto max-w-2xl text-[30px] font-medium leading-[1.08] tracking-[-0.01em] text-softwhite sm:text-[40px]">
+          <h1 className="font-display mx-auto max-w-2xl text-[33px] font-medium leading-[1.08] tracking-[-0.01em] text-softwhite sm:text-[44px]">
             Some stories ask for their own shape.
           </h1>
-          <p className="mx-auto mt-4 max-w-lg text-[14px] leading-[1.6] text-warmstone sm:text-[15px]">
+          <p className="mx-auto mt-4 max-w-lg text-[16px] leading-[1.6] text-warmstone sm:text-[17px]">
             A memory. A promise. A detail only you would recognise. Tell us what
             you would like your piece to hold, and we will explore how that
             feeling could take form in gold.
@@ -44,29 +44,29 @@ export default function BespokePage() {
         <section className="bg-scandi px-6 py-16 lg:px-10 lg:py-20">
           <div className="mx-auto grid max-w-5xl grid-cols-1 gap-10 sm:grid-cols-3">
             <div>
-              <p className="mb-2 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+              <p className="mb-2 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
                 01 — The Conversation
               </p>
-              <p className="text-[14px] leading-[1.6] text-inknavy/80">
+              <p className="text-[16px] leading-[1.6] text-inknavy/80">
                 We begin by listening. Share the occasion, the feeling, and the
                 way you imagine wearing your piece.
               </p>
             </div>
             <div>
-              <p className="mb-2 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+              <p className="mb-2 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
                 02 — The Design
               </p>
-              <p className="text-[14px] leading-[1.6] text-inknavy/80">
+              <p className="text-[16px] leading-[1.6] text-inknavy/80">
                 Your ideas become a direction to explore. We discuss the form,
                 gold, stones, and practical details with you before moving
                 forward.
               </p>
             </div>
             <div>
-              <p className="mb-2 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+              <p className="mb-2 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
                 03 — The Next Step
               </p>
-              <p className="text-[14px] leading-[1.6] text-inknavy/80">
+              <p className="text-[16px] leading-[1.6] text-inknavy/80">
                 Once the design is agreed, we confirm the scope, price, and
                 expected timeline for your piece.
               </p>
@@ -77,7 +77,7 @@ export default function BespokePage() {
         {/* Consultation form */}
         <section className="bg-white px-6 py-16 lg:px-10 lg:py-20">
           <div className="mx-auto max-w-2xl">
-            <h2 className="font-display mb-6 text-center text-[22px] font-medium leading-[1.1] tracking-[-0.01em] text-inknavy sm:text-[26px]">
+            <h2 className="font-display mb-6 text-center text-[25px] font-medium leading-[1.1] tracking-[-0.01em] text-inknavy sm:text-[29px]">
               Tell Us About Your Piece
             </h2>
             <BespokeForm />

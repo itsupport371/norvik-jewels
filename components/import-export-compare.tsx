@@ -31,10 +31,10 @@ export default function ImportExportCompare() {
     <section className="bg-white px-6 py-16 sm:py-20">
       <div className="mx-auto max-w-6xl">
         <div className="mb-10 text-center sm:mb-14">
-          <p className="mb-2 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+          <p className="mb-2 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
             Compare
           </p>
-          <h2 className="font-display text-[26px] font-medium leading-[1.05] tracking-[-0.01em] text-inknavy sm:text-[36px]">
+          <h2 className="font-display text-[29px] font-medium leading-[1.05] tracking-[-0.01em] text-inknavy sm:text-[39px]">
             Import vs Export
           </h2>
         </div>
@@ -42,12 +42,12 @@ export default function ImportExportCompare() {
         <div className="flex flex-col gap-14 sm:gap-20">
           {TONE_PAIRS.map((pair) => (
             <div key={pair.tone}>
-              <p className="mb-5 text-center text-[13px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-inknavy sm:mb-7 sm:text-[14px]">
+              <p className="mb-5 text-center text-[15px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-inknavy sm:mb-7 sm:text-[16px]">
                 {pair.tone}
               </p>
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-10">
                 <div className="flex flex-col items-center gap-4">
-                  <span className="text-[11px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[12px]">
+                  <span className="text-[13px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[14px]">
                     Import
                   </span>
                   <div className="relative aspect-square w-full overflow-hidden border border-warmstone bg-softwhite">
@@ -61,7 +61,7 @@ export default function ImportExportCompare() {
                   </div>
                 </div>
                 <div className="flex flex-col items-center gap-4">
-                  <span className="text-[11px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[12px]">
+                  <span className="text-[13px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[14px]">
                     Export
                   </span>
                   <div className="relative aspect-square w-full overflow-hidden border border-warmstone bg-softwhite">

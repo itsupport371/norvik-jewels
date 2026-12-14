@@ -102,13 +102,13 @@ export default function NewArrivalsRow({
                 />
               </div>
               <div className="flex h-[88px] flex-col items-center justify-center overflow-hidden px-1 text-center sm:h-[104px]">
-                <p className="text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+                <p className="text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
                   {product.category}
                 </p>
-                <p className="mt-1 line-clamp-2 w-full text-[13px] font-medium leading-[1.35] text-inknavy sm:text-[14px]">
+                <p className="mt-1 line-clamp-2 w-full text-[15px] font-medium leading-[1.35] text-inknavy sm:text-[16px]">
                   {product.name}
                 </p>
-                <p className="mt-1 text-[13px] leading-[1.35] text-inknavy/60">
+                <p className="mt-1 text-[15px] leading-[1.35] text-inknavy/60">
                   {formatPrice(getDisplayPrice(product, goldRate))}
                 </p>
               </div>

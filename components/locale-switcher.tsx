@@ -59,7 +59,7 @@ export default function LocaleSwitcher({ variant = 'bar' }: { variant?: 'bar' | 
   if (variant === 'mobile') {
     return (
       <div className="py-3.5">
-        <p className="mb-2.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-inknavy/50">
+        <p className="mb-2.5 flex items-center gap-1.5 text-[13px] font-semibold uppercase tracking-[0.06em] text-inknavy/50">
           {GLOBE} Language &amp; Currency
         </p>
         <div className="flex flex-wrap gap-1.5">
@@ -116,7 +116,7 @@ export default function LocaleSwitcher({ variant = 'bar' }: { variant?: 'bar' | 
       {open && (
         <div className="absolute right-0 top-full z-50 mt-3 w-64 max-w-[calc(100vw-2rem)] border border-warmstone bg-white p-4 normal-case tracking-normal text-inknavy shadow-lg">
           <div>
-            <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.08em] text-muted">Language</p>
+            <p className="mb-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-muted">Language</p>
             <div className="flex flex-wrap gap-1.5">
               {languages.map((l) => (
                 <button
@@ -139,7 +139,7 @@ export default function LocaleSwitcher({ variant = 'bar' }: { variant?: 'bar' | 
           </div>
 
           <div className="mt-4">
-            <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.08em] text-muted">Currency</p>
+            <p className="mb-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-muted">Currency</p>
             <div className="flex flex-col">
               {currencies.map((c) => (
                 <button
@@ -156,13 +156,13 @@ export default function LocaleSwitcher({ variant = 'bar' }: { variant?: 'bar' | 
                   <span>
                     {c.symbol} {c.code}
                   </span>
-                  <span className="text-[11px] text-muted">{c.label}</span>
+                  <span className="text-[13px] text-muted">{c.label}</span>
                 </button>
               ))}
             </div>
           </div>
 
-          <p className="mt-3 border-t border-warmstone/60 pt-2.5 text-[10px] leading-[1.4] text-muted">
+          <p className="mt-3 border-t border-warmstone/60 pt-2.5 text-[12px] leading-[1.4] text-muted">
             Prices are shown as an approximate conversion. You&rsquo;ll always be charged in INR.
           </p>
         </div>

@@ -46,7 +46,7 @@ function CardGrid({
 }) {
   return (
     <div>
-      <label className="mb-2.5 block text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+      <label className="mb-2.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
         {label}
       </label>
       <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
@@ -61,10 +61,10 @@ function CardGrid({
                 : 'border-line bg-ivory text-charcoal hover:border-ink'
             }`}
           >
-            <span className="text-[13px] font-medium leading-[1.35]">{card.title}</span>
+            <span className="text-[15px] font-medium leading-[1.35]">{card.title}</span>
             {card.sublabel && (
               <span
-                className={`text-[10px] leading-[1.2] ${
+                className={`text-[12px] leading-[1.2] ${
                   card.key === selected ? 'text-white/70' : 'text-muted'
                 }`}
               >
@@ -73,7 +73,7 @@ function CardGrid({
             )}
             {card.stock && (
               <span
-                className={`mt-1 rounded-full px-2 py-0.5 text-[10px] ${
+                className={`mt-1 rounded-full px-2 py-0.5 text-[12px] ${
                   card.key === selected ? 'bg-ivory/15 text-white' : 'bg-[#F1EEE8] text-charcoal'
                 }`}
               >
@@ -423,7 +423,7 @@ export default function ProductConfigurator({
                   <path d="M9 6l6 6-6 6" />
                 </svg>
               </button>
-              <span className="absolute bottom-2 right-2 rounded-full bg-ink/60 px-2 py-0.5 text-[11px] font-medium leading-[1.2] text-white">
+              <span className="absolute bottom-2 right-2 rounded-full bg-ink/60 px-2 py-0.5 text-[13px] font-medium leading-[1.2] text-white">
                 {activeImage + 1} / {product.images.length}
               </span>
             </>
@@ -516,7 +516,7 @@ export default function ProductConfigurator({
       <div className="lg:col-start-2 lg:row-start-1">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h1 className="font-sans text-[14px] font-medium leading-[1.35] text-ink sm:text-[15px]">
+            <h1 className="font-sans text-[16px] font-medium leading-[1.35] text-ink sm:text-[17px]">
               {product.name}
             </h1>
             {/* [8 Dec 2026] Client: Tanmaniya (mangalsutra-style) pieces are
@@ -526,13 +526,13 @@ export default function ProductConfigurator({
                 here rather than baked into the stored `name`, so it never
                 leaks onto any card that reuses product.name. */}
             {product.category === 'Tanmaniya' && (
-              <p className="mt-1 text-[12px] text-muted">(No Chain, Only Pendant)</p>
+              <p className="mt-1 text-[14px] text-muted">(No Chain, Only Pendant)</p>
             )}
           </div>
         </div>
 
         <div className="mt-3 flex items-center justify-between gap-3">
-          <span className="text-[15px] font-medium leading-[1.35] text-ink">
+          <span className="text-[17px] font-medium leading-[1.35] text-ink">
             {formatPrice(grandTotal)}
           </span>
           <div className="hidden gap-2 lg:flex">
@@ -570,7 +570,7 @@ export default function ProductConfigurator({
           </div>
         </div>
 
-        <p className="mt-5 max-w-md text-[14px] leading-[1.6] text-charcoal sm:text-[15px]">
+        <p className="mt-5 max-w-md text-[16px] leading-[1.6] text-charcoal sm:text-[17px]">
           {product.description}
         </p>
 
@@ -579,15 +579,15 @@ export default function ProductConfigurator({
           <div className="mt-8 flex divide-x divide-line border border-line">
             {needsSize && (
               <div className="flex-1 px-3 py-3">
-                <p className="text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">Size</p>
-                <p className="mt-0.5 text-[13px] font-medium leading-[1.35] text-ink sm:text-[14px]">
+                <p className="text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">Size</p>
+                <p className="mt-0.5 text-[15px] font-medium leading-[1.35] text-ink sm:text-[16px]">
                   {sizeKey ?? 'Select'}
                 </p>
               </div>
             )}
             <div className="flex-1 px-3 py-3">
-              <p className="text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">Metal</p>
-              <p className="mt-0.5 truncate text-[13px] font-medium leading-[1.35] text-ink sm:text-[14px]">{metalKey}</p>
+              <p className="text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">Metal</p>
+              <p className="mt-0.5 truncate text-[15px] font-medium leading-[1.35] text-ink sm:text-[16px]">{metalKey}</p>
             </div>
             {/* `diamondQualityLabel` already self-encodes null vs. a real
                 value for both rings (hasAnyDiamond) and other categories
@@ -596,13 +596,13 @@ export default function ProductConfigurator({
                 show up for imported rings too. */}
             {diamondQualityLabel && (
               <div className="flex-1 px-3 py-3">
-                <p className="text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">Diamond Quality</p>
-                <p className="mt-0.5 text-[13px] font-medium leading-[1.35] text-ink sm:text-[14px]">{diamondQualityLabel}</p>
+                <p className="text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">Diamond Quality</p>
+                <p className="mt-0.5 text-[15px] font-medium leading-[1.35] text-ink sm:text-[16px]">{diamondQualityLabel}</p>
               </div>
             )}
             <button
               onClick={() => setCustomizing(true)}
-              className="bg-[#B8935A] px-5 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink transition-opacity hover:opacity-90 sm:text-[12px]"
+              className="bg-[#B8935A] px-5 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink transition-opacity hover:opacity-90 sm:text-[14px]"
             >
               Customise
             </button>
@@ -612,10 +612,10 @@ export default function ProductConfigurator({
         {/* Size guide banner */}
         {!customizing && needsSize && (
           <div className="mt-3 flex items-center justify-between bg-[#F3EFFB] px-4 py-3">
-            <p className="text-[14px] leading-[1.6] text-charcoal">Not sure about your ring size?</p>
+            <p className="text-[16px] leading-[1.6] text-charcoal">Not sure about your ring size?</p>
             <button
               onClick={() => setSizeGuideOpen(true)}
-              className="flex items-center gap-1.5 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-[#7C5CBF] transition-opacity hover:opacity-75"
+              className="flex items-center gap-1.5 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-[#7C5CBF] transition-opacity hover:opacity-75"
             >
               Learn How
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -676,7 +676,7 @@ export default function ProductConfigurator({
                 `hasDiamond && product.diamond` check. */}
             {((isRing && hasAnyDiamond) || (!isRing && hasDiamond && product.diamond)) && (
               <div className="border-t border-line pt-7">
-                <p className="mb-5 text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+                <p className="mb-5 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
                   Diamond Details
                 </p>
                 <div className="space-y-6">
@@ -743,7 +743,7 @@ export default function ProductConfigurator({
 
             {needsSize && (
               <div className="border-t border-line pt-7">
-                <label className="mb-2.5 block text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+                <label className="mb-2.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
                   Select Size
                 </label>
                 <div className="grid grid-cols-4 gap-2 sm:grid-cols-5">
@@ -757,10 +757,10 @@ export default function ProductConfigurator({
                           : 'border-line text-charcoal hover:border-ink'
                       }`}
                     >
-                      <span className="text-[13px] font-medium leading-[1.35]">{opt.label}</span>
+                      <span className="text-[15px] font-medium leading-[1.35]">{opt.label}</span>
                       {opt.sublabel && (
                         <span
-                          className={`text-[10px] leading-[1.2] ${
+                          className={`text-[12px] leading-[1.2] ${
                             sizeKey === opt.label ? 'text-white/70' : 'text-muted'
                           }`}
                         >
@@ -771,14 +771,14 @@ export default function ProductConfigurator({
                   ))}
                 </div>
                 {sizeKey === null && (
-                  <p className="mt-2 text-[13px] leading-[1.35] text-muted">Select a size to continue.</p>
+                  <p className="mt-2 text-[15px] leading-[1.35] text-muted">Select a size to continue.</p>
                 )}
               </div>
             )}
 
             <button
               onClick={() => setCustomizing(false)}
-              className="w-full border border-ink py-3 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink transition-colors hover:bg-ink/90 hover:text-white sm:text-[12px]"
+              className="w-full border border-ink py-3 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink transition-colors hover:bg-ink/90 hover:text-white sm:text-[14px]"
             >
               Done
             </button>
@@ -788,7 +788,7 @@ export default function ProductConfigurator({
         <button
           onClick={handleBuyNow}
           disabled={!canAddToBag || buyLoading}
-          className="mt-6 w-full bg-ink py-4 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-30 sm:text-[12px]"
+          className="mt-6 w-full bg-ink py-4 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-30 sm:text-[14px]"
         >
           {buyLoading ? 'Please wait…' : 'Buy Now'}
         </button>
@@ -796,7 +796,7 @@ export default function ProductConfigurator({
         <button
           onClick={handleAddToBag}
           disabled={!canAddToBag}
-          className={`mt-3 w-full py-3.5 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] transition-colors sm:text-[12px] ${
+          className={`mt-3 w-full py-3.5 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] transition-colors sm:text-[14px] ${
             added
               ? 'border border-[#1F4D3D] text-[#1F4D3D]'
               : 'border border-ink text-ink hover:bg-ink/90 hover:text-white disabled:cursor-not-allowed disabled:opacity-30'

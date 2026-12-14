@@ -42,7 +42,7 @@ export default function RelatedProducts({ related, open }: { related: Product[];
 
   return (
     <div className="mt-10 border-t border-line pt-6">
-      <h2 className="font-display text-[18px] font-medium leading-[1.15] tracking-[-0.01em] text-ink sm:text-[20px]">
+      <h2 className="font-display text-[20px] font-medium leading-[1.15] tracking-[-0.01em] text-ink sm:text-[22px]">
         You May Also Like
       </h2>
 
@@ -67,11 +67,11 @@ export default function RelatedProducts({ related, open }: { related: Product[];
                 />
               </div>
               <div className="flex h-14 flex-col items-center justify-center overflow-hidden px-1 text-center">
-                <p className="relative line-clamp-2 w-full text-[12px] font-medium leading-[1.3] text-ink">
+                <p className="relative line-clamp-2 w-full text-[14px] font-medium leading-[1.3] text-ink">
                   {p.name}
                   <span className="absolute inset-x-1/4 bottom-0 h-px origin-center scale-x-0 bg-antiquegold transition-transform duration-300 group-hover:scale-x-100" />
                 </p>
-                <p className="mt-1 text-[12px] leading-[1.3] text-muted">
+                <p className="mt-1 text-[14px] leading-[1.3] text-muted">
                   {p.currency}{p.basePrice.toLocaleString('en-IN')}
                 </p>
               </div>

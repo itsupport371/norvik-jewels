@@ -9,7 +9,11 @@ html {
 body {
   background-color: #ffffff;
   color: #0b1626;
-  font-size: 15px;
+  /* [14 Dec 2026, client] site-wide text bumped up — see tailwind.config.ts
+     comment for the full explanation. This is just the fallback size for
+     any plain, unstyled text (almost everything on the site has its own
+     explicit text-[Npx] class, which were bumped individually). */
+  font-size: 17px;
   line-height: 1.6;
 }
 

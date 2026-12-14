@@ -94,7 +94,7 @@ export default function HeaderChrome({
     >
       {/* Utility bar */}
       <div
-        className={`items-center justify-between border-b px-6 text-[11px] transition-all duration-300 lg:px-10 ${
+        className={`items-center justify-between border-b px-6 text-[13px] transition-all duration-300 lg:px-10 ${
           transparentOnHero && !solid ? 'hidden' : 'hidden lg:flex'
         } ${
           solid
@@ -161,7 +161,7 @@ export default function HeaderChrome({
 
           {/* Nav — placeholder links until those pages are built */}
           <nav
-            className="hidden items-center gap-8 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-inknavy/85 transition-colors duration-300 lg:flex"
+            className="hidden items-center gap-8 text-[15px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-inknavy/85 transition-colors duration-300 lg:flex"
           >
             {NAV_CATEGORIES.map((cat) => (
               <Link key={cat.href} href={cat.href} className="transition-colors hover:text-antiquegold">
@@ -279,7 +279,7 @@ export default function HeaderChrome({
                 Dropped it here so every link matches that same Title Case
                 the categories already use, instead of one being different
                 from the rest. */}
-            <nav className="flex flex-col px-6 py-2 text-[13px] font-medium leading-[1.2] tracking-[0.06em] text-inknavy">
+            <nav className="flex flex-col px-6 py-2 text-[15px] font-medium leading-[1.2] tracking-[0.06em] text-inknavy">
               {/* Flat category links (30 Oct 2026) — replaces the old
                   collapsible "Shop" section, same reasoning as the desktop
                   nav above. */}

@@ -135,8 +135,8 @@ export default async function CheckoutSuccessPage({
             <path d="M20 6L9 17l-5-5" />
           </svg>
         </div>
-        <h1 className="font-display text-[26px] font-medium leading-[1.05] tracking-[-0.01em] text-ink sm:text-[36px]">Payment Successful</h1>
-        <p className="mt-4 text-[14px] leading-[1.6] text-charcoal sm:text-[15px]">
+        <h1 className="font-display text-[29px] font-medium leading-[1.05] tracking-[-0.01em] text-ink sm:text-[39px]">Payment Successful</h1>
+        <p className="mt-4 text-[16px] leading-[1.6] text-charcoal sm:text-[17px]">
           This was a test-mode payment — no real money was charged. Thank you
           for trying the Norvik Jewels checkout flow.
         </p>
@@ -145,20 +145,20 @@ export default async function CheckoutSuccessPage({
             href={invoiceUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-6 inline-block border border-ink px-6 py-3 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink transition-colors hover:bg-ink hover:text-white sm:text-[12px]"
+            className="mt-6 inline-block border border-ink px-6 py-3 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink transition-colors hover:bg-ink hover:text-white sm:text-[14px]"
           >
             Download Invoice (PDF)
           </a>
         )}
         <Link
           href="/account"
-          className="mt-4 block text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink underline underline-offset-4 hover:text-antiquegold sm:text-[12px]"
+          className="mt-4 block text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-ink underline underline-offset-4 hover:text-antiquegold sm:text-[14px]"
         >
           View My Orders
         </Link>
         <Link
           href="/shop"
-          className="mt-2 block text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-muted underline underline-offset-4 hover:text-antiquegold sm:text-[12px]"
+          className="mt-2 block text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-muted underline underline-offset-4 hover:text-antiquegold sm:text-[14px]"
         >
           Continue Shopping
         </Link>

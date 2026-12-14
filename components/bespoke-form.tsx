@@ -69,12 +69,12 @@ export default function BespokeForm() {
     return (
       <div className="border border-line bg-softwhite px-6 py-10 text-center">
         <p className="font-display text-xl text-ink">Thank you for sharing a little of your story.</p>
-        <p className="mt-2 text-[14px] leading-[1.6] text-charcoal">
+        <p className="mt-2 text-[16px] leading-[1.6] text-charcoal">
           The Norvik team will be in touch to discuss your enquiry.
         </p>
         <button
           onClick={() => setSent(false)}
-          className="mt-5 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-antiquegold underline underline-offset-4"
+          className="mt-5 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-antiquegold underline underline-offset-4"
         >
           Share another idea
         </button>
@@ -86,7 +86,7 @@ export default function BespokeForm() {
     <form onSubmit={handleSubmit} className="space-y-5">
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
-          <label className="mb-1.5 block text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+          <label className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
             Name
           </label>
           <input
@@ -97,7 +97,7 @@ export default function BespokeForm() {
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+          <label className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
             Email
           </label>
           <input
@@ -112,7 +112,7 @@ export default function BespokeForm() {
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
-          <label className="mb-1.5 block text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+          <label className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
             Phone or WhatsApp (optional)
           </label>
           <input
@@ -124,7 +124,7 @@ export default function BespokeForm() {
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+          <label className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
             Preferred contact method
           </label>
           <select
@@ -143,7 +143,7 @@ export default function BespokeForm() {
       </div>
 
       <div>
-        <label className="mb-1.5 block text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+        <label className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
           What would you like to create?
         </label>
         <textarea
@@ -158,7 +158,7 @@ export default function BespokeForm() {
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
-          <label className="mb-1.5 block text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+          <label className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
             Occasion, if any (optional)
           </label>
           <input
@@ -168,7 +168,7 @@ export default function BespokeForm() {
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+          <label className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
             Approximate budget (optional)
           </label>
           <input
@@ -180,7 +180,7 @@ export default function BespokeForm() {
       </div>
 
       <div>
-        <label className="mb-1.5 block text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+        <label className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
           Your message
         </label>
         <textarea
@@ -192,12 +192,12 @@ export default function BespokeForm() {
         />
       </div>
 
-      {error && <p className="text-[13px] text-red-700">{error}</p>}
+      {error && <p className="text-[15px] text-red-700">{error}</p>}
 
       <button
         type="submit"
         disabled={submitting}
-        className="w-full bg-antiquegold px-8 py-3.5 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-white transition-opacity hover:opacity-90 disabled:opacity-50 sm:w-auto sm:text-[12px]"
+        className="w-full bg-antiquegold px-8 py-3.5 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-white transition-opacity hover:opacity-90 disabled:opacity-50 sm:w-auto sm:text-[14px]"
       >
         {submitting ? 'Sending…' : 'Request a Conversation'}
       </button>

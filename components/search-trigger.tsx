@@ -174,16 +174,16 @@ export default function SearchTrigger({
                       <Image src={p.images[0]} alt={p.name} fill className="object-cover" sizes="48px" />
                     </div>
                     <div className="min-w-0">
-                      <p className="truncate text-[13px] font-medium leading-[1.35] text-ink sm:text-[14px]">
+                      <p className="truncate text-[15px] font-medium leading-[1.35] text-ink sm:text-[16px]">
                         {p.name}
                       </p>
-                      <p className="text-[13px] leading-[1.35] text-muted">{p.category}</p>
+                      <p className="text-[15px] leading-[1.35] text-muted">{p.category}</p>
                     </div>
                   </Link>
                 ))}
               </div>
             ) : (
-              <p className="p-3 text-[13px] leading-[1.6] text-muted">No results for &ldquo;{query}&rdquo;</p>
+              <p className="p-3 text-[15px] leading-[1.6] text-muted">No results for &ldquo;{query}&rdquo;</p>
             )}
           </div>
         )}

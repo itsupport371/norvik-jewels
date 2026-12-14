@@ -58,12 +58,12 @@ export default function CookieConsent() {
     <div className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-ink px-6 py-5 text-white sm:px-10">
       <div className="mx-auto flex max-w-5xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="max-w-xl">
-          <p className="text-[13px] leading-[1.6] text-white/80">
+          <p className="text-[15px] leading-[1.6] text-white/80">
             Choose how this website uses optional cookies. You can review the
             purposes and change your preferences.
           </p>
           {managing && (
-            <label className="mt-3 flex items-center gap-2 text-[13px] text-white/70">
+            <label className="mt-3 flex items-center gap-2 text-[15px] text-white/70">
               <input
                 type="checkbox"
                 checked={optedIn}
@@ -78,7 +78,7 @@ export default function CookieConsent() {
             <button
               type="button"
               onClick={() => choose(optedIn ? 'accepted' : 'rejected')}
-              className="border border-antiquegold px-6 py-2.5 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-white hover:bg-antiquegold"
+              className="border border-antiquegold px-6 py-2.5 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-white hover:bg-antiquegold"
             >
               Save Preferences
             </button>
@@ -87,21 +87,21 @@ export default function CookieConsent() {
               <button
                 type="button"
                 onClick={() => choose('rejected')}
-                className="px-2 py-2.5 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-white/70 underline underline-offset-4 hover:text-white"
+                className="px-2 py-2.5 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-white/70 underline underline-offset-4 hover:text-white"
               >
                 Reject Optional Cookies
               </button>
               <button
                 type="button"
                 onClick={() => setManaging(true)}
-                className="px-2 py-2.5 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-white/70 underline underline-offset-4 hover:text-white"
+                className="px-2 py-2.5 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-white/70 underline underline-offset-4 hover:text-white"
               >
                 Manage Preferences
               </button>
               <button
                 type="button"
                 onClick={() => choose('accepted')}
-                className="bg-antiquegold px-6 py-2.5 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-white hover:opacity-90"
+                className="bg-antiquegold px-6 py-2.5 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-white hover:opacity-90"
               >
                 Accept Optional Cookies
               </button>

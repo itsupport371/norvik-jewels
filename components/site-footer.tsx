@@ -60,23 +60,23 @@ export default async function SiteFooter() {
             <span className="font-display text-lg font-medium tracking-[0.22em] text-white">
               NORVIK
             </span>
-            <p className="mt-1 text-[10px] font-medium tracking-[0.3em] text-[#B8935A]">
+            <p className="mt-1 text-[12px] font-medium tracking-[0.3em] text-[#B8935A]">
               JEWELS
             </p>
-            <p className="mt-4 text-[14px] leading-[1.6] text-white/70">
+            <p className="mt-4 text-[16px] leading-[1.6] text-white/70">
               Born between two suns.
             </p>
-            <p className="mt-2 text-[13px] leading-[1.6] text-white/50">
+            <p className="mt-2 text-[15px] leading-[1.6] text-white/50">
               The calm of the North. The warmth of the East. Held in 18K
               gold.
             </p>
           </div>
 
           <div>
-            <h4 className="mb-4 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-white">
+            <h4 className="mb-4 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-white">
               Explore
             </h4>
-            <ul className="space-y-2.5 text-[14px] leading-[1.6] text-white/60">
+            <ul className="space-y-2.5 text-[16px] leading-[1.6] text-white/60">
               <li>
                 <Link href="/shop" className="hover:text-white">
                   All Jewellery
@@ -103,10 +103,10 @@ export default async function SiteFooter() {
           </div>
 
           <div>
-            <h4 className="mb-4 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-white">
+            <h4 className="mb-4 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-white">
               Our World
             </h4>
-            <ul className="space-y-2.5 text-[14px] leading-[1.6] text-white/60">
+            <ul className="space-y-2.5 text-[16px] leading-[1.6] text-white/60">
               <li>
                 <Link href="/our-world" className="hover:text-white">
                   Our Story
@@ -126,10 +126,10 @@ export default async function SiteFooter() {
           </div>
 
           <div>
-            <h4 className="mb-4 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-white">
+            <h4 className="mb-4 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-white">
               Client Care
             </h4>
-            <ul className="space-y-2.5 text-[14px] leading-[1.6] text-white/60">
+            <ul className="space-y-2.5 text-[16px] leading-[1.6] text-white/60">
               <li>
                 <Link href="/contact" className="hover:text-white">
                   Contact Us
@@ -159,10 +159,10 @@ export default async function SiteFooter() {
           </div>
 
           <div>
-            <h4 className="mb-4 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-white">
+            <h4 className="mb-4 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-white">
               Legal &amp; Privacy
             </h4>
-            <ul className="space-y-2.5 text-[14px] leading-[1.6] text-white/60">
+            <ul className="space-y-2.5 text-[16px] leading-[1.6] text-white/60">
               <li>
                 <Link href="/policies/terms" className="hover:text-white">
                   Terms &amp; Conditions
@@ -210,7 +210,7 @@ export default async function SiteFooter() {
             ek ke niche ek" — that one line is now its own two lines (CIN
             number, then "Incorporated in India"), instead of being joined
             with "·". */}
-        <div className="mt-14 flex flex-col items-center gap-1 border-t border-white/10 pt-6 text-center text-[13px] leading-[1.35] text-white/40">
+        <div className="mt-14 flex flex-col items-center gap-1 border-t border-white/10 pt-6 text-center text-[15px] leading-[1.35] text-white/40">
           <p>
             © {new Date().getFullYear()} Norvik Jewels Private Limited. All
             rights reserved.

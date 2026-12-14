@@ -237,16 +237,16 @@ export default function AuthForm({ mode }: { mode: Mode }) {
 
   return (
     <div className="w-full max-w-sm">
-      <h1 className="text-center font-display text-[28px] font-semibold leading-[1.05] tracking-[-0.01em] text-white sm:text-[34px]">{heading}</h1>
+      <h1 className="text-center font-display text-[31px] font-semibold leading-[1.05] tracking-[-0.01em] text-white sm:text-[37px]">{heading}</h1>
       {/* Brief row 124 ("Sign in") — 2 Nov 2026 content recheck. Login mode
           only; signup already has its own "Create an account" heading
           doing the same job. */}
       {mode === 'login' && (
-        <p className="mt-2 text-center text-[14px] leading-[1.5] text-white/70">
+        <p className="mt-2 text-center text-[16px] leading-[1.5] text-white/70">
           Welcome to Norvik. Sign in to view your orders and saved pieces.
         </p>
       )}
-      <p className="mt-2 text-center text-[13px] font-medium leading-[1.6] text-white/80">
+      <p className="mt-2 text-center text-[15px] font-medium leading-[1.6] text-white/80">
         {mode === 'login' ? (
           <>
             New here?{' '}
@@ -274,7 +274,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
               setError(null);
               setNotice(null);
             }}
-            className={`flex-1 py-2.5 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] transition-colors sm:text-[12px] ${
+            className={`flex-1 py-2.5 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] transition-colors sm:text-[14px] ${
               tab === 'email' ? 'bg-antiquegold text-inknavy' : 'bg-transparent text-white/70'
             }`}
           >
@@ -287,7 +287,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
               setError(null);
               setNotice(null);
             }}
-            className={`flex-1 py-2.5 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.08em] transition-colors sm:text-[12px] ${
+            className={`flex-1 py-2.5 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] transition-colors sm:text-[14px] ${
               tab === 'phone' ? 'bg-antiquegold text-inknavy' : 'bg-transparent text-white/70'
             }`}
           >
@@ -303,7 +303,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
         >
           {mode === 'signup' && (
             <div>
-              <label htmlFor="name" className="mb-1.5 block text-[10px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+              <label htmlFor="name" className="mb-1.5 block text-[12px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
                 Full name
               </label>
               <input
@@ -319,7 +319,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
           )}
 
           <div>
-            <label htmlFor="email" className="mb-1.5 block text-[10px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+            <label htmlFor="email" className="mb-1.5 block text-[12px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
               Email
             </label>
             <input
@@ -335,11 +335,11 @@ export default function AuthForm({ mode }: { mode: Mode }) {
 
           <div>
             <div className="mb-1.5 flex items-center justify-between">
-              <label htmlFor="password" className="block text-[10px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+              <label htmlFor="password" className="block text-[12px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
                 Password
               </label>
               {mode === 'login' && (
-                <Link href="/reset-password" className="text-[12px] font-medium leading-[1.35] text-white/70 underline underline-offset-4 hover:text-antiquegold">
+                <Link href="/reset-password" className="text-[14px] font-medium leading-[1.35] text-white/70 underline underline-offset-4 hover:text-antiquegold">
                   Forgot?
                 </Link>
               )}
@@ -357,12 +357,12 @@ export default function AuthForm({ mode }: { mode: Mode }) {
 
           <TermsCheckbox agreed={agreed} setAgreed={setAgreed} />
 
-          {error && <p className="text-[13px] font-medium leading-[1.5] text-red-300" role="alert">{error}</p>}
+          {error && <p className="text-[15px] font-medium leading-[1.5] text-red-300" role="alert">{error}</p>}
 
           <button
             type="submit"
             disabled={loading || !agreed}
-            className="w-full bg-antiquegold py-3.5 text-[11px] font-bold uppercase leading-[1.2] tracking-[0.08em] text-inknavy transition-colors hover:bg-champagnegold disabled:cursor-not-allowed disabled:bg-white/15 disabled:text-white/40 sm:text-[12px]"
+            className="w-full bg-antiquegold py-3.5 text-[13px] font-bold uppercase leading-[1.2] tracking-[0.08em] text-inknavy transition-colors hover:bg-champagnegold disabled:cursor-not-allowed disabled:bg-white/15 disabled:text-white/40 sm:text-[14px]"
           >
             {loading ? 'Please wait…' : mode === 'login' ? 'Sign in' : 'Create account'}
           </button>
@@ -372,7 +372,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
           {!otpSent ? (
             <form onSubmit={handleSendOtp} className="space-y-4">
               <div>
-                <label htmlFor="phone" className="mb-1.5 block text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+                <label htmlFor="phone" className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
                   Phone number
                 </label>
                 <input
@@ -388,12 +388,12 @@ export default function AuthForm({ mode }: { mode: Mode }) {
 
               <TermsCheckbox agreed={agreed} setAgreed={setAgreed} />
 
-              {error && <p className="text-[13px] font-medium leading-[1.5] text-red-300" role="alert">{error}</p>}
+              {error && <p className="text-[15px] font-medium leading-[1.5] text-red-300" role="alert">{error}</p>}
 
               <button
                 type="submit"
                 disabled={loading || !agreed}
-                className="w-full bg-antiquegold py-3.5 text-[11px] font-bold uppercase leading-[1.2] tracking-[0.08em] text-inknavy transition-colors hover:bg-champagnegold disabled:cursor-not-allowed disabled:bg-white/15 disabled:text-white/40 sm:text-[12px]"
+                className="w-full bg-antiquegold py-3.5 text-[13px] font-bold uppercase leading-[1.2] tracking-[0.08em] text-inknavy transition-colors hover:bg-champagnegold disabled:cursor-not-allowed disabled:bg-white/15 disabled:text-white/40 sm:text-[14px]"
               >
                 {loading ? 'Sending…' : 'Send OTP'}
               </button>
@@ -401,7 +401,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
           ) : (
             <form onSubmit={handleVerifyOtp} className="space-y-4">
               <div>
-                <label htmlFor="otp" className="mb-1.5 block text-[10px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">
+                <label htmlFor="otp" className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
                   Enter OTP
                 </label>
                 <input
@@ -416,13 +416,13 @@ export default function AuthForm({ mode }: { mode: Mode }) {
                 />
               </div>
 
-              {notice && <p className="text-[13px] font-medium leading-[1.5] text-white/90">{notice}</p>}
-              {error && <p className="text-[13px] font-medium leading-[1.5] text-red-300" role="alert">{error}</p>}
+              {notice && <p className="text-[15px] font-medium leading-[1.5] text-white/90">{notice}</p>}
+              {error && <p className="text-[15px] font-medium leading-[1.5] text-red-300" role="alert">{error}</p>}
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-antiquegold py-3.5 text-[11px] font-bold uppercase leading-[1.2] tracking-[0.08em] text-inknavy transition-colors hover:bg-champagnegold disabled:opacity-50 sm:text-[12px]"
+                className="w-full bg-antiquegold py-3.5 text-[13px] font-bold uppercase leading-[1.2] tracking-[0.08em] text-inknavy transition-colors hover:bg-champagnegold disabled:opacity-50 sm:text-[14px]"
               >
                 {loading ? 'Verifying…' : 'Verify and continue'}
               </button>
@@ -434,7 +434,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
                   setOtp('');
                   setNotice(null);
                 }}
-                className="w-full text-[11px] font-semibold uppercase leading-[1.2] tracking-[0.08em] text-white/70 underline underline-offset-4 hover:text-antiquegold sm:text-[12px]"
+                className="w-full text-[13px] font-semibold uppercase leading-[1.2] tracking-[0.08em] text-white/70 underline underline-offset-4 hover:text-antiquegold sm:text-[14px]"
               >
                 Use a different number
               </button>
@@ -445,7 +445,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
 
       <div className="my-5 flex items-center gap-3">
         <span className="h-px flex-1 bg-white/35" />
-        <span className="text-[10px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[11px]">Or continue with</span>
+        <span className="text-[12px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">Or continue with</span>
         <span className="h-px flex-1 bg-white/35" />
       </div>
 
@@ -459,7 +459,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
           // without agreeing still surfaces the "accept terms" error via
           // requireAgreement() inside handleOAuth, it just isn't visually
           // greyed out beforehand.
-          className="flex items-center justify-center gap-2 border border-transparent bg-antiquegold py-3 text-[11px] font-bold uppercase leading-[1.2] tracking-[0.08em] text-inknavy transition-colors hover:bg-champagnegold sm:text-[12px]"
+          className="flex items-center justify-center gap-2 border border-transparent bg-antiquegold py-3 text-[13px] font-bold uppercase leading-[1.2] tracking-[0.08em] text-inknavy transition-colors hover:bg-champagnegold sm:text-[14px]"
         >
           {GOOGLE_ICON}
           Google
@@ -467,7 +467,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
         <button
           type="button"
           onClick={() => handleOAuth('facebook')}
-          className="flex items-center justify-center gap-2 border border-transparent bg-antiquegold py-3 text-[11px] font-bold uppercase leading-[1.2] tracking-[0.08em] text-inknavy transition-colors hover:bg-champagnegold sm:text-[12px]"
+          className="flex items-center justify-center gap-2 border border-transparent bg-antiquegold py-3 text-[13px] font-bold uppercase leading-[1.2] tracking-[0.08em] text-inknavy transition-colors hover:bg-champagnegold sm:text-[14px]"
         >
           {FACEBOOK_ICON}
           Facebook
@@ -532,13 +532,13 @@ function AuthMessagePopup({
           ×
         </button>
 
-        <p className="text-[10px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold">
+        <p className="text-[12px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold">
           {variant === 'exists' ? 'Already registered' : 'Check your inbox'}
         </p>
-        <h2 id="auth-popup-title" className="font-display mt-2 text-[20px] font-medium leading-[1.15] text-white">
+        <h2 id="auth-popup-title" className="font-display mt-2 text-[22px] font-medium leading-[1.15] text-white">
           {title}
         </h2>
-        <p className="mt-3 text-[14px] leading-[1.6] text-white/80">{message}</p>
+        <p className="mt-3 text-[16px] leading-[1.6] text-white/80">{message}</p>
 
         <div className="mt-6 flex gap-3">
           {variant === 'exists' ? (
@@ -546,14 +546,14 @@ function AuthMessagePopup({
               <button
                 type="button"
                 onClick={onSignIn}
-                className="flex-1 bg-antiquegold py-2.5 text-[11px] font-bold uppercase leading-[1.2] tracking-[0.08em] text-inknavy transition-colors hover:bg-champagnegold"
+                className="flex-1 bg-antiquegold py-2.5 text-[13px] font-bold uppercase leading-[1.2] tracking-[0.08em] text-inknavy transition-colors hover:bg-champagnegold"
               >
                 Sign in
               </button>
               <button
                 type="button"
                 onClick={onClose}
-                className="flex-1 border border-white/30 py-2.5 text-[11px] font-semibold uppercase leading-[1.2] tracking-[0.08em] text-white/80 hover:text-white"
+                className="flex-1 border border-white/30 py-2.5 text-[13px] font-semibold uppercase leading-[1.2] tracking-[0.08em] text-white/80 hover:text-white"
               >
                 Close
               </button>
@@ -562,7 +562,7 @@ function AuthMessagePopup({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 bg-antiquegold py-2.5 text-[11px] font-bold uppercase leading-[1.2] tracking-[0.08em] text-inknavy transition-colors hover:bg-champagnegold"
+              className="flex-1 bg-antiquegold py-2.5 text-[13px] font-bold uppercase leading-[1.2] tracking-[0.08em] text-inknavy transition-colors hover:bg-champagnegold"
             >
               Got it
             </button>

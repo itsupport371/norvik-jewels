@@ -7,6 +7,27 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      // [14 Dec 2026, client] "sir keh rahe hein website mein texts size
+      // choti hein to sab jagah text size proper bada kar de" — site-wide
+      // text was reading too small. Most of the site uses literal Tailwind
+      // arbitrary pixel sizes (text-[13px], text-[26px], etc.), which were
+      // bumped directly in each file (roughly +2px for 9-20px labels/body
+      // copy, +3px for 22-38px subheadings, +4px for 40px+ display
+      // headings). This fontSize override covers the remaining spots that
+      // use Tailwind's named sizes instead (text-sm, text-base, text-lg...
+      // mostly form labels/inputs in auth-form.tsx, checkout-content.tsx,
+      // bespoke-form.tsx, contact-form.tsx) — same roughly-+2px bump,
+      // line-heights scaled to match, so those stay consistent with
+      // everything else that was resized by hand.
+      fontSize: {
+        xs: ['14px', '20px'],
+        sm: ['16px', '22px'],
+        base: ['18px', '26px'],
+        lg: ['20px', '28px'],
+        xl: ['22px', '30px'],
+        '2xl': ['26px', '34px'],
+        '3xl': ['32px', '38px'],
+      },
       colors: {
         ivory: '#FFFFFF',
         paper: '#FFFFFF',
