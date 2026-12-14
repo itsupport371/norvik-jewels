@@ -189,12 +189,31 @@ export default function ClientCarePage() {
             incomplete row (ends cleanly after ring size 15/30 now) and
             added a uniform ~40px margin of the same cream background color
             on all four sides (the original only had a very tight ~15-20px
-            margin around the logo/title, which also read as cramped). No
-            code change needed here — object-contain + the matching
-            background colour just handles the new, slightly different
-            aspect ratio automatically. */}
+            margin around the logo/title, which also read as cramped).
+            [14 Dec 2026, follow-up, client screenshot again] "abhi bhi
+            proper nahi hein" — the row-16 crop fixed the cut-off content,
+            but the real remaining problem was the CONTAINER's aspect ratio:
+            `lg:aspect-auto` let this box's height just match whatever
+            height the (short, 3-line) text column next to it happened to
+            be, which has nothing to do with the chart's own proportions —
+            so on desktop the box came out much wider than the chart needs,
+            and `object-contain` (correctly) left a big stretch of plain
+            cream background to the right of the chart to avoid cropping
+            it. Visually that reads as "not proper"/unfinished, even though
+            nothing is actually being cut off. Fixed by matching the box's
+            own aspect ratio to the chart image's real proportions at every
+            breakpoint (`aspect-[1899/933]`, replacing the old
+            `aspect-[4/3] ... lg:aspect-auto`) instead of leaving it
+            dependent on the sibling text column's height — now the chart
+            fills its box edge-to-edge (or very nearly) regardless of how
+            short or tall the text next to it is, on mobile and desktop
+            alike. The text column already vertically centers its own short
+            content (`justify-center`), so if this makes the row taller
+            than the text needs, the text just centers within the extra
+            height — same pattern already used by the homepage Founder
+            teaser's split layout. */}
         <section id="fit" className="grid grid-cols-1 lg:grid-cols-2">
-          <div className="relative aspect-[4/3] bg-[#e3d5bb] lg:aspect-auto">
+          <div className="relative aspect-[1899/933] bg-[#e3d5bb]">
             <Image
               src="/images/ring-size-guide.jpg"
               alt="Norvik Jewels ring sizing guidance"
