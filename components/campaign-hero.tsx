@@ -164,7 +164,11 @@ const SLIDES: Slide[] = [
     desktopPosition: 'object-[70%_30%]',
     mobileImage: '/images/campaign-gold-mobile.jpg',
     mobilePosition: 'object-[80%_25%]',
-    eyebrow: '',
+    // [15 Dec 2026, client] "ek pe norvik jewels hein mujhe dono carousel
+    // pe chahiye" — this slide originally matched a reference image with no
+    // eyebrow line at all (see the 30 Oct 2026 note above); client now
+    // wants the "NORVIK JEWELS" eyebrow on both slides, not just slide 1.
+    eyebrow: 'NORVIK JEWELS',
     heading: ['Born between', 'two suns.'],
     body: 'One shines through the night in a Swedish summer. The other pours gold across Arabia every evening. Norvik lives where their light meets — in 18K gold that holds the calm of the North and the fire of the East.',
     showReadMore: true,
