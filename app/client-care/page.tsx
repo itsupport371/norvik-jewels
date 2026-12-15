@@ -211,28 +211,42 @@ export default function ClientCarePage() {
             content (`justify-center`), so if this makes the row taller
             than the text needs, the text just centers within the extra
             height — same pattern already used by the homepage Founder
-            teaser's split layout. */}
-        <section id="fit" className="grid grid-cols-1 lg:grid-cols-2">
-          <div className="relative aspect-[1899/933] bg-[#e3d5bb]">
-            <Image
-              src="/images/ring-size-guide.jpg"
-              alt="Norvik Jewels ring sizing guidance"
-              fill
-              className="object-contain"
-              sizes="(min-width: 1024px) 50vw, 100vw"
-            />
-          </div>
-          <div className="flex flex-col items-start justify-center bg-scandi px-8 py-16 lg:px-16">
-            <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
-              Fit
-            </p>
-            <h2 className="font-display mb-5 max-w-md text-[29px] font-medium leading-[1.1] tracking-[-0.01em] text-inknavy sm:text-[35px]">
-              A choice made with confidence.
-            </h2>
-            <p className="max-w-md text-[16px] leading-[1.6] text-inknavy/75 sm:text-[17px]">
-              Clear measurements and sizing guidance help you find the form
-              that feels right for you.
-            </p>
+            teaser's split layout.
+            [15 Dec 2026, client] "ye photo ko isme replace kar and also
+            iske bajuwale text ko niche le and photo ki alignment center
+            mein rakhna and text ki bhi proper" — replaced the photo with
+            the client's own updated chart graphic (re-branded "NORVIK
+            JEWELS", corrected a couple of the inches/mm figures, flat
+            cream background baked into the image itself this time — no
+            more letterboxing gap to color-match, just sampled the new
+            image's own background, #e8d9c2, for the container so any
+            edge rounding still blends in). Also dropped the old
+            side-by-side (`lg:grid-cols-2`) layout entirely per the
+            client's own direction: image on top, text below, both
+            centered, instead of image-left/text-right. */}
+        <section id="fit" className="bg-[#e8d9c2] px-6 py-16 lg:px-16">
+          <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+            <div className="relative aspect-[1794/876] w-full">
+              <Image
+                src="/images/ring-size-guide.jpg"
+                alt="Norvik Jewels ring sizing guidance"
+                fill
+                className="object-contain"
+                sizes="(min-width: 1024px) 768px, 100vw"
+              />
+            </div>
+            <div className="mt-10 flex flex-col items-center bg-scandi px-8 py-10 sm:px-12">
+              <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+                Fit
+              </p>
+              <h2 className="font-display mb-5 max-w-md text-[29px] font-medium leading-[1.1] tracking-[-0.01em] text-inknavy sm:text-[35px]">
+                A choice made with confidence.
+              </h2>
+              <p className="max-w-md text-[16px] leading-[1.6] text-inknavy/75 sm:text-[17px]">
+                Clear measurements and sizing guidance help you find the form
+                that feels right for you.
+              </p>
+            </div>
           </div>
         </section>
 
