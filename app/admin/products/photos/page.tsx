@@ -86,7 +86,20 @@ const RENDER_LETTER_COLOR: Record<string, 'yellow' | 'white' | 'rose'> = {
 // it ahead of the real rose photos. The digit is now required, so only
 // genuine "<folder>-R1.jpg"-shaped files match; EXCLUDED_NAME_RE still
 // catches the bad ones too, as a second layer.
-const BARE_LETTER_RE = /-([RWY])(\d+)\.+(jpe?g|png)$/i;
+//
+// Batch-20 (Nose Pins Vol.1, 15 Dec 2026): same per-angle-letter idea, but
+// the separator right before the color letter is an UNDERSCORE, not a
+// hyphen — "NP-20001_R1.jpg" / "NP-20001_W4.jpg" / "NP-20001_Y2.jpg" (the
+// SKU itself already has a hyphen in it, "NP-20001", so only the LAST
+// separator — the one right before the letter — actually varies). The
+// hyphen-only pattern silently matched none of these 12 per-folder files,
+// leaving only the single "<folder>-Model-Yellow.jpg" hero shot (caught
+// by IMAGE_NAME_RE) as this batch's entire "Photos found" count in the
+// scan table. Accepting either character here doesn't loosen anything for
+// older batches — none of their real filenames have an underscore in that
+// exact position — so this only adds new matches, never changes an
+// existing one.
+const BARE_LETTER_RE = /[-_]([RWY])(\d+)\.+(jpe?g|png)$/i;
 
 // The Excel-derived `sku` column has inconsistent spacing across rows
 // ("M-165" vs "M -165" vs "M - 166") — see ADMIN_PANEL_PROGRESS.md — while
