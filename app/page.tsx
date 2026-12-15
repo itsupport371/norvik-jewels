@@ -40,13 +40,24 @@ export const dynamic = 'force-dynamic';
 // for the matching database rename) — updated here to match or this tile's
 // pinnedName lookup would stop finding it and silently fall back to the old
 // Signature-then-first logic.
+// [15 Dec 2026, client, screenshot of this section] "nosepin next line
+// center tanmaniya uper kar de" — with only 5 of these 7 categories having
+// real published products today (Baby Earrings/Bracelet don't yet), the
+// rendered row was Rings/Earrings/Pendants/Nose Pin on row one and
+// Tanmaniya alone, stuck in the FIRST column of row two (the grid still
+// has 4/2 columns, `justify-items-center` only centers a tile within its
+// own cell, not the lone leftover tile across the whole row). Moved
+// Tanmaniya ahead of Nose Pin here so Tanmaniya fills row one instead and
+// Nose Pin is the one left over on its own row — paired with the
+// col-span/justify-self centering added below in the render, which now
+// actually centers whichever tile ends up alone.
 const CATEGORY_TILES = [
   { href: '/shop?category=rings', label: 'Rings', pinnedName: 'Infinity Weave Solitaire Ring' as string | undefined },
   { href: '/shop?category=earrings', label: 'Earrings', pinnedName: 'Luna Spiral Stud Earrings' as string | undefined },
   { href: '/shop?category=pendants', label: 'Pendants', pinnedName: 'Infinity Lattice Pendant' as string | undefined },
-  { href: '/shop?category=nose pin', label: 'Nose Pin', pinnedName: undefined as string | undefined },
-  { href: '/shop?category=baby earrings', label: 'Baby Earrings', pinnedName: undefined as string | undefined },
   { href: '/shop?category=tanmaniya', label: 'Tanmaniya', pinnedName: 'Ribbon Bloom Tanmaniya' as string | undefined },
+  { href: '/shop?category=baby earrings', label: 'Baby Earrings', pinnedName: undefined as string | undefined },
+  { href: '/shop?category=nose pin', label: 'Nose Pin', pinnedName: undefined as string | undefined },
   { href: '/shop?category=bracelet', label: 'Bracelet', pinnedName: undefined as string | undefined },
 ] as const;
 
@@ -129,8 +140,26 @@ export default async function HomePage() {
               112/160/192px → 144/192/224px. Gaps and the label max-width
               widened again to match, same reasoning as 8 Dec. */}
           <div className="grid grid-cols-2 justify-items-center gap-x-12 gap-y-14 sm:grid-cols-4 sm:gap-x-14 lg:gap-x-20">
-            {categoryTiles.map((c) => (
-              <Link key={c.label} href={c.href} className="group flex flex-col items-center gap-3 text-center">
+            {categoryTiles.map((c, i) => {
+              // A tile left alone on the last row (nothing beside it to
+              // share the row with) otherwise sits in the grid's first
+              // column instead of the row's center — span the full row and
+              // center it just for that one tile. Checked independently for
+              // the 2-col (mobile) and 4-col (sm+) grid since the category
+              // count changes over time as new categories get real photos,
+              // and a tile can be "alone" at one breakpoint but not the
+              // other (e.g. 6 tiles: alone on a 4-col row, paired on 2-col).
+              const isLast = i === categoryTiles.length - 1;
+              const aloneOnTwoCol = isLast && categoryTiles.length % 2 === 1;
+              const aloneOnFourCol = isLast && categoryTiles.length % 4 === 1;
+              const spanClasses = [
+                aloneOnTwoCol ? 'col-span-2 justify-self-center' : '',
+                aloneOnFourCol ? 'sm:col-span-4' : '',
+              ]
+                .filter(Boolean)
+                .join(' ');
+              return (
+              <Link key={c.label} href={c.href} className={`group flex flex-col items-center gap-3 text-center ${spanClasses}`}>
                 <div className="relative h-36 w-36 overflow-hidden rounded-full sm:h-48 sm:w-48 lg:h-56 lg:w-56">
                   <Image
                     src={c.image}
@@ -144,7 +173,8 @@ export default async function HomePage() {
                   {c.label}
                 </span>
               </Link>
-            ))}
+              );
+            })}
           </div>
         </section>
 
