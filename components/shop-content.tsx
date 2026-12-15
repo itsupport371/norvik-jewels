@@ -163,10 +163,28 @@ export default function ShopContent({
   const normalizedInitialCategory =
     options.categories.find((c) => c.toLowerCase() === initialCategory?.toLowerCase()) ?? null;
 
+  // 15 Dec 2026: "The Signature Collection" (homepage/collections link ->
+  // /shop?collection=signature) and "Best Sellers" (?sort=bestsellers) both
+  // reuse the same product.isSignature flag — but nothing in the admin forms
+  // has ever set it to true for a real product (it defaults to false on
+  // every Excel-batch import and every manual add), so clicking either one
+  // filtered down to ZERO products and the page looked broken/empty. Rather
+  // than removing the filter outright (which would make it permanently show
+  // everything even once the client DOES start marking real signature
+  // pieces later), only apply it when at least one product is actually
+  // flagged — so today, with none flagged, both show the full catalogue
+  // (what the client asked for), and the moment a product is marked
+  // "Signature" in /admin/products, this starts filtering down to just
+  // those pieces automatically, no code change needed then.
+  const hasAnySignatureProduct = useMemo(
+    () => products.some((p) => p.isSignature),
+    [products]
+  );
+
   const [filters, setFilters] = useState<Filters>({
     ...EMPTY_FILTERS,
     categories: normalizedInitialCategory ? [normalizedInitialCategory] : [],
-    signatureOnly: isSignatureCollection || isBestsellers,
+    signatureOnly: (isSignatureCollection || isBestsellers) && hasAnySignatureProduct,
   });
   const [sort, setSort] = useState<SortOption>("featured");
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
@@ -179,10 +197,10 @@ export default function ShopContent({
     setFilters((prev) => ({
       ...prev,
       categories: normalizedInitialCategory ? [normalizedInitialCategory] : [],
-      signatureOnly: isSignatureCollection || isBestsellers,
+      signatureOnly: (isSignatureCollection || isBestsellers) && hasAnySignatureProduct,
     }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [normalizedInitialCategory, isSignatureCollection, isBestsellers]);
+  }, [normalizedInitialCategory, isSignatureCollection, isBestsellers, hasAnySignatureProduct]);
 
   const filtered = useMemo(() => {
     let list = products.filter((p) => productMatches(p, filters, undefined, goldRate));
