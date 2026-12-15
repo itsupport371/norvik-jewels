@@ -223,31 +223,47 @@ export default function ClientCarePage() {
             edge rounding still blends in). Also dropped the old
             side-by-side (`lg:grid-cols-2`) layout entirely per the
             client's own direction: image on top, text below, both
-            centered, instead of image-left/text-right. */}
-        <section id="fit" className="bg-[#e8d9c2] px-6 py-16 lg:px-16">
-          <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-            <div className="relative aspect-[1794/876] w-full">
-              <Image
-                src="/images/ring-size-guide.jpg"
-                alt="Norvik Jewels ring sizing guidance"
-                fill
-                className="object-contain"
-                sizes="(min-width: 1024px) 768px, 100vw"
-              />
-            </div>
-            <div className="mt-10 flex flex-col items-center bg-scandi px-8 py-10 sm:px-12">
-              <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
-                Fit
-              </p>
-              <h2 className="font-display mb-5 max-w-md text-[29px] font-medium leading-[1.1] tracking-[-0.01em] text-inknavy sm:text-[35px]">
-                A choice made with confidence.
-              </h2>
-              <p className="max-w-md text-[16px] leading-[1.6] text-inknavy/75 sm:text-[17px]">
-                Clear measurements and sizing guidance help you find the form
-                that feels right for you.
-              </p>
-            </div>
+            centered, instead of image-left/text-right.
+            [15 Dec 2026, follow-up, client screenshot again] "pura nahi
+            image sirf and niche text tune to merge kar diya" — the first
+            pass put BOTH the image and the text card inside one shared
+            `max-w-3xl` wrapper, so the image came out small (same narrow
+            column width as the text) and floated in a large sea of
+            matching cream background either side — reading as "not the
+            full image" even though nothing was cropped, just undersized —
+            and the text card, forced into that same narrow column, looked
+            squeezed/merged together with the image above it rather than
+            its own distinct section. Split into two independent bands
+            instead: the image now has its own wider `max-w-5xl` wrapper
+            (noticeably larger, closer to filling the section) inside the
+            cream band, and the Fit text is its own FULL-WIDTH `bg-scandi`
+            band below (not nested inside the image's narrower wrapper at
+            all) with its own padding — so it reads as a clearly separate
+            section, not merged into the same column as the photo. The
+            text itself still keeps a `max-w-md` cap so paragraph lines
+            don't stretch edge-to-edge on wide screens. */}
+        <section id="fit" className="bg-[#e8d9c2] px-6 pb-16 pt-16 lg:px-10">
+          <div className="relative mx-auto aspect-[1794/876] w-full max-w-5xl">
+            <Image
+              src="/images/ring-size-guide.jpg"
+              alt="Norvik Jewels ring sizing guidance"
+              fill
+              className="object-contain"
+              sizes="(min-width: 1024px) 1024px, 100vw"
+            />
           </div>
+        </section>
+        <section className="flex flex-col items-center bg-scandi px-8 py-16 text-center lg:px-16">
+          <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+            Fit
+          </p>
+          <h2 className="font-display mb-5 max-w-md text-[29px] font-medium leading-[1.1] tracking-[-0.01em] text-inknavy sm:text-[35px]">
+            A choice made with confidence.
+          </h2>
+          <p className="max-w-md text-[16px] leading-[1.6] text-inknavy/75 sm:text-[17px]">
+            Clear measurements and sizing guidance help you find the form
+            that feels right for you.
+          </p>
         </section>
 
         {/* Client Care hub — sidebar nav + stacked sections, see
