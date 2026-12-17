@@ -263,7 +263,24 @@ export default function CampaignHero() {
           photo itself, per the client's original instruction — purely a
           text treatment. The CTA button is untouched by any of this — it's
           always had its own solid dark fill, so it was never affected by
-          what's behind it. */}
+          what's behind it.
+          [17 Dec 2026] Client: "text jo hein banner home page mein usko
+          white karde but only in mobile version desktop version
+          unchanged" — explicit this time, so mobile goes back to white
+          (ivory) text, but ONLY below `sm:` — every class below now has an
+          `sm:` override restoring the exact dark colour it already had, so
+          desktop is byte-for-byte unaffected. The light halo from 11 Dec
+          (meant to help DARK text read against a sometimes-dark mobile
+          crop) would do nothing for white text — worse, it'd wash out
+          further over the photo's lighter areas — so it's flipped to a
+          soft DARK halo instead, same reasoning as before just mirrored:
+          keeps the white text legible wherever the mobile crop happens to
+          be light (skin tone, open background) without needing to track
+          which exact bit of the photo sits underneath. Left the small gold
+          "NORVIK JEWELS" eyebrow line as-is (antiquegold, unchanged on
+          mobile too) — it's a brand accent colour, not body copy, and
+          already reads fine with its own halo; flag to the client if they
+          want that one white too. */}
 
       {/* Scroll cue — nudges visitors down past this hero to the shop grid below. */}
       <button
@@ -306,7 +323,7 @@ export default function CampaignHero() {
                   {slide.eyebrow}
                 </p>
               )}
-              <h1 className="font-display w-full max-w-2xl break-words text-[48px] font-medium leading-[0.98] tracking-[-0.02em] text-inknavy [text-shadow:0_2px_14px_rgba(255,255,255,0.85)] sm:text-[clamp(68px,5vw,76px)] sm:leading-[0.95] sm:[text-shadow:none]">
+              <h1 className="font-display w-full max-w-2xl break-words text-[48px] font-medium leading-[0.98] tracking-[-0.02em] text-ivory [text-shadow:0_2px_14px_rgba(0,0,0,0.55)] sm:text-[clamp(68px,5vw,76px)] sm:leading-[0.95] sm:text-inknavy sm:[text-shadow:none]">
                 {slide.heading[0]}
                 <br />
                 {slide.heading[1]}
@@ -324,21 +341,21 @@ export default function CampaignHero() {
                 <button
                   type="button"
                   onClick={() => setExpanded((prev) => ({ ...prev, [i]: true }))}
-                  className="mt-4 inline-block text-left text-[14px] font-medium uppercase leading-[1.2] tracking-[0.1em] text-charcoal [text-shadow:0_1px_10px_rgba(255,255,255,0.85)] underline underline-offset-4 transition-colors hover:text-inknavy sm:text-[15px] sm:[text-shadow:none]"
+                  className="mt-4 inline-block text-left text-[14px] font-medium uppercase leading-[1.2] tracking-[0.1em] text-ivory [text-shadow:0_1px_10px_rgba(0,0,0,0.55)] underline underline-offset-4 transition-colors hover:text-ivory/80 sm:text-charcoal sm:text-[15px] sm:hover:text-inknavy sm:[text-shadow:none]"
                 >
                   Read more
                 </button>
               ) : (
                 slide.body && (
                   <>
-                    <p className="mt-5 max-w-md text-[16px] leading-[1.6] text-charcoal [text-shadow:0_1px_10px_rgba(255,255,255,0.85)] sm:text-[17px] sm:[text-shadow:none]">
+                    <p className="mt-5 max-w-md text-[16px] leading-[1.6] text-ivory [text-shadow:0_1px_10px_rgba(0,0,0,0.55)] sm:text-charcoal sm:text-[17px] sm:[text-shadow:none]">
                       {slide.body}
                     </p>
                     {slide.showReadMore && (
                       <button
                         type="button"
                         onClick={() => setExpanded((prev) => ({ ...prev, [i]: false }))}
-                        className="mt-3 inline-block text-left text-[14px] font-medium uppercase leading-[1.2] tracking-[0.1em] text-charcoal [text-shadow:0_1px_10px_rgba(255,255,255,0.85)] underline underline-offset-4 transition-colors hover:text-inknavy sm:text-[15px] sm:[text-shadow:none]"
+                        className="mt-3 inline-block text-left text-[14px] font-medium uppercase leading-[1.2] tracking-[0.1em] text-ivory [text-shadow:0_1px_10px_rgba(0,0,0,0.55)] underline underline-offset-4 transition-colors hover:text-ivory/80 sm:text-charcoal sm:text-[15px] sm:hover:text-inknavy sm:[text-shadow:none]"
                       >
                         Read less
                       </button>
@@ -353,11 +370,11 @@ export default function CampaignHero() {
                 {slide.ctaLabel}
               </Link>
               {slide.secondaryLabel && slide.secondaryHref && (
-                <p className="mt-4 text-[15px] leading-[1.5] text-charcoal/80 [text-shadow:0_1px_10px_rgba(255,255,255,0.85)] sm:[text-shadow:none]">
+                <p className="mt-4 text-[15px] leading-[1.5] text-ivory/90 [text-shadow:0_1px_10px_rgba(0,0,0,0.55)] sm:text-charcoal/80 sm:[text-shadow:none]">
                   {slide.secondaryText}{' '}
                   <Link
                     href={slide.secondaryHref}
-                    className="font-medium text-inknavy underline decoration-antiquegold underline-offset-4 hover:text-antiquegold"
+                    className="font-medium text-ivory underline decoration-antiquegold underline-offset-4 hover:text-antiquegold sm:text-inknavy"
                   >
                     {slide.secondaryLabel}
                   </Link>
