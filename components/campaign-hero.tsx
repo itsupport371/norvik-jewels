@@ -377,7 +377,24 @@ export default function CampaignHero() {
                 {slide.ctaLabel}
               </Link>
               {slide.secondaryLabel && slide.secondaryHref && (
-                <p className="mt-4 text-[15px] leading-[1.5] text-ivory/90 [text-shadow:0_1px_10px_rgba(0,0,0,0.55)] sm:text-charcoal/80 sm:[text-shadow:none]">
+                // [18 Dec 2026, client] "badi screen mein ye bespoke wala
+                // aise ho raha hein ye nahi hona chahiye" — on common desktop
+                // sizes (confirmed by rendering the real hero markup/photo
+                // offline at 1280x720 through 1920x1080 — i.e. ordinary
+                // laptop/monitor widths, NOT unusually large screens) this
+                // line previously stretched the full `max-w-2xl` (672px)
+                // column width, which reaches far enough right to run under
+                // the model's jacket sleeve/shoulder at those common
+                // viewport heights. Only exceptionally wide/ultrawide
+                // viewports (2560px+) had enough clearance for the full-width
+                // line, so the bug was invisible there. Capping this one
+                // line's own width (not the whole column, which still needs
+                // its 672px for the heading) makes it wrap onto two shorter
+                // lines instead, keeping both comfortably in the open
+                // background to the left at every desktop size re-tested
+                // (1280x720 up through 2560x1200) — mobile untouched since no
+                // max-width is applied below `sm:`.
+                <p className="mt-4 text-[15px] leading-[1.5] text-ivory/90 [text-shadow:0_1px_10px_rgba(0,0,0,0.55)] sm:max-w-xs sm:text-charcoal/80 sm:[text-shadow:none]">
                   {slide.secondaryText}{' '}
                   <Link
                     href={slide.secondaryHref}
