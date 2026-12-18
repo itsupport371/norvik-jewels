@@ -12,9 +12,17 @@ import { useLocale } from '@/lib/locale-context';
 // phones it should show exactly 2 cards at a time instead of the old
 // 42%-width cards (~2.3 visible, an awkward partial third card peeking in).
 //
+// [18 Dec 2026] Client, screenshot of this section: "iski size badha ni
+// hein norvik edits mein" — same "make it bigger" request already applied
+// to the Shop by Category tiles (14 Dec 2026). The phone count (2 cards)
+// is a deliberate, explicit requirement from 10 Dec above and is left
+// untouched here — only tablet (3 -> 2) and desktop (4 -> 3) show fewer,
+// wider cards now, which is what actually makes each photo bigger (the
+// card's own aspect-square shape means a wider card is also a taller one).
+//
 // How this works:
 //   - Card width is tuned per breakpoint so a whole number of cards (2 on
-//     phones, 3 on tablets, 4 on desktop) fits the row exactly, accounting
+//     phones, 2 on tablets, 3 on desktop) fits the row exactly, accounting
 //     for the gap between them (`calc(50% - Xpx)` etc., X = half the gap).
 //   - `snap-x snap-mandatory` + `snap-start` on each card makes the browser
 //     settle on a clean card boundary after any scroll (auto or manual),
@@ -86,7 +94,7 @@ export default function NewArrivalsRow({
         {products.map((product) => (
           <div
             key={product.slug}
-            className="group relative w-[calc(50%-8px)] shrink-0 snap-start sm:w-[calc(33.333%-14px)] lg:w-[calc(25%-15px)]"
+            className="group relative w-[calc(50%-8px)] shrink-0 snap-start sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)]"
           >
             <Link
               href={`/product/${product.slug}`}

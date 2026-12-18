@@ -282,14 +282,21 @@ export default function CampaignHero() {
           already reads fine with its own halo; flag to the client if they
           want that one white too. */}
 
-      {/* Scroll cue — nudges visitors down past this hero to the shop grid below. */}
+      {/* Scroll cue — nudges visitors down past this hero to the shop grid below.
+          [17 Dec 2026, client] "usko white kar de" — this was `hidden` below
+          `sm:` (desktop/tablet only); client noticed it missing on her phone
+          and asked for it. Now shown at every breakpoint, in white (ivory)
+          on mobile with the same dark halo treatment as the rest of this
+          hero's mobile text (so it reads over any part of the photo), and
+          unchanged (dark, no halo) at `sm:` and up — same mobile-only
+          pattern as the heading/body text above. */}
       <button
         type="button"
         onClick={() => {
           document.getElementById('shop-collection')?.scrollIntoView({ behavior: 'smooth' });
         }}
         aria-label="Scroll to shop collection"
-        className="absolute bottom-8 right-6 hidden flex-col items-center gap-2 text-inknavy/70 transition-colors hover:text-inknavy sm:right-16 sm:flex lg:right-24"
+        className="absolute bottom-8 right-6 flex flex-col items-center gap-2 text-ivory/90 [text-shadow:0_1px_10px_rgba(0,0,0,0.55)] transition-colors hover:text-ivory sm:right-16 sm:text-inknavy/70 sm:hover:text-inknavy sm:[text-shadow:none] lg:right-24"
       >
         <span className="text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em]">
           Scroll to Explore
