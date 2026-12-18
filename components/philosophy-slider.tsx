@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
 // 30 Oct 2026 (client): the homepage "Philosophy" section (added from the
@@ -35,6 +35,24 @@ const SLIDES: Slide[] = [
 
 export default function PhilosophySlider() {
   const [index, setIndex] = useState(0);
+  // [18 Dec 2026] Each slide's heading+body is a different length, and the
+  // three were all stacked with `position: absolute` inside one SHARED
+  // wrapper whose height was a single flat guess (`min-h-[180px]
+  // sm:min-h-[150px]`), tuned by eye against whichever slide happened to be
+  // on screen at the time. Client: "enter our world wala text overlap ho
+  // raha hein kuch screens mein" — reproduced offline against this exact
+  // markup/copy: slide 1's body (the longest of the three) wraps to 4 lines
+  // at both a narrow phone width (375px) and an ordinary laptop width
+  // (1280px), which is taller than that fixed guess, so its last line spills
+  // out of the box and lands directly on top of the "Enter our world" link
+  // sitting right below it. A single fixed number can't fit every slide at
+  // every screen width (copy length differs per slide, wrapping differs per
+  // width), so instead of guessing a bigger one, the wrapper's height is now
+  // measured from whichever slide is actually showing and kept in sync via
+  // a ref per slide + a resize listener — correct at any width, and it stays
+  // correct even if this copy is edited again later.
+  const slideRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const [height, setHeight] = useState<number | null>(null);
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -43,13 +61,35 @@ export default function PhilosophySlider() {
     return () => clearInterval(id);
   }, []);
 
+  useEffect(() => {
+    const measure = () => {
+      const el = slideRefs.current[index];
+      if (el) setHeight(el.offsetHeight);
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [index]);
+
   return (
     <section id="philosophy" className="bg-softwhite px-6 py-20 text-center lg:px-10">
-      <div className="relative mx-auto min-h-[180px] max-w-xl sm:min-h-[150px]">
+      <div
+        className="relative mx-auto min-h-[180px] max-w-xl transition-[height] duration-300 ease-out sm:min-h-[150px]"
+        style={height ? { height } : undefined}
+      >
         {SLIDES.map((slide, i) => (
           <div
             key={slide.heading}
-            className="absolute inset-0 transition-opacity duration-700"
+            ref={(el) => {
+              slideRefs.current[i] = el;
+            }}
+            // Was `inset-0` (stretched to the parent's full height, which
+            // used to be the fixed guess above) — now only pinned to the top
+            // and sides so each slide's own box height is its natural
+            // content height, which is what gets measured above. The parent
+            // still gets an explicit height (or the min-h fallback before
+            // the first measurement), so this never collapses to 0.
+            className="absolute inset-x-0 top-0 transition-opacity duration-700"
             style={{ opacity: i === index ? 1 : 0, pointerEvents: i === index ? 'auto' : 'none' }}
           >
             <h2 className="font-display text-[29px] font-medium leading-[1.15] tracking-[-0.01em] text-inknavy sm:text-[37px]">
