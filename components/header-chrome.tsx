@@ -129,7 +129,12 @@ export default function HeaderChrome({
           solid ? 'border-warmstone bg-scandi' : 'border-transparent bg-transparent'
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
+        {/* [19 Dec 2026] `relative` added here — this whole row is now the
+            positioning anchor for SearchTrigger's dropdown bar (see that
+            file's own comment for why). It used to anchor to a small
+            `relative` div around just the icon cluster below, which is why
+            the open search bar always overlapped the nav next to it. */}
+        <div className="relative mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
           <div className="flex items-center gap-3">
             {/* Hamburger — opens the mobile drawer below. Only the desktop
                 <nav> exists otherwise, and it's hidden under lg, so without
@@ -207,12 +212,14 @@ export default function HeaderChrome({
             </Link>
           </nav>
 
-          {/* Icon actions — `relative` added (10 Oct 2026) so SearchTrigger's
-              expanding bar below `lg` can anchor to THIS row's own width
-              instead of the search icon's exact x-position; see the
-              positioning comment in search-trigger.tsx for why. */}
+          {/* Icon actions. [19 Dec 2026] `relative` removed here — it used
+              to anchor SearchTrigger's dropdown below `lg` (10 Oct 2026 fix),
+              but that only widened the overlap to this narrow icon cluster
+              instead of fixing it; the dropdown now anchors to the whole
+              header row above instead (see that div's own comment), so this
+              one doesn't need to be a positioning context any more. */}
           <div
-            className="relative flex items-center gap-3 text-inknavy/80 transition-colors duration-300 sm:gap-5"
+            className="flex items-center gap-3 text-inknavy/80 transition-colors duration-300 sm:gap-5"
           >
             {/* Below 1024px the utility bar above (which carries this on
                 desktop) is hidden entirely, and until now the only other
