@@ -20,12 +20,22 @@ export default function SearchContent({
   const { formatPrice } = useLocale();
   const q = searchParams.get("q") ?? "";
 
-  const results = q.trim()
+  // [19 Dec 2026] Same word-boundary fix as components/search-trigger.tsx
+  // (the header's quick-search dropdown) — see that file's comment. Plain
+  // substring matching made every "Earrings" product a false positive for a
+  // "ring" search (the letters "ring" sit inside "ear|rings"), diluting the
+  // real Rings results on this page too. `\b` anchors the match to the
+  // start of a word instead of anywhere inside one.
+  const searchPattern = q.trim()
+    ? new RegExp(`\\b${q.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "i")
+    : null;
+
+  const results = searchPattern
     ? products.filter(
         (p) =>
-          p.name.toLowerCase().includes(q.toLowerCase()) ||
-          p.category.toLowerCase().includes(q.toLowerCase()) ||
-          p.description.toLowerCase().includes(q.toLowerCase()),
+          searchPattern.test(p.name) ||
+          searchPattern.test(p.category) ||
+          searchPattern.test(p.description),
       )
     : [];
 

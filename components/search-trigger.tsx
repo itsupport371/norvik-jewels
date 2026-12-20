@@ -58,16 +58,37 @@ export default function SearchTrigger({
     return () => document.removeEventListener('mousedown', onClickOutside);
   }, [open]);
 
-  const results = query.trim()
-    ? products
-        .filter(
-          (p) =>
-            p.name.toLowerCase().includes(query.toLowerCase()) ||
-            p.category.toLowerCase().includes(query.toLowerCase()) ||
-            p.description.toLowerCase().includes(query.toLowerCase())
-        )
-        .slice(0, 5)
+  // [19 Dec 2026, client] "ring search karne pe 2 earring and 3 ring aa rahe
+  // hein jab ki saari ring aani chahiye" — plain `.includes()` matches "ring"
+  // as a substring ANYWHERE, including in the middle of an unrelated word —
+  // "Earrings" contains the letters "ring" starting right after "ear", so
+  // every earring product was a false-positive match for a "ring" search,
+  // crowding real ring products out of this dropdown's 5-slot preview. Fixed
+  // by requiring the query to start at a word boundary (`\b`) instead of
+  // appearing anywhere — "Rings" still matches (the word starts with
+  // "ring"), "Earrings" no longer does (the match would start mid-word,
+  // inside "ear|rings"). Same fix applied in components/search-content.tsx
+  // (the full /search results page) so both stay consistent.
+  const searchPattern = query.trim()
+    ? new RegExp(`\\b${query.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'i')
+    : null;
+
+  // [20 Dec 2026, client] "jo options dikha raha hein wo half of the banner
+  // cover kar raha hein" — 5 full-size rows (48px thumbnail + roomy padding)
+  // plus the input bar added up to a dropdown tall enough to cover half the
+  // hero. Trimmed to 4 rows and tightened each row's own size below instead
+  // of just capping the height — a cap alone would've just hidden the same
+  // bulk behind a scrollbar rather than actually shrinking it. A "View all
+  // results" link now covers whatever this trimmed preview leaves out.
+  const totalMatches = searchPattern
+    ? products.filter(
+        (p) =>
+          searchPattern.test(p.name) ||
+          searchPattern.test(p.category) ||
+          searchPattern.test(p.description)
+      )
     : [];
+  const results = totalMatches.slice(0, 4);
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -160,30 +181,42 @@ export default function SearchTrigger({
           <div className="border-t border-warmstone bg-scandi shadow-lg">
             <div className="mx-auto max-w-7xl px-6 lg:px-10">
               {results.length > 0 ? (
-                <div className="max-h-80 space-y-1 overflow-y-auto py-2">
-                  {results.map((p) => (
-                    <Link
-                      key={p.slug}
-                      href={`/product/${p.slug}`}
-                      onClick={close}
-                      className="flex items-center gap-3 p-2 transition-colors hover:bg-softwhite"
-                    >
-                      <div className="relative h-12 w-12 shrink-0 overflow-hidden bg-white">
-                        <Image src={p.images[0]} alt={p.name} fill className="object-cover" sizes="48px" />
-                      </div>
-                      <div className="min-w-0">
-                        <p className="text-[12px] font-medium uppercase leading-[1.2] tracking-[0.1em] text-antiquegold">
-                          {p.category}
-                        </p>
-                        <p className="truncate text-[15px] font-medium leading-[1.35] text-inknavy sm:text-[16px]">
-                          {p.name}
-                        </p>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
+                <>
+                  <div className="space-y-0.5 py-1.5">
+                    {results.map((p) => (
+                      <Link
+                        key={p.slug}
+                        href={`/product/${p.slug}`}
+                        onClick={close}
+                        className="flex items-center gap-2.5 rounded px-1.5 py-1.5 transition-colors hover:bg-softwhite"
+                      >
+                        <div className="relative h-9 w-9 shrink-0 overflow-hidden bg-white">
+                          <Image src={p.images[0]} alt={p.name} fill className="object-cover" sizes="36px" />
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-[11px] font-medium uppercase leading-[1.2] tracking-[0.1em] text-antiquegold">
+                            {p.category}
+                          </p>
+                          <p className="truncate text-[14px] font-medium leading-[1.3] text-inknavy">
+                            {p.name}
+                          </p>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                  {/* Rest of the matches (beyond this 4-row preview) live on
+                      the full results page instead of growing this dropdown
+                      any taller. */}
+                  <Link
+                    href={`/search?q=${encodeURIComponent(query.trim())}`}
+                    onClick={close}
+                    className="block border-t border-warmstone/60 py-2 text-center text-[12px] font-medium uppercase leading-[1.2] tracking-[0.1em] text-inknavy/70 transition-colors hover:text-antiquegold"
+                  >
+                    View all {totalMatches.length} result{totalMatches.length === 1 ? '' : 's'}
+                  </Link>
+                </>
               ) : (
-                <p className="py-4 text-[15px] leading-[1.6] text-inknavy/60">
+                <p className="py-3 text-[14px] leading-[1.6] text-inknavy/60">
                   No results for &ldquo;{query}&rdquo;
                 </p>
               )}
