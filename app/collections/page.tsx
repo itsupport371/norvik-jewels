@@ -42,7 +42,7 @@ export default function CollectionsPage() {
       <SiteHeader />
       <main className="bg-scandi">
         <section className="mx-auto max-w-7xl px-6 py-16 text-center lg:px-10 lg:py-20">
-          <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+          <p className="mb-3 text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
             Norvik Jewels
           </p>
           <h1 className="font-display text-[37px] font-medium leading-[1] tracking-[-0.015em] text-inknavy sm:text-[50px]">

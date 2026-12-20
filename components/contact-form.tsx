@@ -85,7 +85,7 @@ export default function ContactForm() {
     <form onSubmit={handleSubmit} className="space-y-5">
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
-          <label className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+          <label className="mb-1.5 block text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
             Name
           </label>
           <input
@@ -96,7 +96,7 @@ export default function ContactForm() {
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+          <label className="mb-1.5 block text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
             Email
           </label>
           <input
@@ -110,7 +110,7 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+        <label className="mb-1.5 block text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
           Phone (optional)
         </label>
         <input
@@ -123,7 +123,7 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+        <label className="mb-1.5 block text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
           Subject
         </label>
         <input
@@ -135,7 +135,7 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+        <label className="mb-1.5 block text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
           Message
         </label>
         <textarea

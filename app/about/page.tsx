@@ -25,7 +25,7 @@ export default function AboutPage() {
       <main>
         {/* Hero */}
         <section className="bg-midnight px-6 py-20 text-center lg:py-28">
-          <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+          <p className="mb-3 text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
             Our Story
           </p>
           <h1 className="font-display mx-auto max-w-2xl text-[33px] font-medium leading-[1.08] tracking-[-0.01em] text-softwhite sm:text-[44px]">
@@ -45,7 +45,7 @@ export default function AboutPage() {
             />
           </div>
           <div className="flex flex-col items-start justify-center bg-scandi px-8 py-16 lg:px-16">
-            <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+            <p className="mb-3 text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
               About Norvik
             </p>
             <h2 className="font-display mb-5 text-[29px] font-medium leading-[1.05] tracking-[-0.01em] text-inknavy sm:text-[39px]">

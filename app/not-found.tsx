@@ -11,7 +11,7 @@ export default function NotFound() {
     <>
       <SiteHeader />
       <main className="flex min-h-[60vh] flex-col items-center justify-center bg-ivory px-6 py-24 text-center">
-        <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+        <p className="mb-3 text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
           404
         </p>
         <h1 className="font-display mx-auto max-w-lg text-[29px] font-medium leading-[1.15] tracking-[-0.01em] text-inknavy sm:text-[37px]">

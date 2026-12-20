@@ -119,7 +119,7 @@ export default async function HomePage() {
             removed per client request. */}
         <section id="shop-collection" className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
           <div className="mb-10 text-center">
-            <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+            <p className="mb-3 text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
               Explore
             </p>
             <h2 className="font-display text-[29px] font-medium leading-[1.05] tracking-[-0.01em] text-inknavy sm:text-[39px]">
@@ -196,7 +196,7 @@ export default async function HomePage() {
             <div className="absolute inset-0 bg-gradient-to-r from-midnight/40 via-transparent to-transparent lg:bg-gradient-to-l" />
           </div>
           <div className="flex flex-col items-start justify-center px-8 py-20 lg:order-1 lg:px-20">
-            <p className="mb-4 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+            <p className="mb-4 text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
               Norvik Signature
             </p>
             {/* Headline/body/CTA updated per content brief (28 Oct 2026) —
@@ -287,7 +287,7 @@ export default async function HomePage() {
             both. */}
         <section className="grid grid-cols-1 lg:grid-cols-2">
           <div className="flex flex-col items-start justify-center bg-white px-8 py-16 lg:px-16">
-            <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+            <p className="mb-3 text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
               Founder&rsquo;s Story
             </p>
             <h2 className="font-display mb-5 max-w-md text-[33px] font-medium leading-[1.08] tracking-[-0.01em] text-ink sm:text-[41px]">
@@ -346,7 +346,7 @@ export default async function HomePage() {
             it was showing — "Subscribe" didn't actually collect emails
             anywhere; worth flagging if/when this comes back.
         <section className="bg-ink px-6 py-20 text-center">
-          <p className="mx-auto mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+          <p className="mx-auto mb-3 text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
             Stay in the Know
           </p>
           <h2 className="font-display mx-auto mb-8 max-w-md text-[33px] font-medium leading-[1.08] tracking-[-0.01em] text-white sm:text-[41px]">

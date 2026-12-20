@@ -523,7 +523,7 @@ export default function ShopContent({
                       />
                     </div>
                     <div className="flex h-[72px] flex-col items-center justify-center overflow-hidden px-1 text-center sm:h-[104px] lg:h-[80px]">
-                      <p className="text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+                      <p className="text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
                         {product.category}
                       </p>
                       <p className="mt-1 line-clamp-2 w-full text-[15px] font-medium leading-[1.35] text-ink sm:text-[16px] lg:text-[15px]">

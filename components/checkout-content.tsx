@@ -220,12 +220,12 @@ export default function CheckoutContent({ products }: { products: Product[] }) {
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_380px]">
         {/* Left: address form */}
         <div>
-          <h2 className="mb-4 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+          <h2 className="mb-4 text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
             Delivery Address
           </h2>
 
           <div className="mb-4 border border-line p-5">
-            <label className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+            <label className="mb-1.5 block text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
               Email
             </label>
             <input
@@ -293,7 +293,7 @@ export default function CheckoutContent({ products }: { products: Product[] }) {
               <div className="space-y-4 border border-line p-5">
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+                    <label className="mb-1.5 block text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
                       Full Name
                     </label>
                     <input
@@ -304,7 +304,7 @@ export default function CheckoutContent({ products }: { products: Product[] }) {
                     />
                   </div>
                   <div>
-                    <label className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+                    <label className="mb-1.5 block text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
                       Phone
                     </label>
                     <input
@@ -317,7 +317,7 @@ export default function CheckoutContent({ products }: { products: Product[] }) {
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+                  <label className="mb-1.5 block text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
                     Address Line 1
                   </label>
                   <input
@@ -329,7 +329,7 @@ export default function CheckoutContent({ products }: { products: Product[] }) {
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+                  <label className="mb-1.5 block text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
                     Address Line 2 <span className="normal-case text-muted/70">(Optional)</span>
                   </label>
                   <input
@@ -341,7 +341,7 @@ export default function CheckoutContent({ products }: { products: Product[] }) {
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+                  <label className="mb-1.5 block text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
                     Landmark <span className="normal-case text-muted/70">(Optional)</span>
                   </label>
                   <input
@@ -354,7 +354,7 @@ export default function CheckoutContent({ products }: { products: Product[] }) {
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+                    <label className="mb-1.5 block text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
                       City
                     </label>
                     <input
@@ -365,7 +365,7 @@ export default function CheckoutContent({ products }: { products: Product[] }) {
                     />
                   </div>
                   <div>
-                    <label className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+                    <label className="mb-1.5 block text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
                       Pincode
                     </label>
                     <input
@@ -399,7 +399,7 @@ export default function CheckoutContent({ products }: { products: Product[] }) {
 
         {/* Right: order summary */}
         <div>
-          <h2 className="mb-4 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+          <h2 className="mb-4 text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
             Order Summary
           </h2>
           <div className="border border-line p-5">

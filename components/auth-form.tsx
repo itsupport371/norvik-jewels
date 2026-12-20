@@ -303,7 +303,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
         >
           {mode === 'signup' && (
             <div>
-              <label htmlFor="name" className="mb-1.5 block text-[12px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+              <label htmlFor="name" className="mb-1.5 block text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
                 Full name
               </label>
               <input
@@ -319,7 +319,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
           )}
 
           <div>
-            <label htmlFor="email" className="mb-1.5 block text-[12px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+            <label htmlFor="email" className="mb-1.5 block text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
               Email
             </label>
             <input
@@ -335,7 +335,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
 
           <div>
             <div className="mb-1.5 flex items-center justify-between">
-              <label htmlFor="password" className="block text-[12px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+              <label htmlFor="password" className="block text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
                 Password
               </label>
               {mode === 'login' && (
@@ -372,7 +372,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
           {!otpSent ? (
             <form onSubmit={handleSendOtp} className="space-y-4">
               <div>
-                <label htmlFor="phone" className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+                <label htmlFor="phone" className="mb-1.5 block text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
                   Phone number
                 </label>
                 <input
@@ -401,7 +401,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
           ) : (
             <form onSubmit={handleVerifyOtp} className="space-y-4">
               <div>
-                <label htmlFor="otp" className="mb-1.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+                <label htmlFor="otp" className="mb-1.5 block text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
                   Enter OTP
                 </label>
                 <input
@@ -445,7 +445,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
 
       <div className="my-5 flex items-center gap-3">
         <span className="h-px flex-1 bg-white/35" />
-        <span className="text-[12px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">Or continue with</span>
+        <span className="text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">Or continue with</span>
         <span className="h-px flex-1 bg-white/35" />
       </div>
 
@@ -532,7 +532,7 @@ function AuthMessagePopup({
           ×
         </button>
 
-        <p className="text-[12px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold">
+        <p className="text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold">
           {variant === 'exists' ? 'Already registered' : 'Check your inbox'}
         </p>
         <h2 id="auth-popup-title" className="font-display mt-2 text-[22px] font-medium leading-[1.15] text-white">

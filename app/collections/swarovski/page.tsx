@@ -20,7 +20,7 @@ export default function SwarovskiPage() {
       <SiteHeader />
       <main>
         <section className="flex min-h-[70vh] flex-col items-center justify-center bg-scandi px-6 py-24 text-center lg:py-32">
-          <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+          <p className="mb-3 text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
             Swarovski
           </p>
           <h1 className="font-display mx-auto max-w-2xl text-[33px] font-medium leading-[1.08] tracking-[-0.01em] text-inknavy sm:text-[44px]">

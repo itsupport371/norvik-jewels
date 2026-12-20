@@ -46,7 +46,7 @@ function CardGrid({
 }) {
   return (
     <div>
-      <label className="mb-2.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+      <label className="mb-2.5 block text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
         {label}
       </label>
       <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
@@ -579,14 +579,14 @@ export default function ProductConfigurator({
           <div className="mt-8 flex divide-x divide-line border border-line">
             {needsSize && (
               <div className="flex-1 px-3 py-3">
-                <p className="text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">Size</p>
+                <p className="text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">Size</p>
                 <p className="mt-0.5 text-[15px] font-medium leading-[1.35] text-ink sm:text-[16px]">
                   {sizeKey ?? 'Select'}
                 </p>
               </div>
             )}
             <div className="flex-1 px-3 py-3">
-              <p className="text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">Metal</p>
+              <p className="text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">Metal</p>
               <p className="mt-0.5 truncate text-[15px] font-medium leading-[1.35] text-ink sm:text-[16px]">{metalKey}</p>
             </div>
             {/* `diamondQualityLabel` already self-encodes null vs. a real
@@ -596,7 +596,7 @@ export default function ProductConfigurator({
                 show up for imported rings too. */}
             {diamondQualityLabel && (
               <div className="flex-1 px-3 py-3">
-                <p className="text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">Diamond Quality</p>
+                <p className="text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">Diamond Quality</p>
                 <p className="mt-0.5 text-[15px] font-medium leading-[1.35] text-ink sm:text-[16px]">{diamondQualityLabel}</p>
               </div>
             )}
@@ -676,7 +676,7 @@ export default function ProductConfigurator({
                 `hasDiamond && product.diamond` check. */}
             {((isRing && hasAnyDiamond) || (!isRing && hasDiamond && product.diamond)) && (
               <div className="border-t border-line pt-7">
-                <p className="mb-5 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+                <p className="mb-5 text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
                   Diamond Details
                 </p>
                 <div className="space-y-6">
@@ -743,7 +743,7 @@ export default function ProductConfigurator({
 
             {needsSize && (
               <div className="border-t border-line pt-7">
-                <label className="mb-2.5 block text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+                <label className="mb-2.5 block text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
                   Select Size
                 </label>
                 <div className="grid grid-cols-4 gap-2 sm:grid-cols-5">

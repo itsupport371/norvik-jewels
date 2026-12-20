@@ -36,7 +36,7 @@ export default function ContactPage() {
       <SiteHeader />
       <main>
         <section className="bg-midnight px-6 py-20 text-center lg:py-28">
-          <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+          <p className="mb-3 text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
             Get in Touch
           </p>
           <h1 className="font-display mx-auto max-w-2xl text-[33px] font-medium leading-[1.08] tracking-[-0.01em] text-softwhite sm:text-[44px]">
@@ -58,7 +58,7 @@ export default function ContactPage() {
 
               <div className="space-y-6">
                 <div>
-                  <p className="text-[13px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold">
+                  <p className="text-[15px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold">
                     Email
                   </p>
                   <a href="mailto:info@norvikjewels.com" className="mt-1 block text-[16px] text-inknavy/80 hover:text-antiquegold">
@@ -67,7 +67,7 @@ export default function ContactPage() {
                 </div>
 
                 <div>
-                  <p className="text-[13px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold">
+                  <p className="text-[15px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold">
                     Phone / WhatsApp
                   </p>
                   <a href="tel:+918847446303" className="mt-1 block text-[16px] text-inknavy/80 hover:text-antiquegold">

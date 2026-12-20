@@ -45,7 +45,7 @@ export default function OurWorldPage() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-midnight/90 via-midnight/40 to-midnight/20" />
           <div className="relative px-6">
-            <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+            <p className="mb-3 text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
               Our World
             </p>
             <h1 className="font-display mx-auto max-w-xl text-[37px] font-medium leading-[1] tracking-[-0.015em] text-softwhite sm:text-[50px]">
@@ -106,7 +106,7 @@ export default function OurWorldPage() {
             instead, scrolled to the section, not just dropped at the same
             top-of-page spot plain "Our World" nav already goes to. */}
         <section id="philosophy" className="bg-scandi px-6 pb-16 pt-16 text-center lg:pb-20">
-          <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+          <p className="mb-3 text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
             Philosophy
           </p>
           <h2 className="font-display mx-auto max-w-lg text-[29px] font-medium leading-[1.15] tracking-[-0.01em] text-inknavy sm:text-[37px]">
@@ -163,7 +163,7 @@ export default function OurWorldPage() {
             closing brand line below) are already centered. */}
         <section id="co-founder" className="bg-white px-6 py-16 text-center lg:py-20">
           <div className="mx-auto flex max-w-2xl flex-col items-center">
-            <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+            <p className="mb-3 text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
               Founder
             </p>
             <h2 className="font-display mb-6 text-[31px] font-medium leading-[1.1] tracking-[-0.01em] text-ink sm:text-[39px]">
@@ -220,7 +220,7 @@ export default function OurWorldPage() {
         {/* Closing brand line + pull-quote — brief rows 51-52, missing
             entirely before the 2 Nov 2026 content recheck. */}
         <section className="bg-white px-6 py-16 text-center lg:py-20">
-          <p className="text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+          <p className="text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
             Norvik Jewels
           </p>
           <p className="font-display mt-2 text-[22px] font-medium leading-[1.2] tracking-[-0.01em] text-ink sm:text-[27px]">
@@ -235,7 +235,7 @@ export default function OurWorldPage() {
 
         {/* CTA strip */}
         <section className="bg-midnight px-6 py-16 text-center">
-          <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+          <p className="mb-3 text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
             Free Insured Shipping
           </p>
           <h2 className="font-display mx-auto mb-8 max-w-md text-[33px] font-medium leading-[1.08] tracking-[-0.01em] text-softwhite sm:text-[41px]">

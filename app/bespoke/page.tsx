@@ -24,7 +24,7 @@ export default function BespokePage() {
       <SiteHeader />
       <main>
         <section className="bg-midnight px-6 py-20 text-center lg:py-28">
-          <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+          <p className="mb-3 text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
             Bespoke
           </p>
           <h1 className="font-display mx-auto max-w-2xl text-[33px] font-medium leading-[1.08] tracking-[-0.01em] text-softwhite sm:text-[44px]">
@@ -44,7 +44,7 @@ export default function BespokePage() {
         <section className="bg-scandi px-6 py-16 lg:px-10 lg:py-20">
           <div className="mx-auto grid max-w-5xl grid-cols-1 gap-10 sm:grid-cols-3">
             <div>
-              <p className="mb-2 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+              <p className="mb-2 text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
                 01 — The Conversation
               </p>
               <p className="text-[16px] leading-[1.6] text-inknavy/80">
@@ -53,7 +53,7 @@ export default function BespokePage() {
               </p>
             </div>
             <div>
-              <p className="mb-2 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+              <p className="mb-2 text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
                 02 — The Design
               </p>
               <p className="text-[16px] leading-[1.6] text-inknavy/80">
@@ -63,7 +63,7 @@ export default function BespokePage() {
               </p>
             </div>
             <div>
-              <p className="mb-2 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+              <p className="mb-2 text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
                 03 — The Next Step
               </p>
               <p className="text-[16px] leading-[1.6] text-inknavy/80">

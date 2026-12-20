@@ -126,7 +126,7 @@ export default function ClientCarePage() {
       <SiteHeader />
       <main>
         <section className="bg-midnight px-6 py-20 text-center lg:py-28">
-          <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+          <p className="mb-3 text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
             Client Care
           </p>
           <h1 className="font-display mx-auto max-w-2xl text-[33px] font-medium leading-[1.08] tracking-[-0.01em] text-softwhite sm:text-[44px]">
@@ -143,7 +143,7 @@ export default function ClientCarePage() {
           <div className="mx-auto grid max-w-5xl grid-cols-1 gap-10 sm:grid-cols-3">
             {PILLARS.map((p) => (
               <div key={p.label}>
-                <p className="mb-2 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+                <p className="mb-2 text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
                   {p.label}
                 </p>
                 <p className="font-display mb-2 text-[20px] font-medium leading-[1.2] text-inknavy">
@@ -254,7 +254,7 @@ export default function ClientCarePage() {
           </div>
         </section>
         <section className="flex flex-col items-center bg-scandi px-8 py-16 text-center lg:px-16">
-          <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+          <p className="mb-3 text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
             Fit
           </p>
           <h2 className="font-display mb-5 max-w-md text-[29px] font-medium leading-[1.1] tracking-[-0.01em] text-inknavy sm:text-[35px]">
@@ -292,7 +292,7 @@ export default function ClientCarePage() {
             <div className="space-y-20">
               {/* Gold and Materials */}
               <div id="gold-and-materials">
-                <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+                <p className="mb-3 text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
                   Gold and Materials
                 </p>
                 <h2 className="font-display mb-4 max-w-lg text-[29px] font-medium leading-[1.15] tracking-[-0.01em] text-ink sm:text-[35px]">
@@ -317,7 +317,7 @@ export default function ClientCarePage() {
 
               {/* Jewellery Care */}
               <div id="jewellery-care">
-                <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+                <p className="mb-3 text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
                   Jewellery Care
                 </p>
                 <h2 className="font-display mb-4 max-w-lg text-[29px] font-medium leading-[1.15] tracking-[-0.01em] text-ink sm:text-[35px]">
@@ -359,7 +359,7 @@ export default function ClientCarePage() {
 
               {/* Delivery */}
               <div id="delivery">
-                <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+                <p className="mb-3 text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
                   Delivery
                 </p>
                 <h2 className="font-display mb-4 max-w-lg text-[29px] font-medium leading-[1.15] tracking-[-0.01em] text-ink sm:text-[35px]">
@@ -414,7 +414,7 @@ export default function ClientCarePage() {
 
               {/* Returns, Exchanges and Aftercare */}
               <div id="returns-exchanges-aftercare">
-                <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+                <p className="mb-3 text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
                   Returns, Exchanges and Aftercare
                 </p>
                 <h2 className="font-display mb-4 max-w-lg text-[29px] font-medium leading-[1.15] tracking-[-0.01em] text-ink sm:text-[35px]">
@@ -476,7 +476,7 @@ export default function ClientCarePage() {
 
               {/* FAQs */}
               <div id="faqs">
-                <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+                <p className="mb-3 text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
                   Frequently Asked Questions
                 </p>
                 <h2 className="font-display mb-3 max-w-lg text-[29px] font-medium leading-[1.15] tracking-[-0.01em] text-ink sm:text-[35px]">
@@ -512,7 +512,7 @@ export default function ClientCarePage() {
 
         {/* Guidance */}
         <section className="bg-white px-6 py-16 text-center lg:py-20">
-          <p className="mb-3 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[13px]">
+          <p className="mb-3 text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
             Guidance
           </p>
           <h2 className="font-display mx-auto max-w-lg text-[27px] font-medium leading-[1.15] tracking-[-0.01em] text-ink sm:text-[33px]">
