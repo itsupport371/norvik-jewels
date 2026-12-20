@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
-import Image from 'next/image';
 import Link from 'next/link';
 import type { Product } from '@/lib/mock-products';
 
@@ -88,7 +87,14 @@ export default function SearchTrigger({
           searchPattern.test(p.description)
       )
     : [];
-  const results = totalMatches.slice(0, 4);
+  // [20 Dec 2026, client, 2nd pass] "ye dekh half of the banner cover kar
+  // raha hein" — screenshot showed the 4-row-with-thumbnails version from
+  // the first pass still reaching nearly halfway down the hero on an
+  // ordinary laptop window (the hero's 92vh means its actual pixel height
+  // depends on how tall the browser window is, and this wasn't shrunk
+  // enough for a shorter one). Trimmed again, more aggressively this time —
+  // see the row markup below for what changed.
+  const results = totalMatches.slice(0, 3);
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -182,41 +188,41 @@ export default function SearchTrigger({
             <div className="mx-auto max-w-7xl px-6 lg:px-10">
               {results.length > 0 ? (
                 <>
-                  <div className="space-y-0.5 py-1.5">
+                  {/* [20 Dec 2026] No thumbnails any more (they were most of
+                      each row's height) and category + name now share ONE
+                      line instead of stacking on two — the full /search page
+                      a click away still shows real product photos, this is
+                      just a fast text list to jump from. 3 short rows now
+                      add well under 100px, not the ~230px the 4-row
+                      thumbnail version added. */}
+                  <div className="py-1">
                     {results.map((p) => (
                       <Link
                         key={p.slug}
                         href={`/product/${p.slug}`}
                         onClick={close}
-                        className="flex items-center gap-2.5 rounded px-1.5 py-1.5 transition-colors hover:bg-softwhite"
+                        className="flex items-baseline gap-2 truncate rounded px-1.5 py-1 text-[14px] leading-[1.4] transition-colors hover:bg-softwhite"
                       >
-                        <div className="relative h-9 w-9 shrink-0 overflow-hidden bg-white">
-                          <Image src={p.images[0]} alt={p.name} fill className="object-cover" sizes="36px" />
-                        </div>
-                        <div className="min-w-0">
-                          <p className="text-[11px] font-medium uppercase leading-[1.2] tracking-[0.1em] text-antiquegold">
-                            {p.category}
-                          </p>
-                          <p className="truncate text-[14px] font-medium leading-[1.3] text-inknavy">
-                            {p.name}
-                          </p>
-                        </div>
+                        <span className="shrink-0 text-[11px] font-medium uppercase tracking-[0.1em] text-antiquegold">
+                          {p.category}
+                        </span>
+                        <span className="truncate font-medium text-inknavy">{p.name}</span>
                       </Link>
                     ))}
                   </div>
-                  {/* Rest of the matches (beyond this 4-row preview) live on
+                  {/* Rest of the matches (beyond this short preview) live on
                       the full results page instead of growing this dropdown
                       any taller. */}
                   <Link
                     href={`/search?q=${encodeURIComponent(query.trim())}`}
                     onClick={close}
-                    className="block border-t border-warmstone/60 py-2 text-center text-[12px] font-medium uppercase leading-[1.2] tracking-[0.1em] text-inknavy/70 transition-colors hover:text-antiquegold"
+                    className="block border-t border-warmstone/60 py-1.5 text-center text-[12px] font-medium uppercase leading-[1.2] tracking-[0.1em] text-inknavy/70 transition-colors hover:text-antiquegold"
                   >
                     View all {totalMatches.length} result{totalMatches.length === 1 ? '' : 's'}
                   </Link>
                 </>
               ) : (
-                <p className="py-3 text-[14px] leading-[1.6] text-inknavy/60">
+                <p className="py-2 text-[14px] leading-[1.6] text-inknavy/60">
                   No results for &ldquo;{query}&rdquo;
                 </p>
               )}
