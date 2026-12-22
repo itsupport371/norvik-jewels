@@ -90,11 +90,6 @@ export default async function SiteFooter() {
                 </li>
               ))}
               <li>
-                <Link href="/collections" className="hover:text-white">
-                  Collections
-                </Link>
-              </li>
-              <li>
                 <Link href="/bespoke" className="hover:text-white">
                   Bespoke
                 </Link>
