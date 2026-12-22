@@ -134,8 +134,18 @@ export default function OurWorldPage() {
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                   sizes="(min-width: 640px) 33vw, 100vw"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-midnight/80 to-transparent p-5">
-                  <p className="text-[15px] leading-[1.35] text-softwhite">
+                {/* [22 Dec 2026, client] Caption was sized/contrasted for the
+                    old dark navy-velvet photos — on the new bright
+                    white-satin photos the same thin white text on a faint
+                    fade was close to unreadable ("text proper dikhna
+                    chahiye"). Text bumped up and made bolder, and the
+                    gradient backing made taller and solid near the bottom
+                    (midnight/95 instead of /80, with a /60 mid-stop instead
+                    of jumping straight to transparent) so there's always a
+                    properly dark band behind the caption regardless of how
+                    light the photo underneath is. */}
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-midnight/95 via-midnight/60 to-transparent pb-5 pt-16">
+                  <p className="px-5 text-[19px] font-medium leading-[1.3] text-softwhite sm:text-[21px]">
                     {e.caption}
                   </p>
                 </div>
