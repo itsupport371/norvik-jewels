@@ -278,13 +278,23 @@ export default async function HomePage() {
             motif set (necklace pendant, bracelet, earring, ring), hand near
             chin. Saved as its own file (founder-story-banner.jpg) rather
             than reusing a hero-slide filename, so the two sections can be
-            swapped independently going forward. This section only ever uses
-            one crop at one position for both breakpoints (the container
-            just changes aspect — aspect-[4/3] on mobile, aspect-auto
-            matching the text column on desktop) — position chosen by
-            rendering both container shapes and finding a value that keeps
-            the full face, hand, and all three jewellery pieces in frame at
-            both. */}
+            swapped independently going forward.
+            [23 Dec 2026, client] "ye abhi bhi pura photo nahi dekh raha
+            especially badi screen mein" — `lg:aspect-auto` let the image
+            column's height follow the TEXT column's content height while
+            its width kept growing with the viewport (it's 50vw). On a
+            normal laptop that's a mild crop; on a wide monitor the column
+            becomes very wide and short (e.g. ~1280x575 at a 2560px screen),
+            so object-cover had to zoom in hard to cover it and the
+            necklace pendant/bracelet ran off the bottom edge — worse the
+            bigger the screen, exactly what was reported. Replaced
+            `lg:aspect-auto` with the photo's own real aspect ratio
+            (1672x941) so the container's shape always matches the photo
+            and object-cover never has anything to crop — the full photo
+            now shows at every desktop width, not just the ones this was
+            last tested at. Mobile's `aspect-[4/3]` is untouched (not what
+            was reported broken, and still a deliberate tighter mobile
+            crop). */}
         <section className="grid grid-cols-1 lg:grid-cols-2">
           <div className="flex flex-col items-start justify-center bg-white px-8 py-16 lg:px-16">
             <p className="mb-3 text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
@@ -304,7 +314,7 @@ export default async function HomePage() {
               Read the founder&rsquo;s story
             </Link>
           </div>
-          <div className="relative aspect-[4/3] lg:aspect-auto">
+          <div className="relative aspect-[4/3] lg:aspect-[1672/941]">
             <Image
               src="/images/founder-story-banner.jpg"
               alt="Neha S Shah, Founder, Norvik Jewels"
