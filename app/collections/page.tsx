@@ -23,6 +23,11 @@ import { getAllProductsServer } from "@/lib/products-server";
 // a real category value in the catalogue — always matched zero products)
 // to `/shop?category=pendants`, since its photo now comes from a real
 // Pendants product.
+// [23 Dec 2026, follow-up, client] "necklaces ki jagah tanmaniya name" —
+// that tile renamed from "Necklaces" (Pendants photo) to "Tanmaniya",
+// now pointing at the real Tanmaniya category/href and using the same
+// pinned Tanmaniya product already chosen for the homepage tile
+// (Ribbon Bloom Tanmaniya), instead of a Pendants piece.
 const COLLECTIONS = [
   {
     href: "/shop?collection=signature",
@@ -46,11 +51,11 @@ const COLLECTIONS = [
     pinnedName: "Luna Spiral Stud Earrings" as string | undefined,
   },
   {
-    href: "/shop?category=pendants",
-    label: "Necklaces",
-    tagline: "Pendants and mangalsutras for everyday wear.",
-    category: "Pendants" as string | undefined,
-    pinnedName: "Infinity Lattice Pendant" as string | undefined,
+    href: "/shop?category=tanmaniya",
+    label: "Tanmaniya",
+    tagline: "Traditional tanmaniya, finished in 18K gold.",
+    category: "Tanmaniya" as string | undefined,
+    pinnedName: "Ribbon Bloom Tanmaniya" as string | undefined,
   },
   {
     href: "/shop?category=nose pin",
