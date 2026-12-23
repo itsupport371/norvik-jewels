@@ -2,41 +2,83 @@ import Image from "next/image";
 import Link from "next/link";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
+import { getAllProductsServer } from "@/lib/products-server";
 
+// [23 Dec 2026, client] "yaha products ke jo real photos usme se tu apne
+// hisab se best lagade ye wale remove karke" — these 5 tiles were hardcoded
+// to generic static /public/images files (product-ring-1.jpg,
+// product-earring-1.jpg, swan-pendant-a-white.jpg, nose-pin-yellow.jpg),
+// none of them an actual published catalogue product — and the Signature
+// tile used the wide Signature-banner photo (hero-web-2.jpg) forced into
+// an aspect-square crop, which just showed an unrecognisable sliver of it.
+// Switched to the same "real published product wins, pinned name first,
+// falls back to a Signature piece then just the first match" pattern
+// already used (and client-approved) for the homepage's Shop by Category
+// tiles (app/page.tsx, CATEGORY_TILES) — reusing the exact same pinned
+// products chosen there, so the same piece represents a category
+// everywhere on the site. A tile now simply doesn't render if that
+// category has no published product with a photo yet, same as the
+// homepage tiles, instead of ever showing a placeholder again.
+// "Necklaces" tile's href also fixed from `/shop?category=necklaces` (not
+// a real category value in the catalogue — always matched zero products)
+// to `/shop?category=pendants`, since its photo now comes from a real
+// Pendants product.
 const COLLECTIONS = [
   {
     href: "/shop?collection=signature",
     label: "The Signature Collection",
     tagline: "One defining piece from every category.",
-    image: "/images/hero-web-2.jpg",
+    category: undefined as string | undefined,
+    pinnedName: undefined as string | undefined,
   },
   {
     href: "/shop?category=rings",
     label: "Rings",
     tagline: "Halo settings and solitaires in 18K gold.",
-    image: "/images/product-ring-1.jpg",
+    category: "Rings" as string | undefined,
+    pinnedName: "Infinity Weave Solitaire Ring" as string | undefined,
   },
   {
     href: "/shop?category=earrings",
     label: "Earrings",
     tagline: "Studs and hoops, trillion-cut to floral.",
-    image: "/images/product-earring-1.jpg",
+    category: "Earrings" as string | undefined,
+    pinnedName: "Luna Spiral Stud Earrings" as string | undefined,
   },
   {
-    href: "/shop?category=necklaces",
+    href: "/shop?category=pendants",
     label: "Necklaces",
     tagline: "Pendants and mangalsutras for everyday wear.",
-    image: "/images/swan-pendant-a-white.jpg",
+    category: "Pendants" as string | undefined,
+    pinnedName: "Infinity Lattice Pendant" as string | undefined,
   },
   {
     href: "/shop?category=nose pin",
     label: "Nose Pin",
     tagline: "Delicate gold studs, floral and classic.",
-    image: "/images/nose-pin-yellow.jpg",
+    category: "Nose Pin" as string | undefined,
+    pinnedName: undefined as string | undefined,
   },
-];
+] as const;
 
-export default function CollectionsPage() {
+export default async function CollectionsPage() {
+  const products = await getAllProductsServer();
+
+  const collectionTiles = COLLECTIONS.flatMap((c) => {
+    if (!c.category) {
+      // Signature tile — any published product marked Signature, not tied
+      // to one category.
+      const chosen =
+        products.find((p) => p.isSignature && p.images?.[0]) ??
+        products.find((p) => p.images?.[0]);
+      return chosen ? [{ ...c, image: chosen.images[0] }] : [];
+    }
+    const inCategory = products.filter((p) => p.category === c.category && p.images?.[0]);
+    const pinned = c.pinnedName ? inCategory.find((p) => p.name === c.pinnedName) : undefined;
+    const chosen = pinned ?? inCategory.find((p) => p.isSignature) ?? inCategory[0];
+    return chosen ? [{ ...c, image: chosen.images[0] }] : [];
+  });
+
   return (
     <>
       <SiteHeader />
@@ -56,7 +98,7 @@ export default function CollectionsPage() {
 
         <section className="mx-auto max-w-7xl px-6 pb-20 lg:px-10">
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {COLLECTIONS.map((c) => (
+            {collectionTiles.map((c) => (
               <Link
                 key={c.label}
                 href={c.href}
