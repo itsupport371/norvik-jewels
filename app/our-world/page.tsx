@@ -171,7 +171,7 @@ export default function OurWorldPage() {
             2-column grid it needed; this is now a single centered column,
             matching how the page's other text-only sections (e.g. the
             closing brand line below) are already centered. */}
-        <section id="co-founder" className="bg-white px-6 py-16 text-center lg:py-20">
+        <section id="co-founder" className="bg-white px-6 pb-6 pt-16 text-center lg:pb-8 lg:pt-20">
           <div className="mx-auto flex max-w-2xl flex-col items-center">
             <p className="mb-3 text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
               Founder
@@ -228,8 +228,15 @@ export default function OurWorldPage() {
         </section>
 
         {/* Closing brand line + pull-quote — brief rows 51-52, missing
-            entirely before the 2 Nov 2026 content recheck. */}
-        <section className="bg-white px-6 py-16 text-center lg:py-20">
+            entirely before the 2 Nov 2026 content recheck.
+            [23 Dec 2026, client] "ye gap kum kar de" — this section and the
+            Founder section above it are both bg-white with no divider, so
+            their py-16/py-20 top+bottom padding was stacking into one huge
+            (128-160px) blank gap between the sign-off and this section's
+            eyebrow. Split so each section keeps generous padding on its
+            *outer* edge (away from the other) but a much smaller padding on
+            the edge facing the other section. */}
+        <section className="bg-white px-6 pb-16 pt-6 text-center lg:pb-20 lg:pt-8">
           <p className="text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
             Norvik Jewels
           </p>
