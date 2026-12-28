@@ -274,6 +274,11 @@ export default function ShopContent({
         })}
       />
 
+      {/* [28 Dec 2026, client] "comment down metal ... filter" — Metal
+          filter hidden site-wide (Rings and every other category share this
+          one sidebar component, so there's no separate "Rings" version to
+          target). Commented out, not deleted, so it's a one-line revert if
+          it's wanted back.
       <ExpandableFilterGroup
         title="Metal"
         items={options.metals.map((metal) => {
@@ -293,6 +298,7 @@ export default function ShopContent({
           );
         })}
       />
+      */}
 
       <FilterGroup title="Price">
         {PRICE_RANGES.map((range) => {
@@ -336,6 +342,9 @@ export default function ShopContent({
         })}
       </FilterGroup>
 
+      {/* [28 Dec 2026, client] "comment down ... ring size and diamond
+          filter" — both hidden the same way as Metal above (commented out,
+          not deleted).
       {options.sizes.length > 0 &&
         (filters.categories.length === 0 || filters.categories.includes("Rings")) && (
           <ExpandableFilterGroup
@@ -373,6 +382,7 @@ export default function ShopContent({
           />,
         ]}
       />
+      */}
 
       <ExpandableFilterGroup
         title="Collections"
