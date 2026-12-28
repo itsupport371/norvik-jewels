@@ -117,6 +117,15 @@ export default async function SiteFooter() {
                   Founder&apos;s Story
                 </Link>
               </li>
+              {/* [28 Dec 2026, client: "career page add and form"] New
+                  /careers page needs a real link somewhere or it's an
+                  unreachable dead page — added here since it's brand/company
+                  content, same as the other three links in this column. */}
+              <li>
+                <Link href="/careers" className="hover:text-white">
+                  Careers
+                </Link>
+              </li>
             </ul>
           </div>
 
