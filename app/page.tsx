@@ -183,17 +183,25 @@ export default async function HomePage() {
             collections", added from the content brief's Homepage
             "Collections" block, right after the category tiles above. */}
 
-        {/* Signature Collection banner */}
-        <section className="grid grid-cols-1 bg-midnight lg:grid-cols-2">
-          <div className="relative min-h-[360px] lg:order-2 lg:min-h-[560px]">
-            <Image
-              src="/images/hero-web-2.jpg"
-              alt="The Signature Collection"
-              fill
-              className="object-cover"
-              sizes="(min-width: 1024px) 50vw, 100vw"
+        {/* Signature Collection banner — background changed from split
+            navy/white to fully white, and the static photo swapped for a
+            looping yellow-gold product video (28 Dec 2026, client: "yeh
+            pura white mein hi chahiye... instead of photo vaha koi video
+            place karde"). Text colors below were flipped from light (for
+            the old navy panel) to dark, since the whole section is now on
+            a white/scandi background. */}
+        <section className="grid grid-cols-1 bg-scandi lg:grid-cols-2">
+          <div className="relative min-h-[360px] overflow-hidden lg:order-2 lg:min-h-[560px]">
+            <video
+              src="/videos/signature-collection.mp4"
+              poster="/images/signature-collection-poster.jpg"
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="absolute inset-0 h-full w-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-midnight/40 via-transparent to-transparent lg:bg-gradient-to-l" />
+            <div className="absolute inset-0 bg-gradient-to-r from-scandi/35 via-transparent to-transparent lg:bg-gradient-to-l" />
           </div>
           <div className="flex flex-col items-start justify-center px-8 py-20 lg:order-1 lg:px-20">
             <p className="mb-4 text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
@@ -203,10 +211,10 @@ export default async function HomePage() {
                 eyebrow kept as "Norvik Signature" per the brief's own note to
                 retain the current staging collection name until a renamed
                 collection is approved. */}
-            <h2 className="font-display mb-6 text-[37px] font-medium leading-[1] tracking-[-0.015em] text-softwhite sm:text-[50px]">
+            <h2 className="font-display mb-6 text-[37px] font-medium leading-[1] tracking-[-0.015em] text-inknavy sm:text-[50px]">
               For the moments that stay.
             </h2>
-            <p className="mb-9 max-w-md text-[16px] leading-[1.6] text-warmstone sm:text-[17px]">
+            <p className="mb-9 max-w-md text-[16px] leading-[1.6] text-charcoal sm:text-[17px]">
               A little more presence. A detail you return to. Gold that gives a
               moment a form, so you can carry it beyond the day.
             </p>
@@ -217,7 +225,7 @@ export default async function HomePage() {
                 field would just show the same thing, if not less). */}
             <Link
               href="/shop"
-              className="border border-antiquegold px-8 py-3.5 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-softwhite transition-colors hover:bg-antiquegold hover:text-midnight sm:text-[14px]"
+              className="border border-antiquegold px-8 py-3.5 text-[13px] font-medium uppercase leading-[1.2] tracking-[0.08em] text-inknavy transition-colors hover:bg-antiquegold hover:text-scandi sm:text-[14px]"
             >
               Explore Signature
             </Link>
