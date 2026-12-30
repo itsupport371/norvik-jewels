@@ -192,6 +192,21 @@ export default async function HomePage() {
             a white/scandi background. */}
         <section className="grid grid-cols-1 bg-scandi lg:grid-cols-2">
           <div className="relative min-h-[360px] overflow-hidden lg:order-2 lg:min-h-[560px]">
+            {/* [30 Dec 2026, client] "red pendant wala video wo badi screen
+                mein cut raha hein" — root cause: the video is a square
+                (1000x1000) 360deg turntable clip, but this column's box
+                keeps growing wider (50vw) while its height stays pinned by
+                min-h, so on large/wide screens the box becomes far wider
+                than it is tall. `object-cover` was filling that box by
+                cropping the video's left/right edges, cutting the chain and
+                sometimes the pendant itself. Switched to `object-contain`
+                (always shows the full square frame, letterboxed instead of
+                cropped) rather than pinning the box to a 1:1 aspect ratio
+                like the earlier photo-crop fixes on this page — the video's
+                own background is studio white, same as this section's
+                background, so the letterbox bars are invisible instead of
+                showing as a visible bar the way they would on a non-white
+                clip. */}
             <video
               src="/videos/signature-collection.mp4"
               poster="/images/signature-collection-poster.jpg"
@@ -199,7 +214,7 @@ export default async function HomePage() {
               muted
               loop
               playsInline
-              className="absolute inset-0 h-full w-full object-cover"
+              className="absolute inset-0 h-full w-full object-contain"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-scandi/35 via-transparent to-transparent lg:bg-gradient-to-l" />
           </div>
