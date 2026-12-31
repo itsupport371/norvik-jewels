@@ -225,7 +225,24 @@ export default async function HomePage() {
                 rotated, jewellery passing behind that tint read as a
                 flicker. Removed outright: there's no seam left to blend. */}
           </div>
-          <div className="flex flex-col items-start justify-center px-8 py-20 lg:order-1 lg:px-20">
+          <div className="flex flex-col items-start justify-center px-8 py-20 lg:order-1 lg:pl-[max(5rem,calc(50vw_-_640px))] lg:pr-20">
+            {/* [31 Dec 2026, client] "norvik edit kitna andar hein... sab
+                screen mein proper dikhna chahiye" — this banner is the one
+                full-bleed section on the page (its grid has no max-w-7xl
+                cap, unlike "Shop by Category" and "The Norvik Edit" below
+                it, which both use `mx-auto max-w-7xl` and so re-center with
+                a growing side margin on very wide screens). Because this
+                column's own left padding was a flat `lg:px-20` (80px), its
+                text drifted further and further left of those sections'
+                text as the viewport grew past ~1360px, instead of lining up
+                with them. `lg:pl-[max(5rem,calc(50vw_-_640px))]` makes the
+                left padding grow at the same rate as max-w-7xl's own side
+                margin once the viewport is wide enough to trigger it (the
+                two formulas agree exactly at the 1360px breakpoint where
+                that cap kicks in), while never going below the original
+                5rem on narrower large screens. The video side is left
+                full-bleed on purpose — only the text needs to line up with
+                the page's reading column. */}
             <p className="mb-4 text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
               Norvik Signature
             </p>
