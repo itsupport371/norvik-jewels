@@ -216,7 +216,14 @@ export default async function HomePage() {
               playsInline
               className="absolute inset-0 h-full w-full object-contain"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-scandi/35 via-transparent to-transparent lg:bg-gradient-to-l" />
+            {/* [31 Dec 2026, client] "square jaisa blinking effect beech
+                mein" — this gradient overlay was left over from the old
+                split navy/white banner (it blended the photo into the dark
+                panel). Now that both sides are white, it was just a tinted
+                white patch sitting on top of part of the centered,
+                letterboxed (object-contain) video — as the turntable video
+                rotated, jewellery passing behind that tint read as a
+                flicker. Removed outright: there's no seam left to blend. */}
           </div>
           <div className="flex flex-col items-start justify-center px-8 py-20 lg:order-1 lg:px-20">
             <p className="mb-4 text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
