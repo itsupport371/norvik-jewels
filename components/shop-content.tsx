@@ -503,7 +503,21 @@ export default function ShopContent({
               No pieces found. Try clearing a few filters.
             </p>
           ) : (
-            <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-4 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-12">
+            <div className="grid grid-cols-2 gap-x-2 gap-y-8 sm:grid-cols-3 sm:gap-x-3 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-12">
+              {/* [1 Jan 2027, client] "individual cards update for every
+                  product... thoda size increase karna hein" — applied
+                  across the board (this grid is shared by every category,
+                  Rings included, since there's one Shop page). Kept the
+                  same products-per-row count at every breakpoint (client
+                  said "jo best lage" when asked fewer-bigger-cards vs.
+                  same-row-count, and a column-count cut would mean
+                  noticeably fewer products per scroll, a bigger tradeoff
+                  than "thoda" asked for). Instead: gaps trimmed a little
+                  (more of the row's width goes to each card instead of the
+                  space between them), the photo's own padding trimmed a
+                  little (so more of the card is photo), and the caption
+                  text/box bumped up a notch — together the cards read as
+                  genuinely bigger without touching how many fit in a row. */}
               {filtered.map((product) => (
                 <div
                   key={product.slug}
@@ -521,9 +535,9 @@ export default function ShopContent({
                       fits — category label + 2-line name + price). */}
                   <Link
                     href={`/product/${product.slug}`}
-                    className="relative block aspect-[4/5] bg-white p-2 sm:aspect-square sm:p-3 lg:p-2.5"
+                    className="relative block aspect-[4/5] bg-white p-1.5 sm:aspect-square sm:p-2.5 lg:p-2"
                   >
-                    <div className="relative h-[calc(100%-72px)] overflow-hidden sm:h-[calc(100%-104px)] lg:h-[calc(100%-80px)]">
+                    <div className="relative h-[calc(100%-78px)] overflow-hidden sm:h-[calc(100%-112px)] lg:h-[calc(100%-88px)]">
                       <Image
                         src={product.images[0]}
                         alt={product.name}
@@ -532,14 +546,14 @@ export default function ShopContent({
                         sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
                       />
                     </div>
-                    <div className="flex h-[72px] flex-col items-center justify-center overflow-hidden px-1 text-center sm:h-[104px] lg:h-[80px]">
-                      <p className="text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[15px]">
+                    <div className="flex h-[78px] flex-col items-center justify-center overflow-hidden px-1 text-center sm:h-[112px] lg:h-[88px]">
+                      <p className="text-[15px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-antiquegold sm:text-[16px]">
                         {product.category}
                       </p>
-                      <p className="mt-1 line-clamp-2 w-full text-[15px] font-medium leading-[1.35] text-ink sm:text-[16px] lg:text-[15px]">
+                      <p className="mt-1 line-clamp-2 w-full text-[16px] font-medium leading-[1.35] text-ink sm:text-[17px] lg:text-[16px]">
                         {product.name}
                       </p>
-                      <p className="mt-1 text-[15px] leading-[1.35] text-muted">
+                      <p className="mt-1 text-[16px] leading-[1.35] text-muted">
                         {formatPrice(getDisplayPrice(product, goldRate))}
                       </p>
                     </div>
